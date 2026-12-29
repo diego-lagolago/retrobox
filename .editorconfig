@@ -1,0 +1,14 @@
+# Upstream files must not be reformatted, see .ai/standards/project-code-style.md.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+
+[*.{swift,h,m,mm}]
+indent_style = space
+indent_size = 4
+
+# Project documentation, not part of upstream.
+[{AGENTS.md,CLAUDE.md,documentation.md,.ai/**.md}]
+insert_final_newline = true

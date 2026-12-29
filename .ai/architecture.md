@@ -1,0 +1,165 @@
+# Retrobox — Architektur
+
+> **Inhalt:** Wie das System aufgebaut ist und wo man ansetzt, um es zu erweitern: Module, neue Dateien, AirPlay, Submodule ändern, Updates aus dem Original, lokaler Build, Cloud-Schlüssel, Daten, Lizenz, Entscheidungen. Was die App kann: [`features.md`](./features.md). Verbindliche Regeln: [`standards/`](./standards/).
+>
+> Maßstab: Ein neuer Agent kann aus dieser Datei ableiten, wo er für eine Änderung ansetzen muss. Pflege: ersetzen statt anhängen, Regeln nur verlinken (siehe [`task-tracking.md`](./standards/task-tracking.md)).
+
+## Überblick
+
+```text
+Retrobox (App, dieses Repository)
+  ├─ DeltaCore (Submodul, Fork): Skins, Controller, Emulator-Rahmen, Ton-Sitzung
+  ├─ Libretro (Submodul, Fork von RetroArch): lädt die meisten Kerne, zeichnet Bild, gibt Ton aus
+  │    └─ Cores/*.libretro.framework: Kerne als fertige Binärdateien (Git LFS)
+  └─ eigene Kerne ohne Libretro: Citra, PCSX2, vita3K (Cores/), einige Systeme als Web-Kern
+```
+
+Je System gibt es eine Datei unter `Tools/Cores/`, die Kern, Eingaben und Dateitypen beschreibt.
+
+## Stack und Laufzeit
+
+Native App für iOS, iPadOS und tvOS, dazu eine Watch-App. Mindestversionen: `ManicEmu/ManicEmu.xcodeproj/project.pbxproj`. Der Code nutzt Schnittstellen aus iOS 27, das installierte Xcode muss dieses SDK enthalten. Abhängigkeiten: Swift-Pakete im Xcode-Projekt, `.gitmodules`, `Cores/`.
+
+## Module
+
+Pfade relativ zu `ManicEmu/ManicEmu/Sources/`.
+
+| Ort | Zweck | Erweiterung |
+|---|---|---|
+| `Base/` | App-Start, Szenen, Konstanten (`Constants.swift`), Cloud-Schlüssel (`Cipher.swift`) | |
+| `Business/Play/` | Spielbildschirm (`VIewControllers/PlayViewController.swift`), Modelle für Spiel, Skin, Save State, Cheat | zentrale, sehr große Datei: nur Anschlüsse ergänzen |
+| `Business/Games/` | Sammlung und alle Aktionen je Spiel | neue Aktion: `GameOption.swift` (Eintrag, Titel, Sichtbarkeit), `GameOptionPerform.swift` (Ausführung) |
+| `Business/Settings/` | Einstellungen | neuer Punkt: `SettingItem.swift` und `SettingsListView.swift`, Wert in `Settings.swift` |
+| `Business/AirPlay/`, `Base/ExternalSceneDelegate.swift` | Ausgabe auf dem externen Bildschirm | siehe AirPlay |
+| `Business/Skin/`, `Business/TriggerPro/`, `Business/Controllers/` | Skins, Trigger-Tasten, Controller-Belegung | |
+| `Business/Import/`, `Tools/Others/CloudDriveConnetor.swift` | Import und Cloud-Dienste | |
+| `Business/Purchase/`, `Tools/Others/PurchaseManager.swift` | Mitgliedschaft des Originals, in Debug- und Sideload-Builds immer freigeschaltet | |
+| `Tools/Cores/` | Beschreibung je System | neues System |
+| `Tools/Sync/` | iCloud-Sync über CloudKit | |
+| `Tools/FocusKit/` | Bedienung per Controller, Tastatur, Fernbedienung | |
+| `Tools/Others/Database.swift` | Realm-Datenbank, `schemaVersion` und Migration | neues gespeichertes Feld: `schemaVersion` erhöhen. Kleine Werte lassen sich ohne Migration über `ExtraKey` und `updateExtra` speichern |
+| `ManicEmu/ManicEmuTV/Sources/` | nur Apple TV | |
+
+**Übersetzungen:** `ManicEmu/ManicEmu/Resources/<sprache>.lproj`, Regeln in [`project-localization.md`](./standards/project-localization.md).
+
+## Neue Dateien
+
+Das Xcode-Projekt führt jede Datei einzeln. Eine neue Swift-Datei wird erst gebaut, wenn sie in `project.pbxproj` steht: als Dateieintrag, in ihrer Gruppe und in „Sources“ jedes Targets, das sie braucht. Das Muster zeigt eine Suche nach `Cipher.swift` in dieser Datei.
+
+- iOS: `ManicEmuDebug`, `ManicEmuRelease`, `ManicEmuSideload`, `ManicEmuSideloadWithWatch`, `ManicEmuSimulator`.
+- Apple TV: `ManicEmuTV`, `ManicEmuTVSideload`. Dateien, die es nur auf iOS gibt, stehen in `ManicEmu/ManicEmu/Resources/Config-TV.xcconfig`. Code nur für iOS steht in `#if !os(tvOS)`.
+
+## AirPlay
+
+Stand der ersten Durchsicht des Codes, nicht am Gerät geprüft.
+
+**In der App (hier änderbar):**
+
+| Ort | Aufgabe |
+|---|---|
+| `Base/ExternalSceneDelegate.swift` | Fenster auf dem externen Bildschirm, ein- und ausblenden |
+| `Business/AirPlay/ViewController/AirPlayViewController.swift` | Spielbild einsetzen, Seitenverhältnis und Skalierung |
+| `PlayViewController.swift` → `updateAirPlay`, `registerAirPlayScene`, `updateDualScreenViews` | Bild zwischen iPhone und Fernseher verschieben, Szene ab iOS 27 anmelden, Layout für zwei Bildschirme |
+| `GameOptionTypes.swift` → `AirPlayScaling`, `AirPlayLayout` | Auswahlmöglichkeiten |
+
+**In Submodulen (braucht einen Fork):**
+
+| Ort | Aufgabe |
+|---|---|
+| `Dependencies/Libretro`: `gfx/drivers/metal.m`, `gfx/drivers_context/cocoa_*_ctx.m`, `gfx/display_servers/dispserv_apple.m` | Auflösung, Bildtakt |
+| `Dependencies/Libretro`: `audio/drivers/coreaudio*` | Tonausgabe |
+| `Dependencies/DeltaCore`: `DeltaCore/Emulator Core/Audio/AudioManager.swift` | Ton-Sitzung für Kerne ohne Libretro |
+
+**Auffälligkeiten, Verdacht ohne Test:**
+
+- `AirPlayViewController.addLibretroView` legt das Bild in der kleinen Größe des Originalsystems an und vergrößert es dann per Transformation. Das kann unscharf wirken.
+- Vergrößert wird nur nach der Höhe. Ein Bild, das breiter ist als der Fernseher, kann seitlich abgeschnitten werden.
+- Libretro liest Skalierung und Bildfrequenz vom Bildschirm des iPhones (`UIScreen mainScreen`), nicht vom Fernseher.
+
+**Faustregel:** Größe, Lage, Layout, Verbinden und Trennen gehen in der App. Bildtakt, Schärfe beim Zeichnen und Ton liegen eher in Libretro, seltener in DeltaCore.
+
+## Submodule ändern
+
+Die Submodule zeigen auf Repositories anderer Entwickler. Dort gibt es keine Schreibrechte, und ein nur lokaler Commit fehlt in jedem anderen Klon. Muss ein Submodul geändert werden, z. B. DeltaCore oder Libretro:
+
+1. Zuerst prüfen, ob es in der App geht (Extension, Unterklasse, eigener Skin). Das ist updatesicherer.
+2. Wenn nicht: mit dem Benutzer klären, er legt den Fork in seinem GitHub-Konto an. Quelle ist die URL in `.gitmodules`, nicht das ursprüngliche Projekt.
+3. In `.gitmodules` die URL auf den Fork ändern, `git submodule sync` ausführen.
+4. Im Fork auf einem eigenen Branch arbeiten, **zuerst den Fork pushen**, dann hier den neuen Submodul-Stand committen.
+5. Entscheidung unten eintragen.
+
+Nur ein Submodul laden: `git submodule update --init --depth 1 Dependencies/DeltaCore`.
+
+**Kerne unter `Cores/`** sind fertige Binärdateien. Fehler darin lassen sich nur beheben, indem der Kern aus seinem Quellcode neu gebaut oder ein anderer Kern gewählt wird.
+
+## Updates aus dem Original
+
+Quelle ist `https://github.com/Manic-EMU/ManicEMU.git`, üblicherweise als Remote `upstream`. Updates werden gemergt, nicht per Rebase übernommen, danach die Submodule aktualisiert. Regeln, die Konflikte klein halten: [`project-code-style.md`](./standards/project-code-style.md).
+
+## Lokaler Build
+
+Schritte: `README.md` → Build Steps.
+
+| Schema | Wofür |
+|---|---|
+| `ManicEmuDebug` | iPhone und iPad **mit iCloud-Sync**, alle Funktionen freigeschaltet. Braucht ein bezahltes Entwicklerkonto. |
+| `ManicEmuSideload` | iPhone und iPad ohne iCloud-Sync, dafür zusätzliche Kerne (z. B. PicoDrive, FinalBurn Neo, Snes9x) und JIT-Einrichtung |
+| `ManicEmuTV`, `ManicEmuTVSideload` | Apple TV, mit und ohne iCloud-Sync |
+| `ManicEmuRelease` | App-Store-Fassung des Originals, Funktionen hinter Mitgliedschaft |
+
+Für das eigene Apple-Konto lokal ändern: Team, `APP_BUNDLE_IDENTIFIER` in `Config-Base.xcconfig`, App Group und iCloud-Container in den Entitlements. Die Kennungen des Originals (`aoshuang.manicemu`) kommen auch im Code vor, vor dem Umstellen danach suchen. Diese Änderungen bleiben lokal.
+
+## Cloud-Schlüssel
+
+Google Drive, Dropbox, OneDrive und andere Dienste brauchen eigene Schlüssel aus einer App-Registrierung beim Anbieter. Sie stehen in `Base/Cipher.swift`, für Google und Microsoft gehört zusätzlich ein URL-Schema in `Info.plist`.
+
+**`Cipher.swift` ist versioniert und das Repository öffentlich.** Eigene Werte nie committen. Lokal absichern:
+
+```bash
+git update-index --skip-worktree ManicEmu/ManicEmu/Sources/Base/Cipher.swift
+```
+
+## Daten
+
+| Datenart | Personenbezogen? | Speicherort | Aufbewahrung | Löschung |
+|---|---|---|---|---|
+| Spiele, Spielstände, Save States, Skins | nein | Dokumente der App auf dem Gerät | bis zum Löschen durch den Anwender | in der App oder mit der App |
+| Sammlung, Einstellungen, Cheats | nein | Realm-Datenbank | wie oben | wie oben |
+| Zugangsdaten zu Import-Diensten (Token, Passwörter) | ja | Realm-Datenbank (`ImportService`), bei aktivem iCloud-Sync auch in der iCloud des Anwenders | bis zum Entfernen | in der App |
+| Zugangsdaten zu RetroAchievements | ja | auf dem Gerät | bis zum Abmelden | in der App |
+| Übrige Daten beim iCloud-Sync | nein | iCloud des Anwenders | wie oben | in iCloud |
+
+## Externe Systeme
+
+Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadaten (`manicemu.site`, SteamGridDB, Libretro), RetroAchievements und Online-Spiel. Adressen: `Base/Constants.swift` → `_URLs`. Einige Dienste des Originals verlangen einen Schlüssel, der im öffentlichen Code leer ist, und funktionieren in eigenen Builds voraussichtlich nicht.
+
+## Lizenz
+
+- **Manic EMU steht unter AGPLv3** (`LICENSE`). Private Nutzung und private Änderungen sind ohne Auflagen erlaubt.
+- **Das Repository ist öffentlich, der Code wird damit weitergegeben.** Deshalb: AGPLv3 und Urheberhinweise bleiben, Retrobox ist als geänderte Fassung erkennbar, der eigene Code steht ebenfalls unter AGPLv3. Wer eine gebaute App weitergibt, muss den zugehörigen Quellcode anbieten.
+- **Einzelne Kerne haben eigene Lizenzen**, siehe `THIRD_PARTY_NOTICES.md`. PicoDrive erlaubt keine kommerzielle Nutzung.
+- **Delta** (`rileytestut/Delta`) steht ebenfalls unter AGPLv3. Code darf übernommen werden, mit Herkunftsvermerk (Repository, Commit, Datei) und erhaltenen Urheberhinweisen.
+
+## Entscheidungen
+
+> Wird nur ergänzt, nie überschrieben. Überholte Entscheidungen bekommen den Vermerk „Abgelöst“ und bleiben stehen (siehe [`task-tracking.md`](./standards/task-tracking.md) → Lebende Dateien).
+
+### E-1 Manic EMU statt Delta als Grundlage (2026-12-29)
+
+- **Entscheidung:** Retrobox baut auf Manic EMU auf. Es bringt mehr Systeme und Funktionen mit, eine Apple-TV-App und eine deutsche Übersetzung.
+- **Verworfen:** Fork von Delta. Viele Funktionen müssten dort nachgebaut werden.
+
+### E-2 Tests und automatischer Build zurückgestellt (2026-12-29)
+
+- **Entscheidung:** Zuerst entstehen die Funktionen, geprüft wird am Gerät. Test-Target und CI stehen im Backlog.
+- **Verworfen:** Test-Target und CI als erste Aufgabe. Der Benutzer baut lokal und nutzt die App nur selbst.
+
+### E-3 Deutsch führt, Englisch parallel (2026-12-29)
+
+- **Entscheidung:** Neue Texte entstehen auf Deutsch und im selben Commit auf Englisch. Englisch bleibt technische Entwicklungssprache.
+- **Verworfen:** Alle Sprachen des Originals pflegen (Aufwand ohne Nutzen) oder löschen (Konflikte bei Updates).
+
+### E-4 Formatierung folgt dem Original (2026-12-29)
+
+- **Entscheidung:** Kein automatisches Formatieren, `.editorconfig` und `.vscode/settings.json` sind angepasst, die `.gitattributes` der Vorlage ist nicht übernommen, weil die vorhandene Git LFS steuert.
+- **Verworfen:** Einstellungen der Vorlage unverändert. Sie würden bestehende Dateien beim Speichern ändern und Konflikte bei Updates erzeugen.
