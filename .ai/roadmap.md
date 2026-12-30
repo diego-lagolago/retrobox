@@ -50,6 +50,7 @@ _Keine._
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
 | 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | [2026-12-30](./feature-tasks/airplay-simultaneous-picture.md) | 2026-12-30 | 2026-12-30 | [2026-12-31](./code-review-airplay-simultaneous-picture-2026-12-30.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
+| 2.4 | Vollbildkopie bremst das Spiel nicht | M |  |  |  |  |  |  |  |
 | 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M |  |  |  |  |  |  |  |
 | 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M |  |  |  |  |  |  |  |
 
@@ -63,7 +64,20 @@ _Keine._
   - Ein DS-Spiel läuft gleichzeitig auf iPad und Fernseher, der Touchscreen ist auf dem iPad per Stift bedienbar.
   - Tempo mit und ohne Kopie ist gemessen, der Weg für Libretro und Citra steht in [`architecture.md`](./architecture.md) → Entscheidungen.
   - Die Umsetzung ist als 2.4 und folgende mit Größe eingetragen, 2.2 und 2.1 sind an das Ergebnis angepasst.
-- **Stand 2026-12-31:** Prozesskette umgesetzt, am Gerät ungeprüft. Die Messung T-007 bleibt `⏸ wartet`. 2.4 ist nicht eingetragen. 2.2 und 2.1 bleiben unverändert, bis die Messung vorliegt.
+- **Stand 2026-12-31:** Funktional abgenommen. Weg 1 zeigt das laufende Spielbild auf dem Fernseher. Die Kopie bremst das Spiel: 25–26 Kopien je Sekunde, 19–21 ms je Kopie. Wege 2 und 3, Azahar, Citra und das Tempo ohne AirPlay sind nicht gemeldet. 2.4 steht vor 2.2.
+
+### 2.4 Vollbildkopie bremst das Spiel nicht
+
+- **Befund (2026-12-31):** Im Vollbildmodus zeigt Weg 1 das Spielbild auf iPad und Fernseher. Das Spiel läuft deutlich langsamer als zuvor. Die DEBUG-Einblendung zeigte 25–26 Kopien je Sekunde und 19–21 ms je Kopie, Weg 1.
+- **Soll:** Im Vollbildmodus bleibt das Spielbild auf iPad und Fernseher. Das Tempo ist nicht schlechter als ohne die Kopie.
+- **Hängt ab von:** 2.3.
+- **Zuerst messen, ohne neuen Bau:** In `ManicEmuDebug` Weg 2 und Weg 3 antippen und je Weg notieren, ob der Fernseher ein laufendes Bild zeigt, und die drei Zahlen der Einblendung.
+- **Danach:** Trägt ein App-Weg das Bild ohne die Bremsung, wird er der Vollbildweg. Sonst eine kleinere Kopie in der App. Ein Libretro-Fork bleibt Benutzer-Schritt, wenn kein App-Weg das Tempo hält.
+- **Abnahme:**
+  - DS im Vollbildmodus: iPad und Fernseher zeigen das laufende Spielbild, der Stift trifft den Touchscreen.
+  - Das Tempo mit Vollbildkopie ist nicht schlechter als ohne AirPlay.
+  - Der gewählte Weg steht in [`architecture.md`](./architecture.md) → Entscheidungen.
+  - `documentation.md` sagt nicht mehr, das Spiel laufe im Vollbildmodus langsamer.
 
 ### 2.2 Fernseher übernimmt die Anordnung vom iPad
 
@@ -71,7 +85,7 @@ _Keine._
 - **Befund, Anordnung:** Frei verschieben und skalieren lassen sich die Bildschirme im Editor für Flex-Skins (`FlexSkinSettingViewController`). Die Werte stehen im Skin. Ohne AirPlay rechnet `updateDualScreenViews` daraus schon heute die Lage beider Bildschirme in dem Rechteck aus, das beide umschließt (`getDualScreenViewFrame`). Der Vollbildmodus kann dieses Ergebnis verwenden, statt eigene Layouts zu berechnen.
 - **Befund, oberer Bildschirm flacher und Text abgeschnitten:** Beim Layout „Nebeneinander“ übernimmt der obere DS-Bildschirm das Verhältnis der „AirPlay-Skalierung“, der Touchscreen bleibt fest bei 4:3. Bei „Vollbild“ oder „Breitbild“ auf einem iPad mit zweifacher Pixeldichte bekommt der Touchscreen 256 × 192 Pixel, genau wie das Original, der obere nur 256 × 144. Ein Viertel der Bildzeilen fehlt. Am Gerät bestätigt (2026-12-30): Mit „Standard (4:3)“ sind beide gleich hoch und gut lesbar, füllen den Fernseher aber nicht. Grund: Vergrößert wird nur nach der Höhe eines 4:3-Bilds, nicht auf die Breite des Fernsehers. Mit dem Wegfall der eigenen Layouts entfällt die Ursache.
 - **Soll:** Der Fernseher zeigt den Bereich mit beiden Bildschirmen, ohne Skin, Tasten und Menü, so groß wie möglich und mittig. Zwei DS-Bildschirme nebeneinander füllen die ganze Breite, bei 1920 × 1080 also je 960 × 720 Pixel. Oben und unten bleibt dabei ein schwarzer Rand, weil nichts verzerrt wird. Der Rand ist in Ordnung, solange er beide Bildschirme gleich betrifft und keiner anders skaliert wird als der andere (vom Benutzer bestätigt, 2026-12-30).
-- **Hängt ab von:** 2.3.
+- **Hängt ab von:** 2.3 und 2.4. Die Kopie trägt das Fernseherbild, bremst das Spiel aber. 2.2 legt die Anordnung erst auf einen Weg, der das Tempo hält.
 - **Zu klären im Plan:**
   - Lücken zwischen den Bildschirmen im Skin: Sie würden das Bild auf dem Fernseher verkleinern.
   - Verhalten bei Systemen mit einem Bildschirm, wenn die Skalierung entfällt.

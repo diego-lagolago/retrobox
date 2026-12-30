@@ -208,3 +208,10 @@
 - **Verworfen:** Schritt 5 unverändert lassen und vom Benutzer Zahlen verlangen, die die Einblendung nicht zeigt.
 - **Zurücknehmen:** Schritt 5 in `.ai/manual-tasks/device-checks.md` wieder auf das Notieren der Messhilfe-Zahlen setzen.
 
+## 2.3 Messung und Folge 2.4 (2026-12-31)
+
+- **Entscheidung:** Die gemeldeten Werte 25–26, 19–21 und 1 sind Weg 1 mit 25–26 Kopien je Sekunde und 19–21 ms je Kopie. 2.3 gilt funktional als abgenommen. Die Kopie bremst das Spiel. Als nächste Arbeit steht 2.4 vor 2.2: zuerst Weg 2 und 3 ohne neuen Bau messen, dann einen App-Weg wählen oder das Tempo in der App halten. Ein Fork bleibt Benutzer-Schritt und ist noch nicht verlangt. 2.4 wird nicht begonnen, bevor der Benutzer die nächste Aufgabe freigibt.
+- **Grund:** Die Einblendung zeigt Kopien je Sekunde, Dauer in Millisekunden und die Wegnummer. Weg 1 ist der Libretro-Erstweg. Die Roadmap verlangt, dass die Kopie das Spiel nicht bremst. Weg 2 und 3 sind ohne neuen Bau prüfbar und ungemessen. Der vorherige Auftrag lässt die nächste Aufgabe erst nach der Freigabe beginnen.
+- **Verworfen:** Die drei Zahlen als etwas anderes lesen. Sofort einen Fork verlangen. 2.2 auf der langsamen Kopie beginnen. 2.4 sofort umsetzen.
+- **Zurücknehmen:** 2.4 aus der Roadmap nehmen und den Stand unter 2.3 wieder auf die offene Messung setzen. E-10 in `architecture.md` stehen lassen oder als abgelöst markieren, nicht löschen.
+

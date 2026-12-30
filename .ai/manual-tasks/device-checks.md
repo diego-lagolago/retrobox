@@ -31,14 +31,14 @@ Umgesetzt, am Gerät ungeprüft. Jeder Schritt: Bild am richtigen Ort, kein Bild
 
 ## 2.3 Prototyp: Spielbild auf beiden Geräten
 
-Umgesetzt, am Gerät ungeprüft. Jeder Schritt, soweit nicht anders gesagt: iPad nicht schwarz, beide DS- bzw. 3DS-Bildschirme auf dem iPad sichtbar. Vollbildmodus in der Voreinstellung an. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift.
+Funktional abgenommen (2026-12-31). Weg 1 zeigt das laufende Spielbild. Die Kopie bremst das Spiel: Einblendung 25–26 Kopien je Sekunde, 19–21 ms, Weg 1. Die übrigen Schritte unten sind nicht gemeldet. Jeder Schritt, soweit nicht anders gesagt: iPad nicht schwarz, beide DS- bzw. 3DS-Bildschirme auf dem iPad sichtbar. Vollbildmodus in der Voreinstellung an. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift.
 
-1. Vollbildmodus an. DS-Spiel starten, AirPlay verbinden. iPad zeigt Skin und beide Bildschirme. Stift trifft den Touchscreen. Fernseher zeigt das laufende Spielbild, beide Bildschirme: `? wartet`. Zuerst ohne Umschalten.
-2. Bleibt der Fernseher in Schritt 1 schwarz: DEBUG-Einblendung antippen, danach erneut, jeweils dasselbe DS-Spiel. Welcher Weg ein laufendes Bild zeigt: `? wartet`. Kein neuer Bau.
+1. Vollbildmodus an. DS-Spiel starten, AirPlay verbinden. iPad zeigt Skin und beide Bildschirme. Stift trifft den Touchscreen. Fernseher zeigt das laufende Spielbild: bestätigt für Weg 1.
+2. Weg 2 und Weg 3 sind für 2.4 noch zu messen, auch wenn Weg 1 schon ein Bild zeigt: DEBUG-Einblendung antippen, je Weg notieren, ob der Fernseher ein laufendes Bild zeigt, und die drei Zahlen. Kein neuer Bau.
 3. Dasselbe mit Azahar, zuerst ohne Umschalten, bei schwarzem Fernseher die übrigen Wege. Fernseherbild: `? wartet`.
 4. Dasselbe mit Citra, soweit das Spiel startet. Zuerst ohne Umschalten. Bleibt der Fernseher schwarz: DEBUG-Einblendung antippen. Fernseherbild und welcher Weg das Bild lieferte: `? wartet`.
 5. Tempo ohne AirPlay: dasselbe DS-Spiel etwa 30 Sekunden spielen, gefühlt flüssig ja/nein notieren. Die Messhilfe startet erst mit der Vollbild-Kopie; ohne AirPlay gibt es keine Kopienzahlen. `? wartet`.
-6. Tempo mit Vollbild und Kopie: dasselbe Spiel, dieselben 30 Sekunden. Vergleich zu Schritt 5 notieren. Die Zahlen der Messhilfe (Kopien je Sekunde, Dauer, Weg) notieren. `? wartet`. Dasselbe einmal mit Azahar, einmal mit Citra, soweit startbar.
+6. Tempo mit Vollbild und Kopie: bestätigt, deutlich langsamer als zuvor. Weg 1: 25–26 Kopien je Sekunde, 19–21 ms. Schritt 5 ohne AirPlay, Azahar und Citra sind nicht gemeldet.
 7. Vollbildmodus aus, AirPlay verbunden, DS-Spiel: Fernseher spiegelt das iPad wie 1.1. `? wartet`.
 8. Verbinden, Trennen, Hintergrund wie 1.2, Vollbild an: iPad bleibt mit Bild, kein schwarzer Spielbereich. Fernseher nach dem erneuten Verbinden: `? wartet`.
 9. Schritte 1, 5 und 6 mit GBA oder SNES wiederholen. Bei schwarzem Fernseher dieselben DEBUG-Wege wie Schritt 2.
