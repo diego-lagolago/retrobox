@@ -20,8 +20,8 @@ Emulator für viele klassische Systeme auf iPhone, iPad und Apple TV, Fork von M
 - **Bild:** Shader und Filter, Screenshots, Querformat-Ansicht der Sammlung.
 - **AirPlay und externe Bildschirme:** Vollbild mit wählbarer Skalierung und bei zwei Bildschirmen (DS, 3DS) wählbarem Layout.
 - **Apple-TV-App** als eigenes Target, mit eigener Sammlung oder Übertragung vom iPhone.
-- **Import:** Dateien, WLAN, Google Drive, Dropbox, OneDrive, Baidu, Aliyun, WebDAV, SMB, RomM. Die Cloud-Dienste brauchen eigene Schlüssel.
-- **iCloud-Sync**, nur in Builds ohne `SIDE_LOAD`.
+- **Import:** Dateien, WLAN, Google Drive, Dropbox, OneDrive, Baidu, Aliyun, WebDAV, SMB, RomM. Die Cloud-Dienste laden nur herunter und brauchen eigene Schlüssel.
+- **iCloud-Sync** in beide Richtungen für ROMs, Spielstände, Save States, Skins und Einstellungen. Nach der Installation ausgeschaltet, nur in Builds ohne `SIDE_LOAD`.
 - **RetroAchievements**.
 - **Online-Spiel** bei einem Teil der Kerne.
 - **Sprachen:** Deutsch und Englisch gepflegt, weitere aus dem Original.
