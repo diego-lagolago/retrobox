@@ -105,3 +105,43 @@
 - **Grund:** Eigener Code in eigene Dateien. AirPlay-Dateien gehören nicht auf Apple TV. Die Projektnorm geht `- [x]` vor.
 - **Verworfen:** Die Kopie nur in `PlayViewController.swift`; neue Dateien auch ins Apple-TV-Target; `- [x]` ohne Datum.
 - **Zurücknehmen:** T-002 und den Abschnitt „Aufgaben-Markierung“ im Plan ändern.
+
+## 2.3 Prototyp: Spielbild auf beiden Geräten, Plan-Review (2026-12-30)
+
+- **Entscheidung:** Der ausgelieferte Libretro-Erstweg ist Kandidat 1 (`asImage()` der Spielbild-View bzw. der ersten `MTKView` darin). Kandidat 2 (Layer bzw. Drawable) und Kandidat 3 (`snapshotView`) liegen im selben Code. In `ManicEmuDebug` wechselt eine DEBUG-Einblendung den Kandidaten ohne neuen Bau. Release und Sideload bleiben bei Kandidat 1, bis die Messung einen anderen Weg trägt.
+- **Grund:** plan-run kann die Sichtbarkeit am Fernseher nicht prüfen. T-004 hing die Wahl des sichtbaren Kandidaten an T-007. E-7 und die Roadmap verlangen zuerst die App-Kopie. `asImage` ist der öffentliche UIKit-Weg, den die App schon für Screenshots anderer Kerne nutzt, und pausiert das Spiel nicht. Die übrigen Kandidaten bleiben prüfbar, ohne den Benutzer zu einem zweiten Bau zu zwingen.
+- **Verworfen:** Alle drei Kandidaten nacheinander im selben Frame versuchen, bis einer nicht schwarz ist (schwarz auf der Kopie ist kein Fernseherbefund, und drei Aufnahmen je Bild bremsen das Spiel). Nur Kandidat 1 fest verdrahten und die übrigen erst nach einem neuen Bau prüfen. Den sichtbaren Kandidaten erst nach T-007 in den Code schreiben.
+- **Zurücknehmen:** In T-004, T-006, T-007 und den Geräte-Schritten des Plans Erstweg und DEBUG-Umschalter ändern.
+
+- **Entscheidung:** Der ausgelieferte Citra-Erstweg ist der Zweit-Layer `allocateMetalLayer(..., isSecondary: true)`. Die Fensterkopie liegt im selben Code. Scheitert das Anlegen schon im Code, nutzt der Lauf die Fensterkopie. In `ManicEmuDebug` wechselt dieselbe DEBUG-Einblendung zwischen Zweit-Layer und Fensterkopie. Ob der Zweit-Layer zeichnet, bleibt `? wartet` auf T-007.
+- **Grund:** Der Header nennt den Zweit-Layer; die App nutzt ihn nicht. Das ist der einzige belegte Weg, auf dem Citra selbst ein zweites Bild zeichnen könnte. Die Fensterkopie ist der belegte Screenshot-Pfad ohne Pause. Beide Wege müssen ohne Gerät im Code stehen, sonst kann plan-run T-005 nicht abschließen.
+- **Verworfen:** Nur den Zweit-Layer bauen und die Fensterkopie erst nach einem Gerätefehlschlag. Citra wie Libretro nur über `asImage`. Das Framework in 2.3 neu bauen.
+- **Zurücknehmen:** T-005 und die Citra-Schritte der Geräteprüfung im Plan ändern.
+
+- **Entscheidung:** T-007 bleibt eine Plan-Aufgabe mit `- [ ]` und `? wartet`. `plan-run` schließt sie nicht ab, markiert sie nicht als erledigt und setzt T-008 fort. Die Kette Code-Review und folgende Schritte laufen ohne die Messung weiter. T-007 wird erst nach Bestätigung durch den Benutzer abgehakt.
+- **Grund:** `project-autonomy.md` lässt die Kette weiterlaufen, wenn nur die Geräteprüfung fehlt. T-007 verlangt Handgriffe am Gerät des Benutzers. T-008 kann den vorläufigen Stand schreiben, ohne Messwerte zu erfinden.
+- **Verworfen:** T-007 aus dem Plan nehmen und nur nach `device-checks.md` legen. `plan-run` an T-007 anhalten. T-007 als erledigt markieren, weil der Code gelesen wurde.
+- **Zurücknehmen:** Die Abschnitte „Aufgaben-Markierung“, T-007 und T-008 im Plan ändern.
+
+- **Entscheidung:** T-003 lässt `gameMetalView` für jeden Kern mit dieser View auf dem iPad, nicht nur für Libretro und Citra. Die übrigen Kerne nutzen denselben Kopieweg wie T-004. Es gibt keinen vorübergehenden Umzug zurück auf den Fernseher, auch nicht wenn die Kopie schwarz bleibt. `addLibretroView` bleibt im Code, der Prototyp ruft den Umzug nicht auf.
+- **Grund:** `updateAirPlay` verschiebt heute jede `gameMetalView`. E-7 gilt in jedem Modus. Ein Umzug würde E-7 zurücknehmen. 1.2 bleibt erfüllt, weil das Bild die Spielszene nicht verlässt. 1.2-Geräteprüfungen, die das Bild nur auf dem Fernseher erwarten, passt T-008 an, ohne 1.2-Code zurückzudrehen.
+- **Verworfen:** Andere Kerne weiter umhängen. Bei schwarzer Kopie den heutigen Umzug vorübergehend wiederherstellen. `addLibretroView` aus dem Code löschen.
+- **Zurücknehmen:** T-003, T-004 und T-008 im Plan auf den engeren Kernumfang bzw. den vorübergehenden Umzug setzen.
+
+- **Entscheidung:** Solange T-007 fehlt, beschreibt `documentation.md` das iPad-Verhalten nach T-003 als Tatsache. Die Fernseherwirkung steht dort nur als unbestätigter Prototypstand. `features.md` ebenso. T-008 ersetzt den heutigen Satz, das iPad bleibe im Vollbildmodus ohne Spielbild.
+- **Grund:** Nach T-003 wäre der alte Anleitungssatz falsch. Ungemessene Fernseherwirkung darf `feature-docs.md` und die Abnahme von T-008 nicht als Tatsache führen. Der Code allein zeigt nicht, dass `drawHierarchy` auf dem Fernseher ein laufendes Bild liefert.
+- **Verworfen:** Die Anleitung unverändert lassen, bis das Gerät misst. Schreiben, der Fernseher zeige das Spielbild, weil der Code eine Kopie versucht. Die AirPlay-Einträge im Spielmenü schon in 2.3 streichen.
+- **Zurücknehmen:** T-008 im Plan auf den früheren Doku-Satz setzen.
+
+- **Entscheidung:** Die drei Dateien heißen `AirPlayPictureCopy.swift`, `AirPlayPictureDisplay.swift` und `AirPlayCopyMetrics.swift` und liegen in der Gruppe `Business/AirPlay`. Anschlüsse in `PlayViewController.swift` stehen hinter `#if !os(tvOS)`. Citra-Aufrufe bleiben hinter `#if !SIMULATOR && !os(tvOS)`. Die App sucht die Libretro-Zeichenfläche als erste `MTKView` in der Unteransicht, ohne `metal_common.h` zu importieren.
+- **Grund:** T-002 nannte keine Dateinamen. `PlayViewController.swift` baut auch für Apple TV; die neuen Dateien stehen in `TV_EXCLUDED_BASE`. `Bridging-Header.h` importiert nur `LibretroCore.h`. `CocoaView` legt die `MetalView` als Unteransicht an.
+- **Verworfen:** Die Dateien in den Unterordner `ViewController` legen. Die neuen Dateien auch ins Apple-TV-Target. `metal_common.h` in den Bridging-Header aufnehmen. Die Kopielogik nur in `PlayViewController.swift`.
+- **Zurücknehmen:** T-002, T-003 und den Befund im Plan ändern.
+
+## 2.3 Prototyp: Spielbild auf beiden Geräten, Orchestrator nach Plan-Review (2026-12-30)
+
+- **Entscheidung:** T-008 vergibt für den 2.3-Weg die nächste freie Entscheidungskennung. Ist `E-8` bereits der sichtbare Name RetroBox, wird `E-9` verwendet. `E-8` wird nicht überschrieben und nicht für 2.3 umgewidmet.
+- **Grund:** Im Arbeitsbaum steht uncommittiert `E-8 Sichtbarer Name RetroBox`. Kennungen in `architecture.md` werden nie neu vergeben. Der Plan-Review-Worktree sah diesen Stand nicht, weil er von `HEAD` ausging.
+- **Verworfen:** `E-8` trotzdem für 2.3 nehmen; die RetroBox-Entscheidung umnummerieren; T-008 ohne Kennung lassen.
+- **Zurücknehmen:** In T-008 des Plans wieder eine feste Kennung eintragen, sobald `architecture.md` den freien Stand zeigt.
+
