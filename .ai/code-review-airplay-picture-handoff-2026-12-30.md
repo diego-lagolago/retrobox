@@ -1,6 +1,6 @@
 # Code-Review 1.2 — Bild wechselt zuverlässig
 
-> **Inhalt:** Findings und Abgleich der Roadmap-Aufgabe 1.2 gegen den Umsetzungsstand, einschließlich Plan-Aufgaben T-001 bis T-006, Abnahmekriterien, Übersetzbarkeit, Entscheidungen dieses Reviews und ungeprüfter Punkte.
+> **Inhalt:** Findings und Abgleich der Roadmap-Aufgabe 1.2 gegen den Umsetzungsstand, einschließlich Plan-Aufgaben T-001 bis T-006, Abnahmekriterien, Übersetzbarkeit, CR-Review-Entscheidungen und ungeprüfter Punkte.
 
 **Baseline:** Commit `d206296a07c31d7be0767dda020d1d27af45932f` (`fix(airplay): restore the picture after connect and disconnect`, Refs: 1.2). Geprüfte Task-Datei: `.ai/feature-tasks/airplay-picture-handoff.md`. Zusätzlich Roadmap-Abnahme `.ai/roadmap.md` Abschnitt 1.2. Working Tree danach: nur `.ai/roadmap.md` uncommittet (Zelle Code-Review `🚧 WIP 2026-12-30`); die Review bezieht sich auf den Code in `d206296a`. Nur Plan-Aufgaben mit `- [✅]` geprüft: T-001 bis T-006.
 
@@ -85,3 +85,35 @@ Keine offenen Findings.
 - Release ohne `DEBUG`/`SIDE_LOAD`: Mitgliedschafts-Nachfrage und Bug 6.
 - iPhone nur optional; die Abnahme nennt das iPad in der Geräteanleitung.
 - Ob `hostingWindowScene` beim `didActivate` der Spielszene schon gesetzt ist. Bei laufendem, präsentiertem Spiel ist `view.window` zu erwarten.
+
+## CR-Review 2026-12-30
+
+Maßstab: Entscheidungen in `roadmap.md` und `architecture.md`, keine Daten verlieren, leicht rückgängig, wenig Änderung am Original, einfachste Lösung. Es gibt keine CR-ID. Die Tabelle bleibt bei der Zeile „Keine Findings“.
+
+Dieses CR-Review prüft das Review-Dokument als Eingabe für `plan-run` (Spalte CR-Umsetzung). Es ist kein neues Code-Review. Gezielter Abgleich gegen Plan-Abnahme T-001 bis T-006, Roadmap-Abnahme 1.2 und den Übersetzbarkeitsabschnitt: keine übersehene Abnahmelücke und kein übersehenes Übersetzungsrisiko, das eine CR-ID rechtfertigen würde. App-Code seit der Baseline unverändert (`d206296a`). Kein Build, keine Typprüfung durch den Compiler.
+
+Kaltstarttauglichkeit vorher: etwa 60 %. „Keine Findings“ stand fest, die CR-Umsetzung konnte aber die Dummy-Zeile, den Abschnitt Ungeprüft oder die Geräteprüfung als offene Arbeit lesen. `plan-run` sucht Checkboxen und Task-IDs; beides fehlte, ohne zu sagen, dass nichts umzusetzen ist. Nachher: 100 %. Die CR-Umsetzung ist ohne Rückfrage startbar: nichts umsetzen, Status bleibt, Geräteprüfung außerhalb.
+
+### Entscheidungen
+
+- **Keine CR-ID nachziehen.** Stichprobe am Code in `d206296a`: Rückholen ohne `airPlayViewController`, Szenenfilter über `session.role`, verzögerte Beobachter, Delegate-Aufrufe, Beobachten von `Settings.airPlay`, `didActivate`, `isEnabled` an Mitgliedschaft und Vollbildmodus, 1.1-Bedingung unverändert. Anleitung, Architektur und `device-checks.md` entsprechen T-006. Übersetzbarkeit: geänderte Dateien in den genannten Targets, tvOS-Guards, Deployment-Target 15.0. `PurchaseManager.isMember` ist unter `SIDE_LOAD || DEBUG` und sonst als lesbares `Bool` vorhanden; `ManicEmuDebug` setzt `DEBUG`. Das ist keine Übersetzungslücke. Verworfen: CR-001 für Stil, Duplizierung der drei Flags, fehlende Tests oder die verkürzte DEBUG-Formulierung.
+- **Bug 6, E-7, Bugs 4 und 5 bleiben außerhalb.** Bug 6 (Mitgliedschaft endet) steht schon in `bugs.md`; die Abnahme von 1.2 verlangt diesen Fall nicht. E-7 gehört zu 2.3. Bugs 4 und 5 ändern Cursor bzw. Meldungen. Verworfen: daraus Findings oder CR-IDs machen.
+- **Gerätewirkung bleibt Ungeprüft.** Schwarzer Bildschirm, Spiegelung bei `isEnabled == false`, Reihenfolge der Szenen-Meldungen, Hintergrund-Trennung und `hostingWindowScene` sind ohne Gerät nicht belegt. Sie stehen unter Ungeprüft und in `device-checks.md`. Verworfen: Geräteprüfung als Finding oder als Aufgabe der CR-Umsetzung.
+- **Dokumentation.** Die Anleitung beschreibt beide Schalterlagen, den Ort des Schalters vor dem Start, Verbinden und Trennen in den drei Lagen und die Rückkehr aus dem Hintergrund. Das erfüllt die Roadmap-Zeile `documentation.md` und T-006 als Neueinrichtung. Verworfen: einen eigenen Satz nur zum Umschalten nachziehen.
+- **Dummy-Zeile.** Die Tabellenzeile mit ID `–` und Text „Keine Findings“ bleibt. Sie ist kein Finding. Die CR-Umsetzung setzt keinen Status `offen` oder `behoben`. Verworfen: die Zeile löschen; eine leere CR-001 anlegen; Checkboxen wie in `plan-run`.
+- **Aufgabenkennung.** Keine `T-`-IDs und keine CR-IDs. Verworfen: T-001 für die leere CR-Umsetzung vergeben.
+- **Erledigt-Marker.** Die Spalte Status bleibt unverändert. Verworfen: die Dummy-Zeile auf `behoben` setzen; den Status nur im Chat führen.
+- **Umfang der CR-Umsetzung.** Nichts umsetzen. App-Code, `documentation.md`, `.ai/features.md`, `architecture.md`, `device-checks.md` und `roadmap.md` bleiben in diesem Schritt unverändert. Verworfen: Ungeprüft-Punkte abarbeiten; die Roadmap-Zelle in der CR-Umsetzung setzen (das macht der Orchestrator).
+
+### Hinweise für die CR-Umsetzung
+
+- Es gibt kein Finding und keine CR-ID. Nichts am Produkt, an der Anleitung oder an der Architektur ändern.
+- Die Tracking-Tabelle unverändert lassen: Zeile `–` / „Keine Findings“, Status `–`.
+- Keine Checkbox, keinen Status `behoben` und keine neue ID setzen.
+- Abschnitt Ungeprüft und die Geräteprüfung 1.2 nicht als umzusetzende Aufgaben behandeln. Die Prüfung bleibt fällig unter `.ai/manual-tasks/device-checks.md`.
+- `.ai/roadmap.md` in der CR-Umsetzung nicht ändern.
+- Danach endet die CR-Umsetzung. Review-Check folgt als nächster Prozessschritt.
+
+### Verbliebene offene Punkte
+
+_Keine._ Die Geräteprüfung 1.2 bleibt fällig und gehört nicht zur CR-Umsetzung.

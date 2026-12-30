@@ -71,3 +71,10 @@
 - **Grund:** `feature-docs.md` verlangt Standardwerte in der Neueinrichtung. Ein gebundener Satz macht die Abnahme eindeutig. Der Ist-Stand beschreibt die beiden AirPlay-Modi bereits; Werte aus dem Code gehören nicht nach `features.md`. Der ausgeschaltete Zustand steht schon in der Anleitung. Debug- und Sideload-Builds schalten die Mitgliedschaft immer frei.
 - **Verworfen:** Freie Formulierung; Standard zusätzlich in `features.md`; Hinweis „Zum Spiegeln den Schalter ausschalten“; Mitgliedschaft als Voraussetzung in der Anleitung.
 - **Zurücknehmen:** Im Review-Dokument bei CR-001 Wortlaut, Einfügestelle oder Dateiumfang ändern und die CR-Umsetzung danach ausrichten.
+
+## CR-Review 1.2 (2026-12-30)
+
+- **Entscheidung:** Die Bewertung „Keine Findings“ bleibt. Es wird keine CR-ID nachgezogen. Die CR-Umsetzung ändert nichts: Status der Dummy-Zeile bleibt `–`, App-Code und Doku bleiben, die Geräteprüfung 1.2 bleibt außerhalb.
+- **Grund:** Gezielter Abgleich gegen Plan-Abnahme T-001 bis T-006, Roadmap-Abnahme 1.2 und Übersetzbarkeit hat keine echte Lücke gefunden. `plan-run` braucht bei 0 Findings die ausdrückliche Aussage, dass nichts umzusetzen ist. Bug 6, E-7, Bugs 4 und 5 sowie die Gerätewirkung gehören nicht in die CR-Umsetzung.
+- **Verworfen:** CR-001 für Stil, Duplizierung, Tests oder die verkürzte DEBUG-Formulierung zu `isMember`; Bug 6 oder die Geräteprüfung als Finding; die Dummy-Zeile löschen oder auf `behoben` setzen; Ungeprüft-Punkte in der CR-Umsetzung abarbeiten.
+- **Zurücknehmen:** Im Review-Dokument `.ai/code-review-airplay-picture-handoff-2026-12-30.md` eine CR-ID ergänzen oder die Hinweise für die CR-Umsetzung ändern.
