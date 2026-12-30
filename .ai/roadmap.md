@@ -63,6 +63,7 @@ _Keine._
   - Ein DS-Spiel läuft gleichzeitig auf iPad und Fernseher, der Touchscreen ist auf dem iPad per Stift bedienbar.
   - Tempo mit und ohne Kopie ist gemessen, der Weg für Libretro und Citra steht in [`architecture.md`](./architecture.md) → Entscheidungen.
   - Die Umsetzung ist als 2.4 und folgende mit Größe eingetragen, 2.2 und 2.1 sind an das Ergebnis angepasst.
+- **Stand 2026-12-31:** Prozesskette umgesetzt, am Gerät ungeprüft. Die Messung T-007 bleibt `⏸ wartet`. 2.4 ist nicht eingetragen. 2.2 und 2.1 bleiben unverändert, bis die Messung vorliegt.
 
 ### 2.2 Fernseher übernimmt die Anordnung vom iPad
 

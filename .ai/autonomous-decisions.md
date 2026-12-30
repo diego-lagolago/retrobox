@@ -196,3 +196,15 @@
 - **Verworfen:** CR-004 für Stil, Tests, Build oder T-007; Findings im CR-Review auf `behoben` setzen; E-9 oder `documentation.md` in der CR-Umsetzung nachziehen.
 - **Zurücknehmen:** Im Review-Dokument eine CR-ID ergänzen oder die Hinweise für die CR-Umsetzung um Doku-Änderungen erweitern.
 
+## 2.3 Prototyp: Spielbild auf beiden Geräten, Abschluss der Prozesskette (2026-12-31)
+
+- **Entscheidung:** 2.3 gilt für Version und `main` als umgesetzt, am Gerät ungeprüft. Die Patch-Version steigt auf `2.1.3`. T-007, Sichtbarkeit, Tempo und ein möglicher Fork bleiben `⏸ wartet`. 2.4 wird nicht eingetragen. 2.2 und 2.1 bleiben unverändert. Die nächste Roadmap-Aufgabe startet erst nach dem Bau und der Freigabe durch den Benutzer.
+- **Grund:** Die Prozesskette ist durch. Nur die Geräteprüfung fehlt; die hält die Kette nach `project-autonomy.md` nicht auf. Ohne Messwerte lassen sich 2.2, 2.1 und 2.4 nicht an das Ergebnis anpassen. 1.1 und 1.2 lagen ebenso ungeprüft auf `main`.
+- **Verworfen:** Die Version erst nach der Messung erhöhen; 2.3 nicht nach `main` bringen, solange T-007 offen ist; 2.2 schon jetzt planen oder umsetzen.
+- **Zurücknehmen:** `APP_VERSION` wieder auf `2.1.2` setzen und den Merge nach `main` nur mit einem neuen Commit rückgängig machen, ohne Force-Push. Den Stand-Satz unter 2.3 in `roadmap.md` entfernen.
+
+- **Entscheidung:** Schritt 5 der Geräteprüfung 2.3 verlangt ohne AirPlay nur das gefühlte Tempo. Die Zahlen der Messhilfe gehören zu Schritt 6.
+- **Grund:** Die Messhilfe startet nur mit der Vollbild-Kopie. Ohne AirPlay gibt es keine Kopienzahlen.
+- **Verworfen:** Schritt 5 unverändert lassen und vom Benutzer Zahlen verlangen, die die Einblendung nicht zeigt.
+- **Zurücknehmen:** Schritt 5 in `.ai/manual-tasks/device-checks.md` wieder auf das Notieren der Messhilfe-Zahlen setzen.
+
