@@ -174,3 +174,25 @@
 - **Verworfen:** CR nur wegen möglichem schwarzem Kandidat 2 oder wegen `getBytes` trotz des Private-Guards.
 - **Zurücknehmen:** Im Review-Dokument ein Finding zu Kandidat 2 ergänzen, falls die Geräteprüfung oder ein Build zeigt, dass `getBytes` trotzdem läuft und abbricht.
 
+## CR-Review 2.3 (2026-12-31)
+
+- **Entscheidung:** CR-001 wird mit `false` und Fensterkopie umgesetzt, nicht mit einem Layout-Retry. In `startCitraSecondaryLayer` liefert Größe unter 1 `false`. `applyCurrentPath` bleibt und startet die bestehende Fensterkopie; bei Citra setzt der bestehende Zweig `citraPath = .windowCopy`.
+- **Grund:** T-005 und E-9 verlangen die Fensterkopie, wenn das Anlegen schon im Code scheitert. `allocateSecondaryAirPlayLayer` lehnt Größe unter 1 bereits mit `false` ab. `false` in `startCitraSecondaryLayer` ist die kleinste Änderung in der eigenen AirPlay-Datei und braucht keinen neuen Layout-Auslöser. Ein Retry hätte keinen vorhandenen Haken; der Kommentar „retry later“ plant keinen.
+- **Verworfen:** Die Fernseher-`MTKView` behalten und nach dem nächsten Layout `allocateSecondaryAirPlayLayer` wirklich erneut versuchen. Ebenfalls verworfen: `applyCurrentPath` so ändern, dass Größe unter 1 den Citra-Pfad auf `.secondaryLayer` lässt und ein späteres `updateAirPlay` den Zweit-Layer erneut versucht.
+- **Zurücknehmen:** Im Review-Dokument `.ai/code-review-airplay-simultaneous-picture-2026-12-30.md` die CR-Review-Bindung von CR-001 auf den Layout-Retry setzen und die CR-Umsetzung danach ausrichten.
+
+- **Entscheidung:** CR-002 prüft die Zeichenfläche nur in `AirPlayPictureCopy.copyCurrentFrame`, mit derselben Schwelle `> 1` wie für `sourceView`. `UIView.asImage()` bleibt unverändert.
+- **Grund:** Die Aufnahme der Kopie liegt in der eigenen Datei. `asImage()` gehört zum Original und wird auch für Screenshots in `PlayViewController` genutzt. Wenig Änderung am Original, ein Guard deckt alle drei Kandidaten.
+- **Verworfen:** Einen Größen-Guard in `UIViewExtensions.asImage()`; zusätzliche Guards in `copySnapshotView`; die Schwelle auf `>= 1` ändern.
+- **Zurücknehmen:** Die CR-Review-Bindung von CR-002 im Review-Dokument auf den Guard in `asImage()` oder eine andere Schwelle setzen.
+
+- **Entscheidung:** CR-003 ersetzt in `addPictureCopyView` `copyView.snp.makeConstraints` durch `copyView.snp.remakeConstraints`. Die Kanten bleiben `make.edges.equalToSuperview()`. `addLibretroView` bleibt unverändert.
+- **Grund:** SnapKit 6.0.0 `makeConstraints` aktiviert neue Constraints und speichert sie an der View, `remakeConstraints` entfernt zuerst. Wiederholtes `updateAirPlay` ruft `addPictureCopyView` erneut. Das ist die kleinere und eindeutige der beiden Review-Empfehlungen.
+- **Verworfen:** Constraints nur setzen, wenn die View neu in den Container kommt; `addLibretroView` mitändern.
+- **Zurücknehmen:** Die CR-Review-Bindung von CR-003 im Review-Dokument auf die Einsetz-Prüfung setzen.
+
+- **Entscheidung:** Keine neue CR-ID. T-007, Geräteprüfung, Fork, Tempo, Tests und fehlender Build bleiben außerhalb der CR-Umsetzung. Status der drei Findings bleibt im CR-Review `offen`. Doku und Architektur bleiben in der CR-Umsetzung unverändert.
+- **Grund:** Die Findings sind Runtime-Lücken im Prototypcode. Sichtbarkeit auf dem Fernseher und Tempo gehören zu T-007. Die Anleitung behauptet keine gemessene Fernseherwirkung.
+- **Verworfen:** CR-004 für Stil, Tests, Build oder T-007; Findings im CR-Review auf `behoben` setzen; E-9 oder `documentation.md` in der CR-Umsetzung nachziehen.
+- **Zurücknehmen:** Im Review-Dokument eine CR-ID ergänzen oder die Hinweise für die CR-Umsetzung um Doku-Änderungen erweitern.
+

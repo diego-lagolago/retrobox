@@ -1,6 +1,6 @@
 # Code-Review 2.3 — Prototyp: Spielbild auf beiden Geräten
 
-> **Inhalt:** Findings und Abgleich der Roadmap-Aufgabe 2.3 gegen den Umsetzungsstand, einschließlich Plan-Aufgaben T-001 bis T-006 und T-008, Abnahmekriterien, Übersetzbarkeit, Review-Entscheidungen und ungeprüfter Punkte.
+> **Inhalt:** Findings und Abgleich der Roadmap-Aufgabe 2.3 gegen den Umsetzungsstand, einschließlich Plan-Aufgaben T-001 bis T-006 und T-008, Abnahmekriterien, Übersetzbarkeit, Review-Entscheidungen, CR-Review-Bindungen 2026-12-31 und ungeprüfter Punkte.
 
 **Baseline:** Commit `ceb05a8e648c9b6a931a60d2e9696019bc5379f5` (`feat(airplay): keep the game picture on the iPad in fullscreen`, Refs: 2.3). Geprüfte Task-Datei: `.ai/feature-tasks/airplay-simultaneous-picture.md`. Zusätzlich Roadmap-Abnahme `.ai/roadmap.md` Abschnitt 2.3. Working Tree danach: `.ai/roadmap.md` uncommittet (Zelle Code-Review `🚧 WIP 2026-12-30`) sowie lokale Signierungs- und andere fremde Änderungen; der 2.3-Produktcode in den geprüften Dateien entspricht `ceb05a8e`. Nur Plan-Aufgaben mit `- [✅]` geprüft: T-001 bis T-006 und T-008. T-007 bleibt `- [ ]` mit `? wartet` und ist kein Finding.
 
@@ -45,6 +45,8 @@ E-7 gilt im Code: kein Umhängen von `gameMetalView` im Vollbildmodus. 1.1-Spieg
 - **Beschreibung:** Ist die Größe der Fernseher-`MTKView` und von `ExternalSceneDelegate.externalWindow` noch unter 1, gibt `startCitraSecondaryLayer` `true` zurück. `allocateSecondaryAirPlayLayer` läuft dann nicht. Der Kommentar spricht von einem späteren Retry, der Code plant keinen. `applyCurrentPath` wertet `true` als Erfolg, stoppt die Kopierschleife und startet die Fensterkopie nicht. Der Plan verlangt: scheitert das Anlegen schon im Code, gilt die Fensterkopie. Ein späteres `updateAirPlay` kann `applyCurrentPath` erneut treffen, ein Layout ohne weiteren Aufruf nicht. In Release bleibt der Citra-Erstweg dann ohne Zweit-Layer und ohne Kopie.
 - **Empfehlung:** Bei Größe unter 1 entweder `false` zurückgeben, damit die Fensterkopie startet, oder die View behalten und nach dem nächsten Layout `allocateSecondaryAirPlayLayer` wirklich erneut versuchen, ohne `true` als fertigen Zweit-Layer zu werten.
 - **Abnahmekriterium:** Bei Größe unter 1 liefert `startCitraSecondaryLayer` nicht `true` ohne Allokation und ohne Fensterkopie. Entweder startet die Fensterkopie, oder ein Layout-Retry ruft `allocateSecondaryAirPlayLayer` auf, sobald Breite und Höhe mindestens 1 sind. `applyCurrentPath` stoppt die Kopie nur, wenn der Zweit-Layer wirklich angelegt ist.
+- **CR-Review-Bindung (2026-12-31):** Nur `ManicEmu/ManicEmu/Sources/Business/AirPlay/AirPlayPictureDisplay.swift`, Methode `startCitraSecondaryLayer(on:)`. Nach den bestehenden Aufrufen `layoutIfNeeded` und dem Fallback auf `ExternalSceneDelegate.externalWindow`: wenn `size.width < 1` oder `size.height < 1`, `return false` statt `return true`. Den Kommentar „Size can still be zero on the first layout pass. Keep the secondary view and retry later.“ ersetzen durch einen englischen Kommentar, dass Größe unter 1 als gescheitertes Anlegen gilt. Keinen Layout-Retry, keinen Beobachter, kein `DispatchQueue.main.async`. `applyCurrentPath` bleibt unverändert: `false` führt über den bestehenden Zweig zur Fensterkopie und setzt bei Citra `citraPath = .windowCopy`. `copy.stop()` in `applyCurrentPath` bleibt nur hinter erfolgreichem `startCitraSecondaryLayer` (`true` nach Allokation). `ThreeDS.swift`, `PlayViewController.swift` und `AirPlayViewController.swift` für dieses Finding nicht ändern. Simulator-Zweig bleibt `return false`.
+- **Abnahme der CR-Umsetzung:** Bei Größe unter 1 nach dem Fenster-Fallback liefert `startCitraSecondaryLayer` `false`. Es gibt keinen Zweig, der `true` ohne `allocateSecondaryAirPlayLayer` zurückgibt. `applyCurrentPath` startet dann `startWindowCopy`. Die Kopierschleife stoppt nur, wenn `startCitraSecondaryLayer` nach erfolgreicher Allokation `true` liefert.
 
 ### CR-002
 
@@ -55,6 +57,8 @@ E-7 gilt im Code: kein Umhängen von `gameMetalView` im Vollbildmodus. 1.1-Spieg
 - **Beschreibung:** `copyCurrentFrame` bricht nur ab, wenn `sourceView.bounds` höchstens 1 Punkt groß ist. Danach nimmt Kandidat 1 `drawingSurface(in:)` und ruft dort `asImage()` auf. Die Zeichenfläche ist oft die erste `MTKView` unter `gameMetalView`. Deren `bounds` können noch 0 sein, während die Elternview schon Größe hat. `asImage()` übergibt `bounds.size` an `UIGraphicsImageRenderer`. Eine Größe 0 ist dort ungültig. Die Kopierschleife läuft je Bild. Dasselbe gilt für Kandidat 3, der `snapshotView` und erneut `asImage()` auf der Zeichenfläche nutzt.
 - **Empfehlung:** Vor jeder Aufnahme prüfen, dass die tatsächlich kopierte View Breite und Höhe größer 1 hat. Sonst `nil` zurückgeben und das nächste Bild abwarten.
 - **Abnahmekriterium:** `copyCurrentFrame` ruft `asImage()` und `snapshotView` nur auf, wenn die kopierte View Breite und Höhe größer 1 hat. Eine noch ungelegte `MTKView` unter einer schon großen `gameMetalView` beendet den Tick ohne Aufnahme und ohne Renderer mit Größe 0.
+- **CR-Review-Bindung (2026-12-31):** Nur `ManicEmu/ManicEmu/Sources/Business/AirPlay/AirPlayPictureCopy.swift`, Methode `copyCurrentFrame()`. Unmittelbar nach `let surface = Self.drawingSurface(in: sourceView)` denselben Guard wie für `sourceView` ergänzen: `guard surface.bounds.width > 1, surface.bounds.height > 1 else { return nil }`. Schwelle bleibt `> 1`, nicht `>= 1`. Der Guard gilt für alle drei Kandidaten, bevor `surface.asImage()`, `copyMetalLayer(from: surface)` oder `copySnapshotView(from: surface)` läuft. `Tools/Extensions/UIViewExtensions.swift` `asImage()` nicht ändern. `copySnapshotView` nicht extra umbauen: der Snapshot bekommt `frame = view.bounds` der bereits geprüften Fläche. `PlayViewController.swift` und die übrigen `asImage()`-Aufrufer nicht ändern.
+- **Abnahme der CR-Umsetzung:** `copyCurrentFrame` gibt `nil` zurück, wenn `drawingSurface(in:)` eine View mit Breite oder Höhe höchstens 1 liefert, auch wenn `sourceView` schon größer ist. In diesem Tick gibt es kein `asImage()`, kein `snapshotView` und keinen `UIGraphicsImageRenderer` mit Größe 0. `asImage()` in `UIViewExtensions.swift` ist unverändert.
 
 ### CR-003
 
@@ -65,6 +69,8 @@ E-7 gilt im Code: kein Umhängen von `gameMetalView` im Vollbildmodus. 1.1-Spieg
 - **Beschreibung:** 1.2 ruft `updateAirPlay` wiederholt auf. Bei gleicher Quelle ruft `start` erneut `applyCurrentPath` und damit `addPictureCopyView`. Die Methode entfernt die Unteransichten und hängt dieselbe Kopien-View wieder ein, setzt die Kanten aber mit `snp.makeConstraints` statt `remakeConstraints`. Jeder weitere Aufruf legt dieselben vier Kanten erneut an. Die alte `addLibretroView` hatte dasselbe Muster; der Prototyp trifft es bei jedem 1.2-Aufruf, während das Bild auf dem iPad bleibt.
 - **Empfehlung:** In `addPictureCopyView` `remakeConstraints` verwenden oder Constraints nur setzen, wenn die View neu in den Container kommt.
 - **Abnahmekriterium:** Nach mehreren `updateAirPlay`-Aufrufen bei laufender Vollbild-Kopie hat die Kopien-View genau einen Satz Kanten zum Container. `addPictureCopyView` legt bei erneutem Einsetzen keine zweite Constraint-Gruppe an.
+- **CR-Review-Bindung (2026-12-31):** Nur `ManicEmu/ManicEmu/Sources/Business/AirPlay/ViewController/AirPlayViewController.swift`, Methode `addPictureCopyView(_:)`. Den Aufruf `copyView.snp.makeConstraints` durch `copyView.snp.remakeConstraints` ersetzen. Die Closure bleibt `make.edges.equalToSuperview()`. Nicht die Variante „Constraints nur setzen, wenn die View neu eingesetzt wird“. `addLibretroView` nicht ändern. `AirPlayPictureDisplay.swift` und `PlayViewController.updateAirPlay` für dieses Finding nicht ändern. SnapKit 6.0.0 `makeConstraints` ruft `NSLayoutConstraint.activate` und hängt die Constraint an die View; `remakeConstraints` entfernt zuerst die gespeicherten SnapKit-Constraints.
+- **Abnahme der CR-Umsetzung:** `addPictureCopyView` setzt die Kanten der Kopien-View mit `snp.remakeConstraints` und `make.edges.equalToSuperview()`. Nach wiederholtem Aufruf bleibt genau eine SnapKit-Kantengruppe an der Kopien-View. `addLibretroView` bleibt unverändert.
 
 ## Prüfbereiche
 
@@ -126,3 +132,43 @@ Maßstab: `project-autonomy.md`, Plan 2.3, E-7, E-9, Roadmap-Abnahme 2.3.
 - Ob `aiplayScaledDimensions` für einen späteren Fernseherweg wieder gesetzt werden muss. Im Prototyp ungenutzt, solange das Bild auf dem iPad bleibt.
 - Release ohne `DEBUG`/`SIDE_LOAD`: Mitgliedschaft und verstecktes AirPlay-Fenster.
 - Working Tree enthält fremde uncommittete Änderungen außerhalb des 2.3-Codes; die wurden nicht als 2.3-Stand gewertet.
+
+## CR-Review 2026-12-31
+
+Maßstab: Entscheidungen in `roadmap.md` und `architecture.md`, keine Daten verlieren, leicht rückgängig, wenig Änderung am Original, einfachste Lösung. Die Kennungen CR-001, CR-002 und CR-003 bleiben. Es gibt keine neue CR-ID. Der Status in der Tabelle bleibt `offen`.
+
+Dieses CR-Review prüft das Review-Dokument als Eingabe für `plan-run` (Spalte CR-Umsetzung). Es ist kein neues Code-Review. Jedes Finding wurde am genannten Code in `731f8f74` gegengelesen; der 2.3-Produktcode entspricht weiter `ceb05a8e`. Kein Build, keine Typprüfung durch den Compiler, kein Lauf auf Simulator oder Gerät.
+
+Kaltstarttauglichkeit vorher: etwa 40 %. Alle drei Findings nannten Fundstelle und Lücke, ließen aber die Umsetzung offen: CR-001 zwei Wege (`false` und Fensterkopie oder Layout-Retry), CR-002 ohne Datei der Prüfung und ohne Schwelle gegenüber `asImage()`, CR-003 zwei Constraint-Wege. `plan-run` sucht Checkboxen und Task-IDs; beides fehlt, ohne die CR-IDs und den Erledigt-Marker zu binden. Nachher: 100 %. Jedes Finding hat Datei, Prüfung bzw. Rückgabewert und Constraint-Aufruf. Die CR-Umsetzung ist ohne Rückfrage startbar.
+
+### Entscheidungen
+
+- **CR-001 bleibt und ist bestätigt.** `startCitraSecondaryLayer` gibt bei Größe unter 1 nach `layoutIfNeeded` und Fenster-Fallback `true` zurück, ohne `allocateSecondaryAirPlayLayer`. `applyCurrentPath` stoppt dann die Kopie. `allocateSecondaryAirPlayLayer` in `ThreeDS.swift` würde Größe unter 1 selbst mit `false` ablehnen; der frühe `true`-Zweig umgeht das. Verworfen: das Finding streichen, weil `updateAirPlay` später erneut kommen kann.
+- **CR-001 Umsetzung: `false` und Fensterkopie.** Größe unter 1 gilt als gescheitertes Anlegen im Sinne von T-005 und E-9. `startCitraSecondaryLayer` liefert `false`. Der bestehende `applyCurrentPath`-Zweig startet `startWindowCopy` und setzt bei Citra `citraPath = .windowCopy`. Kein Layout-Retry. Verworfen: die View behalten und nach dem nächsten Layout wirklich `allocateSecondaryAirPlayLayer` aufrufen. Ein Retry bräuchte einen neuen Auslöser, weil der Kommentar „retry later“ keinen hat, und müsste `true` weiter als unfertigen Zweit-Layer behandeln. Ein späteres `updateAirPlay` in derselben Sitzung versucht den Zweit-Layer nach dem Fallback nicht erneut, weil `applyCurrentPath` den Pfad schon auf Fensterkopie gesetzt hat. `stop()` setzt `citraPath` wieder auf `.secondaryLayer`.
+- **CR-002 bleibt und ist bestätigt.** `copyCurrentFrame` prüft nur `sourceView`. `drawingSurface(in:)` kann die erste nested `MTKView` liefern. `asImage()` übergibt `bounds.size` an `UIGraphicsImageRenderer`. Kandidat 3 ruft `snapshotView` und `asImage()` auf derselben Fläche. Verworfen: das Finding streichen, weil die Elternview oft schon Größe hat.
+- **CR-002 Umsetzung: Guard in `copyCurrentFrame`.** Nur `AirPlayPictureCopy.swift`. Nach `drawingSurface` derselbe Guard wie für `sourceView`: Breite und Höhe `> 1`, sonst `nil`. Gilt für alle drei Kandidaten. `UIViewExtensions.asImage()` bleibt, weil die Datei zum Original gehört und andere Aufrufer Screenshots darüber machen. Verworfen: Guard in `asImage()`; eigene Guards in `copySnapshotView`; Schwelle `>= 1`.
+- **CR-003 bleibt und ist bestätigt.** `addPictureCopyView` hängt dieselbe Kopien-View nach `removeFromSuperview` wieder ein und ruft `snp.makeConstraints`. SnapKit 6.0.0 `makeConstraints` aktiviert neue Layout-Constraints und speichert sie an der View, ohne die vorherigen SnapKit-Constraints zu entfernen. `remakeConstraints` entfernt zuerst. Wiederholtes `updateAirPlay` trifft `start` → `applyCurrentPath` → `addPictureCopyView`. Verworfen: das Finding streichen, nur weil `removeFromSuperview` Layout-Constraints der Hierarchie lösen kann; die SnapKit-Liste an der View bleibt ohne `remakeConstraints` bestehen.
+- **CR-003 Umsetzung: `remakeConstraints`.** Nur `AirPlayViewController.addPictureCopyView`, gleicher Kantenblock `make.edges.equalToSuperview()`. Verworfen: Constraints nur setzen, wenn die View neu eingesetzt wird. `addLibretroView` bleibt, der Prototyp ruft den Umzug nicht auf.
+- **Keine neue CR-ID.** Stil, fehlende Tests, fehlender Build und die T-007-Messung bleiben außerhalb. Kandidat 2 mit `getBytes` bleibt Ungeprüft, kein Finding. Verworfen: CR-004 für eines dieser Themen.
+- **T-007, Geräteprüfung, Fork und Tempo bleiben außerhalb.** Die CR-Umsetzung misst nicht, legt keinen Fork an und trägt 2.4 nicht ein. T-007 bleibt `- [ ]` mit `? wartet`. Verworfen: die Geräteprüfung als Aufgabe der CR-Umsetzung.
+- **Doku und Architektur unverändert.** `documentation.md`, `.ai/features.md`, `architecture.md` und `device-checks.md` beschreiben den Prototyp bereits ohne gemessene Fernseherwirkung. Die Findings ändern kein sichtbares Anwenderverhalten. Verworfen: E-9 oder die Anleitung in der CR-Umsetzung nachziehen.
+- **Aufgabenkennung.** CR-001 bis CR-003 bleiben. Keine `T-`-IDs. Verworfen: die Findings in T-001 umbenennen.
+- **Erledigt-Marker.** Die Spalte Status bleibt. Die CR-Umsetzung setzt jedes umgesetzte Finding auf `behoben`. Verworfen: Checkboxen wie im allgemeinen `plan-run`; den Status nur im Chat führen.
+- **Priorität.** CR-001, dann CR-002, dann CR-003, wie im Review.
+
+### Hinweise für die CR-Umsetzung
+
+- CR-001, CR-002 und CR-003 umsetzen, in dieser Reihenfolge, genau nach der CR-Review-Bindung am jeweiligen Finding.
+- CR-001: nur `AirPlayPictureDisplay.swift`, `startCitraSecondaryLayer(on:)`, Größe unter 1 liefert `false`. `applyCurrentPath`, `ThreeDS.swift` und `PlayViewController.swift` nicht ändern.
+- CR-002: nur `AirPlayPictureCopy.swift`, Guard auf `surface.bounds` mit `> 1` in `copyCurrentFrame()`. `UIViewExtensions.asImage()` nicht ändern.
+- CR-003: nur `AirPlayViewController.addPictureCopyView(_:)`, `copyView.snp.makeConstraints` wird `copyView.snp.remakeConstraints`, Closure unverändert. `addLibretroView` nicht ändern.
+- Keine neue Swift-Datei, kein Eintrag in `project.pbxproj`, Submodule unverändert, `gameMetalView` nicht umhängen.
+- `documentation.md`, `.ai/features.md`, `architecture.md`, `device-checks.md` und `.ai/roadmap.md` nicht ändern.
+- Abschnitt Ungeprüft, T-007, Geräteprüfung, Fork und Tempo nicht als umzusetzende Aufgaben behandeln. Die Prüfung bleibt fällig unter `.ai/manual-tasks/device-checks.md`.
+- Nach jedem Finding den Status in der Tabelle auf `behoben` setzen.
+- `.ai/roadmap.md` in der CR-Umsetzung nicht ändern. Danach endet die CR-Umsetzung. Review-Check folgt als nächster Prozessschritt.
+- Die App in diesem Schritt nicht bauen und nichts als gebaut oder getestet melden.
+
+### Verbliebene offene Punkte
+
+_Keine_ für die CR-Umsetzung. Die Geräteprüfung 2.3 und T-007 bleiben fällig und gehören nicht zur CR-Umsetzung. Ob der erste Citra-Layout-Pass am Gerät die Größe unter 1 trifft, und ob `drawHierarchy` ein Fernseherbild liefert, bleibt Ungeprüft.
