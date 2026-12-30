@@ -396,3 +396,10 @@
 - **Verworfen:** `PlayViewController` für den Bildschirmwechsel umbauen. Die sechs `performAction`-Zweige auf iOS sperren. Nur `availableOptions` ändern. Die ganze `project.pbxproj` neu erzeugen. Die überholten Pixelziele im Lauf doch umsetzen.
 - **Zurücknehmen:** Den Plan auf den Stand vor dem Plan-Review zurücksetzen und die Umsetzung ohne diese Präzisierungen starten.
 
+## Aufräumen 2.4 und Rest 2.2, CR-Review (2026-12-31)
+
+- **Entscheidung:** CR-001 bleibt. Die CR-Umsetzung entfernt in `AirPlayMetalFrameTap.swift` nur `onBlitFailure` und `reportFailure()` und streicht an den vier Blit-Fehlerstellen den Aufruf, mit weiterem `return false`. Present-Hooks, Blit und Fernseheranzeige bleiben. T-008 bleibt Geräteaufgabe und wird nicht als Finding geführt.
+- **Grund:** Nach dem Lösen der Messhilfe ist der Fehlschlag-Anschluss tot. Der Plan erlaubte, die Mitschnitt-Datei für einen Messanschluss zu ändern. Ein leeres `return` würde den Abbruch von `blitIfGameDrawable` unsichtbar machen.
+- **Verworfen:** CR-001 streichen. Die Datei weiter unangetastet lassen. An den Fehlerstellen sofort auf Weg 1 zurückfallen. T-008 als CR-002 führen.
+- **Zurücknehmen:** CR-001 wieder als offen belassen und den Fehlschlag-Anschluss stehen lassen.
+
