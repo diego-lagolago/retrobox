@@ -16,6 +16,28 @@
 - **Verworfen:** Daraus kritische Findings machen, weil ohne Gerät nicht feststeht, ob die Spiegelung am versteckten Fenster scheitert.
 - **Zurücknehmen:** Findings im Review-Dokument nachziehen, falls die Geräteprüfung zeigt, dass der Fernseher ohne Vollbildmodus nicht spiegelt.
 
+## 1.2 Bild wechselt zuverlässig, Plan (2026-12-30)
+
+- **Entscheidung:** „Menü“ in der Abnahme von 1.2 ist das Spielmenü bei laufendem Spiel. Verbinden und Trennen in der Spiel-Bibliothek zählt als „vor dem Spiel“.
+- **Grund:** `PlayViewController` und damit `updateAirPlay` existieren nur während eines Spiels. Die Roadmap nennt „vor dem Spiel, im Spiel und im Menü“ als drei Lagen.
+- **Verworfen:** Menü als Einstellungen der App. Die Sammlung ohne Spiel ist schon „vor dem Spiel“.
+- **Zurücknehmen:** Im Plan `.ai/feature-tasks/airplay-picture-handoff.md` die Begriffsdefinition und die Geräte-Schritte anpassen.
+
+- **Entscheidung:** Auf Verbinden wartet die App auf jeder iOS-Version eine Runde der Hauptschleife und ruft `updateAirPlay` zusätzlich aus `ExternalSceneDelegate.willConnectTo` und `sceneDidDisconnect` auf. Der Rückhol-Zweig prüft `airPlayViewController` nicht mehr. Nach `didActivate` folgt `updateAirPlay`. `PlayViewController` beobachtet `Settings.airPlay`.
+- **Grund:** Der Code setzt Delegate-Zustand erst in `willConnectTo` und holt das Bild nur zurück, wenn der schwache Controller noch existiert. Delta wartet ab iOS 27 eine Runde. Die Header sichern keine Reihenfolge. Der Schalter und der Hintergrund rufen `updateAirPlay` heute nicht auf. Die Abnahme verlangt jedes Mal den richtigen Ort, auch nach dem Hintergrund.
+- **Verworfen:** Nur auf iOS 27 warten wie Delta; feste Verzögerung in Sekunden; nur die Notification ohne Delegate-Aufruf; Rückholen weiter an den Controller binden; E-7 in 1.2 umsetzen.
+- **Zurücknehmen:** Die Tasks T-001 bis T-004 im Plan und später den Code auf den vorherigen Aufrufpfad setzen.
+
+- **Entscheidung:** Ab iOS 27 folgt `UISceneAccessoryRegistration.isEnabled` Mitgliedschaft und Vollbildmodus. Die Registrierung selbst bleibt an Start und Ende des Spiels gebunden. `Info.plist` bleibt.
+- **Grund:** Der Code setzt `isEnabled` fest auf `true`. Delta schaltet die Anmeldung mit seiner Einstellung. Ohne Vollbildmodus soll die Spiegelung aus 1.1 möglich bleiben. Unter iOS 27 gibt es diese API nicht.
+- **Verworfen:** Weiter immer anmelden; die Registrierung bei jedem Umschalten neu anlegen und abmelden; `Info.plist` schon jetzt umbauen, bevor ein Gerät zeigt, dass die Spiegelung sonst scheitert.
+- **Zurücknehmen:** In T-005 wieder fest `isEnabled = true` setzen.
+
+- **Entscheidung:** 1.2 ändert keine Submodule, legt keine neue Swift-Datei an und lässt Bugs 4 und 5 sowie E-7 unberührt.
+- **Grund:** Größe, Lage, Verbinden und Trennen gehen laut `architecture.md` in der App. E-7 ist Auftrag von 2.3. Bugs 4 und 5 ändern Cursor und Meldungen.
+- **Verworfen:** Fork von Libretro oder DeltaCore; eigene Hilfsdatei; Bug 4 oder 5 in 1.2 mitziehen; iPad im Vollbildmodus schon jetzt das Spiel zeigen lassen.
+- **Zurücknehmen:** Plan um die zurückgestellten Punkte erweitern.
+
 ## CR-Review 1.1 (2026-12-30)
 
 - **Entscheidung:** CR-001 fügt in `documentation.md` genau den Satz „Der Schalter ist nach der Einrichtung eingeschaltet.“ ein, im Absatz mit dem Ort des Schalters. `.ai/features.md` bleibt unverändert. Die Anleitung nennt weder das Ausschalten zum Spiegeln noch die Mitgliedschaft.
