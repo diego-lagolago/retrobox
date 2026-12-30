@@ -210,8 +210,8 @@
 
 ## 2.3 Messung und Folge 2.4 (2026-12-31)
 
-- **Entscheidung:** Die gemeldeten Werte 25–26, 19–21 und 1 sind Weg 1 mit 25–26 Kopien je Sekunde und 19–21 ms je Kopie. 2.3 gilt funktional als abgenommen. Die Kopie bremst das Spiel. Als nächste Arbeit steht 2.4 vor 2.2: zuerst Weg 2 und 3 ohne neuen Bau messen, dann einen App-Weg wählen oder das Tempo in der App halten. Ein Fork bleibt Benutzer-Schritt und ist noch nicht verlangt. 2.4 wird nicht begonnen, bevor der Benutzer die nächste Aufgabe freigibt.
+- **Entscheidung:** Die gemeldeten Werte 25–26, 19–21 und 1 sind Weg 1 mit 25–26 Kopien je Sekunde und 19–21 ms je Kopie. 2.3 gilt funktional als abgenommen. Die Kopie bremst das Spiel. Als nächste Arbeit steht 2.4 vor 2.2: zuerst Weg 2 und 3 ohne neuen Bau messen. Danach werden die Ergebnisse vorgelegt, mit Vor- und Nachteilen von Weg 2 und Weg 3 gegen Weg 1. Der Vollbildweg wird erst danach gewählt. Ein Fork bleibt Benutzer-Schritt und ist noch nicht verlangt. 2.4 wird nicht begonnen, bevor der Benutzer die nächste Aufgabe freigibt.
 - **Grund:** Die Einblendung zeigt Kopien je Sekunde, Dauer in Millisekunden und die Wegnummer. Weg 1 ist der Libretro-Erstweg. Die Roadmap verlangt, dass die Kopie das Spiel nicht bremst. Weg 2 und 3 sind ohne neuen Bau prüfbar und ungemessen. Der vorherige Auftrag lässt die nächste Aufgabe erst nach der Freigabe beginnen.
-- **Verworfen:** Die drei Zahlen als etwas anderes lesen. Sofort einen Fork verlangen. 2.2 auf der langsamen Kopie beginnen. 2.4 sofort umsetzen.
+- **Verworfen:** Die drei Zahlen als etwas anderes lesen. Sofort einen Fork verlangen. 2.2 auf der langsamen Kopie beginnen. 2.4 sofort umsetzen. Den Vollbildweg ohne Vorlage der Messung wählen.
 - **Zurücknehmen:** 2.4 aus der Roadmap nehmen und den Stand unter 2.3 wieder auf die offene Messung setzen. E-10 in `architecture.md` stehen lassen oder als abgelöst markieren, nicht löschen.
 

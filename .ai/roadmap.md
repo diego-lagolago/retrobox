@@ -72,7 +72,7 @@ _Keine._
 - **Soll:** Im Vollbildmodus bleibt das Spielbild auf iPad und Fernseher. Das Tempo ist nicht schlechter als ohne die Kopie.
 - **Hängt ab von:** 2.3.
 - **Zuerst messen, ohne neuen Bau:** In `ManicEmuDebug` Weg 2 und Weg 3 antippen und je Weg notieren, ob der Fernseher ein laufendes Bild zeigt, und die drei Zahlen der Einblendung.
-- **Danach:** Trägt ein App-Weg das Bild ohne die Bremsung, wird er der Vollbildweg. Sonst eine kleinere Kopie in der App. Ein Libretro-Fork bleibt Benutzer-Schritt, wenn kein App-Weg das Tempo hält.
+- **Danach, vom Benutzer verlangt (2026-12-31):** Die Messergebnisse werden vorgelegt, mit den Vor- und Nachteilen von Weg 2 und Weg 3, jeweils gegen den schon gemessenen Weg 1. Der Vollbildweg wird erst nach dieser Vorlage gewählt. Trägt kein App-Weg das Bild ohne die Bremsung, bleibt eine kleinere Kopie in der App oder ein Libretro-Fork als Benutzer-Schritt.
 - **Abnahme:**
   - DS im Vollbildmodus: iPad und Fernseher zeigen das laufende Spielbild, der Stift trifft den Touchscreen.
   - Das Tempo mit Vollbildkopie ist nicht schlechter als ohne AirPlay.
