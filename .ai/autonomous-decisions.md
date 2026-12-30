@@ -273,3 +273,20 @@
 - **Verworfen:** Sofort `⏸ wartet` wegen Fork. Den Langsamer-Satz bis zur Messung stehen lassen, obwohl Weg 1 nicht mehr der Regelweg ist. Bug 8 in 2.4 ziehen.
 - **Zurücknehmen:** Plan auf Fork-Hinweis, alten Anleitungssatz oder Citra-Abnahme setzen.
 
+## 2.4 Vollbildkopie bremst das Spiel nicht, Plan-Review (2026-12-31)
+
+- **Entscheidung:** Die Zuordnung Drawable zur Spiel-Layer nutzt zuerst `CAMetalDrawable.layer` und zusätzlich die gemerkte Identität nach mithörendem `-[CAMetalLayer nextDrawable]`. `MTLDrawable.layer` wird nicht vorausgesetzt.
+- **Grund:** `presentDrawable:` nimmt `id<MTLDrawable>`. Dort gibt es öffentlich keine Layer. `CAMetalDrawable.layer` steht im iOS-SDK dieses Projekts.
+- **Verworfen:** Nur die Layer-Eigenschaft ohne Identitätsliste. Private Layer-Selektoren. Sofortiger Fork.
+- **Zurücknehmen:** Den Abschnitt „Zuordnung Drawable → Spiel-Layer“ im Plan kürzen.
+
+- **Entscheidung:** Der Hook swizzelt die öffentlichen Present-Selektoren von Befehlspuffer und Drawable sowie `nextDrawable`. Original immer aufrufen. `contents` als `CGImage` gehört nicht zum reparierten Weg. DEBUG-Weg 2 ist nach T-003 der reparierte Mitschnitt, nicht der heutige `currentDrawable`-Weg.
+- **Grund:** Libretro-Metal nutzt `presentDrawable:`. MoltenVK, PS2 und Vita sind ohne Lauf nicht auf einen Selektor festzulegen. Ein stehengebliebenes `contents` könnte wieder einfrieren. E-12 verbietet den heutigen Weg 2 auch in DEBUG nach dem Umbau.
+- **Verworfen:** Nur `presentDrawable:`. Hook nur in `metal.m`. `contents` als ersten Versuch. Heutigen Weg 2 in DEBUG behalten.
+- **Zurücknehmen:** Hook-Liste, `contents`-Satz und Tippzyklus im Plan auf den Stand vor dem Review setzen.
+
+- **Entscheidung:** Nach 30 Spiel-Presents ohne erfolgreichen Blit fällt die Sitzung auf Weg 1 zurück. T-004 zählt beim reparierten Weg gelungene Blits, nicht `copyCurrentFrame`. T-007 ersetzt nur den heutigen Vollbild-Absatz. T-006 ist ohne Gerät nicht abschließbar.
+- **Grund:** Ein scharfer Mitschnitt ohne Bild ließe den Fernseher einfrieren. Der Mitschnitt liefert kein `UIImage`. Sonst kann plan-run den ganzen AirPlay-Abschnitt umschreiben oder T-006 als Code-Aufgabe abhaken.
+- **Verworfen:** Unbegrenzt das letzte Bild halten. Altes `nil`-Kriterium für Weg 2. Den ganzen AirPlay-Abschnitt neu schreiben. Den Satz „T-001 bis T-006 ohne Gerät abschließbar“ stehen lassen.
+- **Zurücknehmen:** Die 30er-Regel, das T-004-Kriterium, den T-007-Zusatz und den Kontextsatz im Plan zurücksetzen.
+
