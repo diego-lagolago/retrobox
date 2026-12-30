@@ -304,3 +304,10 @@
 - **Verworfen:** CR nur wegen `? wartet`, Testaussetzung, Citra-Absturz, fehlender Fernseher-Anordnung oder `class_getInstanceMethod` ohne belegten Bruch.
 - **Zurücknehmen:** Findings nachziehen, falls die Geräteprüfung oder ein iOS-Lauf zeigt, dass fremde Presents brechen.
 
+## CR-Review 2.4 (2026-12-31)
+
+- **Entscheidung:** CR-001 präsentiert das Fernseher-Drawable auf dem Fehlerpfad mit `drawable.present()`. CR-002 wechselt zwei Zieltexturen; sind beide gehalten, entfällt der Kopierversuch. CR-003 verschiebt das Original-`drawable.present` in den Completed-Handler des eigenen Kopier-Puffers, ohne zu warten. CR-004 setzt Aspect-Fit an der Fernseher-View. CR-005 entfernt das ungelesene Feld.
+- **Grund:** Present ist der öffentliche Freigabeweg. Eine Textur reicht nicht gegen gleichzeitiges Schreiben und Lesen. Main darf nicht blockieren. Aspect-Fit ist die kleinste Änderung für dasselbe Seitenverhältnis wie Weg 1. 2.2 bleibt draußen.
+- **Verworfen:** Drawable ohne Present fallen lassen. Eine Textur plus Extra-Kopie. `waitUntilCompleted` auf Main. Letterbox-Blit. Das tote Feld künstlich lesen.
+- **Zurücknehmen:** Die CR-Review-Bindungen im Review-Dokument auf die jeweils verworfenen Wege setzen.
+
