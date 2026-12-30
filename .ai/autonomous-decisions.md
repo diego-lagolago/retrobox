@@ -318,3 +318,10 @@
 - **Verworfen:** Trotzdem in die gehaltene Schreibtextur kopieren. Auf die Freigabe warten.
 - **Zurücknehmen:** Die beiden Sperren in `blitIfGameDrawable` entfernen und nur den Fall „beide Texturen gehalten“ behalten.
 
+## Review-Check 2.4 (2026-12-31)
+
+- **Entscheidung:** Alle fünf Findings bleiben `behoben`. Ein erneutes Code-Review folgt nicht. Die Prozesskette von 2.4 ist damit ohne Gerätedurchlauf durch.
+- **Grund:** Der Review-Check hat jedes Finding am Code nach `58d9dcd2` gegen die CR-Review-Bindung gelesen. Kein Drift, keine Regression, kein neuer Produktcode außerhalb der CR-Fixes.
+- **Verworfen:** Review-Check nur auf die Status-Spalte stützen. Wegen `? wartet` an T-006 ein neues Code-Review starten.
+- **Zurücknehmen:** Review-Check-Datum in der Roadmap leeren und den Abschnitt Review-Check im Review-Dokument entfernen.
+

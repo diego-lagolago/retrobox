@@ -51,7 +51,7 @@ _Keine._
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
 | 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | [2026-12-30](./feature-tasks/airplay-simultaneous-picture.md) | 2026-12-30 | 2026-12-30 | [2026-12-31](./code-review-airplay-simultaneous-picture-2026-12-30.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
-| 2.4 | Vollbildkopie bremst das Spiel nicht | M | [2026-12-31](./feature-tasks/airplay-copy-without-slowdown.md) | 2026-12-31 | 2026-12-31 | [2026-12-31](./code-review-airplay-copy-without-slowdown-2026-12-31.md) | 2026-12-31 | 2026-12-31 | 🚧 WIP 2026-12-31 |
+| 2.4 | Vollbildkopie bremst das Spiel nicht | M | [2026-12-31](./feature-tasks/airplay-copy-without-slowdown.md) | 2026-12-31 | 2026-12-31 | [2026-12-31](./code-review-airplay-copy-without-slowdown-2026-12-31.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
 | 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M |  |  |  |  |  |  |  |
 | 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M |  |  |  |  |  |  |  |
 
@@ -70,7 +70,7 @@ _Keine._
 ### 2.4 Vollbildkopie bremst das Spiel nicht
 
 - **Befund (2026-12-31):** PS1, PS2 und PSP: Weg 1 gut, Weg 2 friert nach dem ersten Bild ein, Weg 3 schwarz. DS danach ebenso, Weg 1 dort weiter langsam. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Ohne Vollbildmodus spiegeln die geprüften Emulatoren. Der Fehler am oberen 3DS-Bildschirm erscheint auch auf dem Gerät und gehört nicht zu AirPlay. Die erste DS-Lesung, Weg 2 sei ein laufendes Bild mit 50–60 Kopien je Sekunde und 0 ms, gilt nicht mehr. Citra-Absturz: [`bugs.md`](./bugs.md) → Bug 8.
-- **Gewählt (2026-12-31):** Weg 2 bleibt bevorzugt, aber erst wenn das Einfrieren behoben ist. Siehe [`architecture.md`](./architecture.md) → E-12. Der ausgelieferte Code steht auf Weg 1.
+- **Gewählt (2026-12-31):** Weg 2 bleibt bevorzugt, aber erst wenn das Einfrieren behoben ist. Siehe [`architecture.md`](./architecture.md) → E-12, abgelöst durch E-13. Der ausgelieferte Nicht-Citra-Code ist der reparierte Present-Mitschnitt.
 - **Soll:** Im Vollbildmodus bleibt das Spielbild auf iPad und Fernseher. Das Tempo ist nicht schlechter als ohne die Kopie. Der Fernseher zeigt jedes Bild neu.
 - **Hängt ab von:** 2.3.
 - **Stand 2026-12-31:** Umgesetzt, am Gerät ungeprüft. Ausgelieferter Nicht-Citra-Weg ist der reparierte Present-Mitschnitt. Siehe [`architecture.md`](./architecture.md) → E-13. Citra-Absturz bleibt Bug 8 und ist nicht Teil von 2.4.
