@@ -117,3 +117,23 @@ Kaltstarttauglichkeit vorher: etwa 60 %. „Keine Findings“ stand fest, die CR
 ### Verbliebene offene Punkte
 
 _Keine._ Die Geräteprüfung 1.2 bleibt fällig und gehört nicht zur CR-Umsetzung.
+
+## Review-Check 2026-12-30
+
+Geprüfter Stand: Commit `b2f7e3df56e2b9e5c7f694209a0f135721307d3e` (`docs(airplay): record empty 1.2 review implementation`, Refs: 1.2), Working Tree danach nur `.ai/roadmap.md` uncommittet (Zelle Review-Check `🚧 WIP 2026-12-30`). Vergleich gegen Baseline `d206296a07c31d7be0767dda020d1d27af45932f`. Commits dazwischen: `2bd83f37` (Review-Dokument), `6d86f54f` (CR-Review), `b2f7e3df` (CR-Umsetzung, nur Roadmap-Zelle). App-Code seit der Baseline unverändert.
+
+| Finding | Status vorher | Status nachher |
+|---|---|---|
+| – | – | – |
+
+Zusammenfassung: 0 neu `behoben`, 0 `drift`, 0 Regressionen. Es gibt keine CR-ID. Die Dummy-Zeile blieb `–`. Der CR-Review-Stand „nichts umsetzen“ gilt weiter.
+
+Stichprobe am Code in `b2f7e3df`: Rückhol-Zweig von `updateAirPlay` ohne `airPlayViewController`; Vollbild-Zweig weiter nur bei vorhandenem Controller; `usesCustomLayout` bleibt die 1.1-Bedingung; externe Szenen über `session.role`; `Settings.airPlay` beobachtet; `isEnabled` an Mitgliedschaft und Vollbildmodus. `documentation.md` beschreibt Verbinden, Trennen und Hintergrund.
+
+Nicht abgedeckte Änderungen an ursprünglich betroffenen Dateien: keine. `PlayViewController.swift`, `ExternalSceneDelegate.swift`, `documentation.md`, `.ai/architecture.md`, `.ai/features.md`, `.ai/manual-tasks/device-checks.md`, `.ai/bugs.md` und `.ai/feature-tasks/airplay-picture-handoff.md` sind seit der Baseline unverändert.
+
+Prozessänderungen der Kette, keinem Finding zuzuordnen und ohne Produktwirkung: Review-Dokument inklusive CR-Review, Roadmap-Zellen, Protokoll in `.ai/autonomous-decisions.md`.
+
+Empfehlung erneutes Code-Review: nein. Kein Finding, kein neuer Produktcode, keine Drift.
+
+Ungeprüft wie beim Review: kein Build, keine Typprüfung, kein Lauf auf Simulator oder Gerät; Verbinden, Trennen, Hintergrund und Schalterwechsel, Spiegelung bei `isEnabled == false`, Citra/`SIMULATOR`, Release ohne `DEBUG`/`SIDE_LOAD`, iPhone nur optional. Die Geräteprüfung 1.2 bleibt fällig.
