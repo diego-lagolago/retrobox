@@ -1,0 +1,128 @@
+# Code-Review 2.3 — Prototyp: Spielbild auf beiden Geräten
+
+> **Inhalt:** Findings und Abgleich der Roadmap-Aufgabe 2.3 gegen den Umsetzungsstand, einschließlich Plan-Aufgaben T-001 bis T-006 und T-008, Abnahmekriterien, Übersetzbarkeit, Review-Entscheidungen und ungeprüfter Punkte.
+
+**Baseline:** Commit `ceb05a8e648c9b6a931a60d2e9696019bc5379f5` (`feat(airplay): keep the game picture on the iPad in fullscreen`, Refs: 2.3). Geprüfte Task-Datei: `.ai/feature-tasks/airplay-simultaneous-picture.md`. Zusätzlich Roadmap-Abnahme `.ai/roadmap.md` Abschnitt 2.3. Working Tree danach: `.ai/roadmap.md` uncommittet (Zelle Code-Review `🚧 WIP 2026-12-30`) sowie lokale Signierungs- und andere fremde Änderungen; der 2.3-Produktcode in den geprüften Dateien entspricht `ceb05a8e`. Nur Plan-Aufgaben mit `- [✅]` geprüft: T-001 bis T-006 und T-008. T-007 bleibt `- [ ]` mit `? wartet` und ist kein Finding.
+
+| ID | Kategorie | Schweregrad | Status | Kurzbeschreibung |
+|----|-----------|-------------|--------|------------------|
+| CR-001 | Runtime-Risiken | mittel | offen | Citra-Zweit-Layer gilt bei Größe 0 als gestartet, ohne Layer und ohne Fensterkopie |
+| CR-002 | Runtime-Risiken | mittel | offen | `asImage()` läuft auf der Zeichenfläche, die Größenprüfung gilt nur für `sourceView` |
+| CR-003 | Runtime-Risiken | niedrig | offen | Wiederholtes `updateAirPlay` legt dieselben SnapKit-Kanten erneut an |
+
+## Abgleich der Plan-Aufgaben
+
+Geprüft am Code in `ceb05a8e`, nicht am Gerät. Pfade relativ zu `ManicEmu/ManicEmu/Sources/`.
+
+| Aufgabe | Ergebnis aus dem Code |
+|---|---|
+| T-001 Code-Befund erneut lesen | Erfüllt als Leseaufgabe. `ui_cocoatouch.m` `snapshot:` pausiert, liest den Viewport und setzt fort. `metal_renderer.m` setzt `framebufferOnly = NO` nur unter `OSX`; `setCaptureEnabled:` ändert `framebufferOnly` nicht (`#if 0`). iOS-`CocoaView` setzt `metal_layer.framebufferOnly = YES`. `UIView.asImage()` nutzt `drawHierarchy(in:afterScreenUpdates: false)`. Citra-Header enthält `allocateMetalLayer:withSize:isSecondary:` und `deallocateMetalLayers`. Plan-Befund und Code widersprechen sich nicht: `snapshot` ist kein Live-Weg, der Zweit-Layer ist nicht als gemessenes Zeichnen beschrieben. |
+| T-002 Eigene Dateien | Erfüllt. `AirPlayPictureCopy.swift`, `AirPlayPictureDisplay.swift` und `AirPlayCopyMetrics.swift` liegen unter `Business/AirPlay/`, Kopfzeile SPDX, Kommentare Englisch. Dateieinträge, Gruppe `AirPlay` (nicht `ViewController`) und Sources der fünf iOS-Targets `ManicEmuDebug`, `ManicEmuRelease`, `ManicEmuSideload`, `ManicEmuSideloadWithWatch`, `ManicEmuSimulator`. Dieselben Namen in `TV_EXCLUDED_BASE`. Apple-TV-Targets enthalten die drei Dateien nicht. `AirPlayViewController.swift` bleibt in denselben fünf iOS-Targets. Submodule unverändert. |
+| T-003 Spielbild auf dem iPad lassen | Erfüllt am Code, mit Finding CR-002 zur Kopierschleife. Unter der Vollbild-Bedingung ruft `updateAirPlay` `addLibretroView` nicht auf. `addLibretroView` hat keinen Aufrufer mehr. Liegt `gameMetalView` nicht in `self.view`, holt der Vollbild-Zweig sie zurück und ruft Layout plus Kopie. Es gibt keinen vorübergehenden Umzug auf den Fernseher. `usesCustomLayout` auf iOS ist wahr nur, wenn Vollbild gilt und `gameMetalView.superview != view`. Ohne Vollbildmodus bleibt die 1.1-Spiegelung: `usesCustomLayout` falsch, Skin-Anordnung. `updateNDSCursor` setzt den melonDS-Cursor nur bei verbundenem Controller, solange das Bild in der Spielszene liegt. `viewDidDisappear` stoppt die Sitzung und entfernt `gameMetalView` nicht. Anschlüsse stehen hinter `#if !os(tvOS)`. Wiederholte `updateAirPlay`-Aufrufe aus 1.2 lassen die View in der Spielszene. tvOS unverändert. Gerätewirkung `? wartet`. |
+| T-004 Libretro-Kopie ohne Fork | Erfüllt am Code, mit Findings CR-002 und CR-003. Die Kopierschleife ruft `LibretroCore.snapshot` nicht auf. `Dependencies/Libretro` unverändert. Erstweg ist Kandidat 1 (`asImage()` der ersten `MTKView` bzw. von `gameMetalView`). Kandidat 2 und 3 liegen im selben Code. `cycleDebugPath` ändert den Weg nur unter `#if DEBUG`. Release und SideloadRelease bleiben bei Kandidat 1. Takt ist `CADisplayLink` auf dem Hauptthread. `gameMetalView` wird nicht umgehängt. Sichtbarkeit je Kandidat `? wartet`. |
+| T-005 Citra Zweit-Layer, sonst Fensterkopie | Code enthält den Versuch `isSecondary: true` und die Fensterkopie. Finding CR-001: Größe 0 gilt als Erfolg des Zweit-Layers, die Fensterkopie startet dann nicht. `gameMetalView` bleibt die primäre Citra-View. `updateViews` ruft weiter `orientationChange` mit der iPad-View und zusätzlich `refreshSecondaryAirPlayOrientation`. `deallocateMetalLayers` bleibt in `destory()`. `Cores/Citra.framework` unverändert. Citra-Aufrufe stehen hinter `#if !SIMULATOR && !os(tvOS)`. Azahar bleibt der Libretro-Weg. Gerätewirkung `? wartet`. |
+| T-006 DEBUG-Messhilfe | Erfüllt am Code. Einblendung, Zähler, `Log.debug` und Tippen stehen in `#if DEBUG`. `ManicEmuDebug` setzt `DEBUG`. `ManicEmuSideload` startet `SideloadRelease` ohne `DEBUG`. Release ohne `DEBUG`. Keine Realm-Speicherung, Protokoll nur Zahlen. Overlay nur während der Sitzung. Messwerte `? wartet`. |
+| T-008 Weg festhalten, Doku | Erfüllt für Architektur, Ist-Stand, Anleitung, Geräteprüfung und den Abschnitt „Nach dem Prototyp“. `architecture.md` → AirPlay nennt Bildort iPad und vorläufigen Fernseherweg getrennt. `E-9` ist vorläufig, `E-8` bleibt RetroBox. `features.md` und `documentation.md` beschreiben das iPad-Verhalten als Code-Stand und die Fernseherwirkung als unbestätigt. `device-checks.md` enthält 2.3; die Sätze 1.1 und 1.2 widersprechen T-003 nicht mehr. `.ai/roadmap.md` hat der Umsetzungs-Commit nur um die Prozesszelle ergänzt; dieses Review ändert sie nicht. Messwerte bleiben `? wartet`. |
+
+## Abgleich der Roadmap-Abnahme 2.3
+
+| Kriterium | Ergebnis aus dem Code |
+|---|---|
+| Ein DS-Spiel läuft gleichzeitig auf iPad und Fernseher, der Touchscreen ist auf dem iPad per Stift bedienbar. | iPad-Seite im Code angelegt: Bild bleibt in der Spielszene, Skin-Anordnung, Cursor nicht allein wegen AirPlay. Gleichzeitiges Fernseherbild `? wartet` auf T-007. Kein Finding nur wegen der fehlenden Messung. |
+| Tempo mit und ohne Kopie ist gemessen, der Weg für Libretro und Citra steht in `architecture.md` → Entscheidungen. | DEBUG-Messhilfe ist gebaut. Tempo `? wartet`. `E-9` hält den vorläufigen Weg. |
+| Die Umsetzung ist als 2.4 und folgende mit Größe eingetragen, 2.2 und 2.1 sind an das Ergebnis angepasst. | T-008 lässt 2.2 und 2.1 in der Roadmap unverändert und beschreibt die Folge im Plan unter „Nach dem Prototyp“, Messwerte `? wartet`. 2.4 ist nicht eingetragen, weil T-007 fehlt. Kein Finding dieses Reviews; die Roadmap bleibt dem Orchestrator. |
+
+E-7 gilt im Code: kein Umhängen von `gameMetalView` im Vollbildmodus. 1.1-Spiegelung und 1.2-Rückholen sind im Code weiter angelegt. `documentation.md` behauptet keine gemessene Fernseherwirkung.
+
+## Findings
+
+### CR-001
+
+- **Fundstelle:** `Business/AirPlay/AirPlayPictureDisplay.swift`, `startCitraSecondaryLayer(on:)` Zeilen 127–154, Aufruf in `applyCurrentPath()` Zeilen 108–118
+- **Kategorie:** Runtime-Risiken
+- **Schweregrad:** mittel
+- **Bezug (Task-ID):** T-005
+- **Beschreibung:** Ist die Größe der Fernseher-`MTKView` und von `ExternalSceneDelegate.externalWindow` noch unter 1, gibt `startCitraSecondaryLayer` `true` zurück. `allocateSecondaryAirPlayLayer` läuft dann nicht. Der Kommentar spricht von einem späteren Retry, der Code plant keinen. `applyCurrentPath` wertet `true` als Erfolg, stoppt die Kopierschleife und startet die Fensterkopie nicht. Der Plan verlangt: scheitert das Anlegen schon im Code, gilt die Fensterkopie. Ein späteres `updateAirPlay` kann `applyCurrentPath` erneut treffen, ein Layout ohne weiteren Aufruf nicht. In Release bleibt der Citra-Erstweg dann ohne Zweit-Layer und ohne Kopie.
+- **Empfehlung:** Bei Größe unter 1 entweder `false` zurückgeben, damit die Fensterkopie startet, oder die View behalten und nach dem nächsten Layout `allocateSecondaryAirPlayLayer` wirklich erneut versuchen, ohne `true` als fertigen Zweit-Layer zu werten.
+- **Abnahmekriterium:** Bei Größe unter 1 liefert `startCitraSecondaryLayer` nicht `true` ohne Allokation und ohne Fensterkopie. Entweder startet die Fensterkopie, oder ein Layout-Retry ruft `allocateSecondaryAirPlayLayer` auf, sobald Breite und Höhe mindestens 1 sind. `applyCurrentPath` stoppt die Kopie nur, wenn der Zweit-Layer wirklich angelegt ist.
+
+### CR-002
+
+- **Fundstelle:** `Business/AirPlay/AirPlayPictureCopy.swift`, `copyCurrentFrame()` Zeilen 57–68; `Tools/Extensions/UIViewExtensions.swift`, `asImage()` Zeilen 371–379
+- **Kategorie:** Runtime-Risiken
+- **Schweregrad:** mittel
+- **Bezug (Task-ID):** T-003, T-004
+- **Beschreibung:** `copyCurrentFrame` bricht nur ab, wenn `sourceView.bounds` höchstens 1 Punkt groß ist. Danach nimmt Kandidat 1 `drawingSurface(in:)` und ruft dort `asImage()` auf. Die Zeichenfläche ist oft die erste `MTKView` unter `gameMetalView`. Deren `bounds` können noch 0 sein, während die Elternview schon Größe hat. `asImage()` übergibt `bounds.size` an `UIGraphicsImageRenderer`. Eine Größe 0 ist dort ungültig. Die Kopierschleife läuft je Bild. Dasselbe gilt für Kandidat 3, der `snapshotView` und erneut `asImage()` auf der Zeichenfläche nutzt.
+- **Empfehlung:** Vor jeder Aufnahme prüfen, dass die tatsächlich kopierte View Breite und Höhe größer 1 hat. Sonst `nil` zurückgeben und das nächste Bild abwarten.
+- **Abnahmekriterium:** `copyCurrentFrame` ruft `asImage()` und `snapshotView` nur auf, wenn die kopierte View Breite und Höhe größer 1 hat. Eine noch ungelegte `MTKView` unter einer schon großen `gameMetalView` beendet den Tick ohne Aufnahme und ohne Renderer mit Größe 0.
+
+### CR-003
+
+- **Fundstelle:** `Business/AirPlay/ViewController/AirPlayViewController.swift`, `addPictureCopyView(_:)` Zeilen 92–102; `AirPlayPictureDisplay.swift`, `start(…)` Zeilen 53–55 und `startWindowCopy(on:)` Zeilen 121–124
+- **Kategorie:** Runtime-Risiken
+- **Schweregrad:** niedrig
+- **Bezug (Task-ID):** T-003, T-004
+- **Beschreibung:** 1.2 ruft `updateAirPlay` wiederholt auf. Bei gleicher Quelle ruft `start` erneut `applyCurrentPath` und damit `addPictureCopyView`. Die Methode entfernt die Unteransichten und hängt dieselbe Kopien-View wieder ein, setzt die Kanten aber mit `snp.makeConstraints` statt `remakeConstraints`. Jeder weitere Aufruf legt dieselben vier Kanten erneut an. Die alte `addLibretroView` hatte dasselbe Muster; der Prototyp trifft es bei jedem 1.2-Aufruf, während das Bild auf dem iPad bleibt.
+- **Empfehlung:** In `addPictureCopyView` `remakeConstraints` verwenden oder Constraints nur setzen, wenn die View neu in den Container kommt.
+- **Abnahmekriterium:** Nach mehreren `updateAirPlay`-Aufrufen bei laufender Vollbild-Kopie hat die Kopien-View genau einen Satz Kanten zum Container. `addPictureCopyView` legt bei erneutem Einsetzen keine zweite Constraint-Gruppe an.
+
+## Prüfbereiche
+
+1. **Sicherheit:** Keine neuen Eingaben, keine Secrets, keine Rechteänderung, keine neue Abhängigkeit. Das DEBUG-Protokoll schreibt nur Zahlen.
+2. **Runtime-Risiken:** CR-001, CR-002, CR-003. `CADisplayLink` hält `DisplayLinkProxy`, der Besitzer ist schwach; `stop()` und `deinit` invalidieren den Link. `onFrame` und der verzögerte Citra-Orientierungsaufruf nutzen `[weak self]`. `AirPlayPictureSession` und `AirPlayCopyMetrics` sind Singletons; `stop()` entfernt Overlay, Kopie und Fernseher-View. Citra `destory()` folgt in `viewDidDisappear` nach dem Sitzungsstopp und ruft `deallocateMetalLayers`.
+3. **Toter Code:** `addLibretroView` bleibt ohne Aufrufer, so verlangt der Plan. `aiplayScaledDimensions` wird im Prototyp nicht mehr gesetzt; der iOS-AirPlay-Layoutzweig läuft nicht, solange `gameMetalView` in der Spielszene liegt. Kein Finding. Der alte `libretroView`-Abbau in `viewDidDisappear` bleibt für den ungenutzten Umzug.
+4. **Duplizierung:** Die Vollbild-Bedingung steht weiter parallel in `updateAirPlay`, `updateDualScreenViews` und `ExternalSceneDelegate.updateScene`. Für Anschlüsse in Originaldateien ist das der kleine Weg; kein Finding.
+5. **Bad Practices:** Eigene Dateien, in Originaldateien nur Anschlüsse, englische Kommentare, Stil des Originals. DEBUG-Zahlen ohne Anwendertext.
+6. **Lesbarkeit:** Namen `AirPlayPictureCopy`, `AirPlayPictureDisplay`, `AirPlayPictureSession` und die Kommentare zu E-7 und `snapshot` sind klar. Der Kommentar „retry later“ in CR-001 beschreibt ein Verhalten, das der Code nicht hat.
+7. **Fehlerbehandlung:** Fehlende Quelle, fehlender AirPlay-Controller und fehlgeschlagene Citra-Allokation außer CR-001 fallen auf `nil` bzw. die Fensterkopie. Leere `catch`-Blöcke gibt es nicht.
+8. **Performance:** Kandidat 1 ruft je Bild `asImage()` auf dem Hauptthread. Ob das bremst, `? wartet` auf T-007. Kein erfundenes Tempo. Kandidat 2 und die Citra-Sekundärfläche siehe Ungeprüft.
+9. **Testabdeckung:** Tests sind im Projekt ausgesetzt, kein Test-Target. Kein Finding.
+10. **Aufgaben-Abgleich:** T-001 bis T-006 und T-008 sind im Code bzw. in der Doku umgesetzt, mit CR-001 gegen T-005 und CR-002 gegen T-004. T-007 fehlt absichtlich. `documentation.md` und `features.md` schreiben keine gemessene Fernseherwirkung. 1.1 und 1.2 sind im Code nicht zurückgedreht.
+
+## Übersetzbarkeit
+
+Die App wurde nicht gebaut. Statische Prüfung:
+
+- Neue Dateien: Einträge in den fünf iOS-Targets, fehlend in `ManicEmuTV` und `ManicEmuTVSideload`, genannt in `TV_EXCLUDED_BASE`. Die Dateien importieren Metal, MetalKit und UIKit und brauchen auf tvOS nicht zu bauen.
+- `PlayViewController.swift` baut für Apple TV. Jede Referenz auf `AirPlayPictureSession` und `startAirPlayPictureCopyIfPossible` steht hinter `#if !os(tvOS)`: `viewDidDisappear` Zeilen 978–987, `updateAirPlay` Zeilen 3005–3027, Helfer Zeilen 3031–3051. Auf tvOS liefert der Stub `ExternalSceneDelegate` `isAirPlaying = false` und `externalWindow = nil`; `airPlayViewController` kommt dort nicht vor.
+- `ThreeDS.swift` bleibt auf tvOS baubar. `allocateSecondaryAirPlayLayer` und `refreshSecondaryAirPlayOrientation` sind hinter `#if !SIMULATOR && !os(tvOS)`, sonst `false` bzw. leer. `Game.isCitra3DS` ist auf tvOS `false`.
+- `AirPlayPictureDisplay.startCitraSecondaryLayer` gibt auf Simulator `false` zurück; die Fensterkopie bleibt der Simulator-Weg. `ManicEmuSimulator` setzt `SIMULATOR`.
+- `#if DEBUG` umschließt Overlay, Tippen und `cycleDebugPath`. `AirPlayCopyMetrics.start/stop/recordCopy` sind in Nicht-DEBUG-Builds leer.
+- `Log.debug` ist der bestehende XCGLogger. `CADisplayLink`, `MTKView.currentDrawable`, `MTLTexture.getBytes` und `CitraCore.allocateMetalLayer(for:with:isSecondary:)` passen zu den verwendeten Signaturen.
+- `updateNDSCursor` und die iOS-Zeile `usesCustomLayout` nutzen `ExternalSceneDelegate.isAirPlaying`; auf tvOS existiert der Stub.
+- Übersetzungsrisiko der Änderung: gering. Offenes Risiko unabhängig vom Compiler: Laufzeit von Citra-Zweit-Layer, `drawHierarchy` auf Metal und Kandidat 2.
+
+## Entscheidungen dieses Reviews
+
+Maßstab: `project-autonomy.md`, Plan 2.3, E-7, E-9, Roadmap-Abnahme 2.3.
+
+- **T-007 und fehlende Messung nicht als Finding.** T-007 ist absichtlich `- [ ]` mit `? wartet`. Sichtbarkeit und Tempo stehen unter Ungeprüft.
+- **Citra-Größe 0 ist CR-001.** `true` ohne Allokation und ohne Fensterkopie verletzt den Fallback aus T-005. Verworfen: den Zweig als harmlos zu werten, weil `updateAirPlay` später erneut kommen kann.
+- **Kandidat 2 `getBytes` nicht als Finding.** `copyMetalLayer` liest `getBytes` nur, wenn `storageMode != .private`. Libretro setzt auf iOS `framebufferOnly = YES`; die Layer-`contents` sind bei Metal meist leer. Ob Kandidat 2 ein Bild liefert, `? wartet`. Ein Absturz von `getBytes` auf privaten Drawables ist durch den Guard nicht der erwartete Pfad. Verworfen: CR nur deshalb, weil der Kandidat am Gerät schwarz bleiben kann.
+- **`PlayViewController` auf tvOS sieht `AirPlayPictureSession` nicht.** Alle Anschlüsse sind hinter `#if !os(tvOS)`. Kein Finding.
+- **DEBUG-Overlay nur DEBUG.** Kein Finding.
+- **1.1 und 1.2 im Code nicht kaputt.** Kein Finding. Gerätewirkung bleibt Ungeprüft.
+- **`documentation.md` behauptet keine gemessene Fernseherwirkung.** Kein Finding.
+- **Tests und fehlender Build nicht als Finding.**
+- **Working Tree:** Uncommittete Signierung und fremde Dateien gehören nicht zu 2.3. Die Review bezieht sich auf `ceb05a8e`.
+
+## Prioritäten
+
+1. CR-001 — Citra-Zweit-Layer bei Größe 0 nicht als Erfolg werten
+2. CR-002 — Aufnahme nur bei gültiger Größe der Zeichenfläche
+3. CR-003 — Constraints der Kopien-View nicht vervielfachen
+
+## Ungeprüft
+
+- Kein Build, keine Typprüfung durch den Compiler, kein Lauf auf Simulator oder Gerät.
+- Ob Kandidat 1 (`drawHierarchy` / `asImage`) auf dem Fernseher ein laufendes, nicht schwarzes Spielbild zeigt. T-007.
+- Ob Kandidat 2 über Layer-`contents` oder Drawable ein Bild liefert. `framebufferOnly` ist auf der iOS-Libretro-Fläche `YES`; `getBytes` läuft nur bei nicht-privatem `storageMode`. Ob `currentDrawable` außerhalb von `draw` überhaupt eine Textur liefert, ist ungemessen.
+- Ob Kandidat 3 ein laufendes Bild liefert.
+- Ob Citras Zweit-Layer auf dem Fernseher zeichnet, und ob die Fensterkopie das lebende Citra-Fenster trifft. T-007.
+- Tempo mit und ohne Kopie. T-007. Ohne AirPlay startet die Messhilfe nicht; Schritt 5 in `device-checks.md` kann nur das gefühlte Tempo ohne die Kopienzahlen notieren.
+- 1.1-Spiegelung und 1.2-Wechsel am Gerät nach T-003.
+- DS-Touch per Stift, beide Bildschirme auf dem iPad. T-007.
+- Citra auf dem Simulator ist nicht verfügbar (`SIMULATOR`).
+- Ob `aiplayScaledDimensions` für einen späteren Fernseherweg wieder gesetzt werden muss. Im Prototyp ungenutzt, solange das Bild auf dem iPad bleibt.
+- Release ohne `DEBUG`/`SIDE_LOAD`: Mitgliedschaft und verstecktes AirPlay-Fenster.
+- Working Tree enthält fremde uncommittete Änderungen außerhalb des 2.3-Codes; die wurden nicht als 2.3-Stand gewertet.

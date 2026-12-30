@@ -162,3 +162,15 @@
 - **Verworfen:** `E-8` für 2.3 nehmen oder die RetroBox-Entscheidung umnummerieren.
 - **Zurücknehmen:** `E-9` in `architecture.md` entfernen, falls 2.3 eine andere freie Kennung bekommen soll.
 
+## Code-Review 2.3 (2026-12-31)
+
+- **Entscheidung:** `startCitraSecondaryLayer` mit Rückgabe `true` bei Größe unter 1, ohne `allocateMetalLayer` und ohne Fensterkopie, ist CR-001. Fehlende T-007-Messung ist kein Finding.
+- **Grund:** T-005 verlangt die Fensterkopie, wenn das Anlegen schon im Code scheitert. `true` stoppt die Kopie. Ein späteres `updateAirPlay` ist kein eingeplanter Retry. T-007 bleibt `? wartet`.
+- **Verworfen:** Den Größenzweig als harmlos werten; die fehlende Geräteprüfung als Finding führen.
+- **Zurücknehmen:** CR-001 im Review-Dokument `.ai/code-review-airplay-simultaneous-picture-2026-12-30.md` streichen oder umbewerten.
+
+- **Entscheidung:** Kandidat 2 mit `getBytes` auf der Drawable-Textur ist kein Finding. Der Code liest nur, wenn `storageMode != .private`. Ob der Kandidat ein Bild liefert, bleibt Ungeprüft.
+- **Grund:** Libretro setzt auf iOS `framebufferOnly = YES`. Private Drawables sind der erwartete Fall; der Guard verhindert `getBytes` dort. Schwarzes Fernseherbild gehört zu T-007, nicht zu einem Code-Finding.
+- **Verworfen:** CR nur wegen möglichem schwarzem Kandidat 2 oder wegen `getBytes` trotz des Private-Guards.
+- **Zurücknehmen:** Im Review-Dokument ein Finding zu Kandidat 2 ergänzen, falls die Geräteprüfung oder ein Build zeigt, dass `getBytes` trotzdem läuft und abbricht.
+
