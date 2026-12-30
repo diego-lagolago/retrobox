@@ -6,9 +6,9 @@
 
 | ID | Kategorie | Schweregrad | Status | Kurzbeschreibung |
 |----|-----------|-------------|--------|------------------|
-| CR-001 | Runtime-Risiken | mittel | offen | Citra-Zweit-Layer gilt bei Größe 0 als gestartet, ohne Layer und ohne Fensterkopie |
-| CR-002 | Runtime-Risiken | mittel | offen | `asImage()` läuft auf der Zeichenfläche, die Größenprüfung gilt nur für `sourceView` |
-| CR-003 | Runtime-Risiken | niedrig | offen | Wiederholtes `updateAirPlay` legt dieselben SnapKit-Kanten erneut an |
+| CR-001 | Runtime-Risiken | mittel | behoben | Citra-Zweit-Layer gilt bei Größe 0 als gestartet, ohne Layer und ohne Fensterkopie |
+| CR-002 | Runtime-Risiken | mittel | behoben | `asImage()` läuft auf der Zeichenfläche, die Größenprüfung gilt nur für `sourceView` |
+| CR-003 | Runtime-Risiken | niedrig | behoben | Wiederholtes `updateAirPlay` legt dieselben SnapKit-Kanten erneut an |
 
 ## Abgleich der Plan-Aufgaben
 

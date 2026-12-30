@@ -97,7 +97,7 @@ class AirPlayViewController: UIViewController {
             make.edges.equalToSuperview()
         }
         gameContainerView.addSubview(copyView)
-        copyView.snp.makeConstraints { make in
+        copyView.snp.remakeConstraints { make in
             make.edges.equalToSuperview()
         }
     }

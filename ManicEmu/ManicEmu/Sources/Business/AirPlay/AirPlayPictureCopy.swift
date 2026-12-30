@@ -58,6 +58,7 @@ final class AirPlayPictureCopy {
     func copyCurrentFrame() -> UIImage? {
         guard let sourceView, sourceView.bounds.width > 1, sourceView.bounds.height > 1 else { return nil }
         let surface = Self.drawingSurface(in: sourceView)
+        guard surface.bounds.width > 1, surface.bounds.height > 1 else { return nil }
         switch candidate {
         case .asImage:
             return surface.asImage()

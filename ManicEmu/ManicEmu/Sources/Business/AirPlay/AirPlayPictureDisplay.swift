@@ -136,9 +136,9 @@ final class AirPlayPictureSession {
         if size.width < 1 || size.height < 1, let window = ExternalSceneDelegate.externalWindow {
             size = window.bounds.size
         }
-        // Size can still be zero on the first layout pass. Keep the secondary view and retry later.
+        // A size below 1 counts as a failed secondary-layer allocation.
         if size.width < 1 || size.height < 1 {
-            return true
+            return false
         }
         guard citraBridge.allocateSecondaryAirPlayLayer(for: metalView, size: size) else {
             metalView.removeFromSuperview()
