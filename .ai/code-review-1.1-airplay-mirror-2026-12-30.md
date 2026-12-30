@@ -57,6 +57,7 @@ Die App wurde nicht gebaut. Statische Prüfung:
 - **Empfehlung:** In `documentation.md` im Abschnitt „AirPlay-Vollbildmodus“ den Absatz, der mit „Voraussetzung:“ beginnt, um genau diesen Satz ergänzen: „Der Schalter ist nach der Einrichtung eingeschaltet.“ Der Satz steht unmittelbar nach „Den Schalter finden Sie unter Einstellungen → Erweitert → AirPlay-Vollbildmodus.“ im selben Absatz. Stil der Neueinrichtung, ohne Upgrade-Hinweis. Nur diesen Satz einfügen. Jeder andere Satz in `documentation.md` bleibt unverändert. `.ai/features.md`, `architecture.md`, `.ai/manual-tasks/device-checks.md` und der App-Code bleiben bei der CR-Umsetzung unverändert. Mitgliedschaft und ein zusätzlicher Hinweis, den Schalter zum Spiegeln auszuschalten, gehören nicht zu diesem Finding: Der ausgeschaltete Zustand ist bereits beschrieben, und in den Debug- und Sideload-Builds ist der Schalter bedienbar.
 - **Abnahmekriterium:** Im Abschnitt „AirPlay-Vollbildmodus“ enthält der Absatz mit „Voraussetzung:“ den Satz „Der Schalter ist nach der Einrichtung eingeschaltet.“ unmittelbar nach dem Satz zum Ort des Schalters. Jeder andere Satz in `documentation.md` ist unverändert. `.ai/features.md` bleibt unverändert.
 - **CR-Umsetzung (2026-12-30):** Im Absatz „Voraussetzung:“ in `documentation.md` steht der Satz „Der Schalter ist nach der Einrichtung eingeschaltet.“ unmittelbar nach dem Satz zum Ort des Schalters. Kein anderer Satz in `documentation.md` geändert. `.ai/features.md`, `architecture.md`, `device-checks.md` und der App-Code unverändert. Status: `behoben`.
+- **Review-Check (2026-12-30):** Fundstelle unverändert zuordenbar (Abschnitt „AirPlay-Vollbildmodus“, Absatz „Voraussetzung:“). Abnahmekriterium erfüllt: der festgelegte Satz steht unmittelbar nach dem Satz zum Ort des Schalters; übriger Text in `documentation.md` gegenüber der Baseline nur um diesen Satz ergänzt; `.ai/features.md` seit der Baseline unverändert. `Settings.airPlay` bleibt `@Persisted var airPlay: Bool = true`. Keine Regression. Status bleibt `behoben`.
 
 ## Prioritäten
 
@@ -98,3 +99,21 @@ Kaltstarttauglichkeit vorher: etwa 70 %. CR-001 nannte Datei, Abschnitt und Inha
 ### Verbliebene offene Punkte
 
 _Keine._ Die Geräteprüfung 1.1 bleibt fällig und gehört nicht zur CR-Umsetzung von CR-001.
+
+## Review-Check 2026-12-30
+
+Geprüfter Stand: Commit `cab6655c2d19b5baa976c4124d4a8cd1f5787113` (`docs(airplay): mention fullscreen default in the guide`, Refs: 1.1), Working Tree danach nur `.ai/roadmap.md` uncommittet (Zelle Review-Check `🚧 WIP 2026-12-30`). Vergleich gegen Baseline `c615f550f843b14a7763fa42124e6c0cdb9d6ae5`. Commits dazwischen: `9d1c4ba1` (Review-Dokument), `c5f0b8fe` (CR-Review), `cab6655c` (CR-Umsetzung). App-Code seit der Baseline unverändert.
+
+| Finding | Status vorher | Status nachher |
+|---|---|---|
+| CR-001 | behoben | behoben |
+
+Zusammenfassung: 0 neu `behoben`, 0 `drift`, 0 Regressionen. CR-001 blieb `behoben`; Empfehlung und Abnahmekriterium am aktuellen `documentation.md` bestätigt.
+
+Nicht abgedeckte Änderungen an ursprünglich betroffenen Dateien: keine. `documentation.md` enthält nur die CR-001-Ergänzung. `PlayViewController.swift`, `.ai/features.md`, `.ai/architecture.md`, `.ai/manual-tasks/device-checks.md`, `.ai/bugs.md` und `Settings.swift` sind seit der Baseline unverändert.
+
+Prozessänderungen der Kette, keinem Finding zuzuordnen und ohne Produktwirkung: Review-Dokument, Roadmap-Zellen, Protokoll in `.ai/autonomous-decisions.md`.
+
+Empfehlung erneutes Code-Review: nein. Ein Finding, zuordenbar, behoben ohne Regression, kein neuer Produktcode.
+
+Ungeprüft wie beim Review: kein Build, keine Typprüfung, kein Lauf auf Simulator oder Gerät; Spiegelung ohne Vollbildmodus, Citra/`SIMULATOR`, Release ohne `DEBUG`/`SIDE_LOAD`, iPhone nur optional. Die Geräteprüfung 1.1 bleibt fällig.
