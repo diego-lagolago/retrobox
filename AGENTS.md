@@ -15,6 +15,7 @@ Retrobox ist ein Fork von Manic EMU (`Manic-EMU/ManicEMU`), einem Emulator für 
 
 **Besonderheiten dieses Projekts**, sie gehen den allgemeinen Normen vor:
 
+- **Autonom arbeiten:** Agenten entscheiden selbst, statt nachzufragen, und legen die Entscheidungen am Ende vor. Das ersetzt die Pflicht zur Nachfrage unter „Analyse vor der Umsetzung“. Ausnahmen und Ablauf: `.ai/standards/project-autonomy.md`.
 - **Bauen:** Der Benutzer baut lokal in Xcode. Agenten in einer Linux-Umgebung können nicht kompilieren und melden das unter „Begrenzungen“, mit einer kurzen Liste, was am Gerät zu prüfen ist.
 - **Tests ausgesetzt:** Es gibt kein Test-Target. Bis es eingerichtet ist (`.ai/backlog.md`), entfallen Testpflicht, roter Test bei Bugfixes und `check`. An ihre Stelle tritt die Prüfung am Gerät durch den Benutzer.
 - **Kein Deploy:** Es gibt keine Kanäle und keine CI. Die Version bleibt die des Originals, bis darüber entschieden ist.
@@ -132,5 +133,6 @@ Optionale Normen unter `.ai/standards/optional/` gelten erst nach Aktivierung. V
 @.ai/standards/feature-docs.md
 @.ai/standards/blueprints.md
 @.ai/standards/brand.md
+@.ai/standards/project-autonomy.md
 @.ai/standards/project-code-style.md
 @.ai/standards/project-localization.md

@@ -13,6 +13,7 @@ Ein Thema = eine Datei. Jede Datei ist die einzige Quelle ihrer Regel und wird i
 | [`feature-docs.md`](./feature-docs.md) | Keine Erklärtexte in der App, Anwenderdoku `documentation.md` |
 | [`blueprints.md`](./blueprints.md) | Blueprints aus der Vorlage: prüfen, Kopie oder begründeter Neubau, Anschlüsse, Herkunftsvermerk, eigenständige Pflege |
 | [`brand.md`](./brand.md) | Designsystem des Projekts |
+| [`project-autonomy.md`](./project-autonomy.md) | Projektspezifisch: selbst entscheiden statt nachfragen, Ausnahmen, Protokoll der Entscheidungen |
 | [`project-code-style.md`](./project-code-style.md) | Projektspezifisch: Formatierung im Stil des Originals, kleine Änderungen, Updatesicherheit |
 | [`project-localization.md`](./project-localization.md) | Projektspezifisch: Deutsch als führende Sprache, Englisch parallel |
 
