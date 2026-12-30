@@ -15,7 +15,6 @@ final class AirPlayMetalFrameTap {
     static let shared = AirPlayMetalFrameTap()
 
     var onBlitSuccess: ((TimeInterval) -> Void)?
-    var onBlitFailure: (() -> Void)?
     var onNeedFallback: (() -> Void)?
 
     private let lock = NSLock()
@@ -196,16 +195,13 @@ final class AirPlayMetalFrameTap {
         noteGamePresent()
         let started = CACurrentMediaTime()
         guard let metalDrawable = drawable as? CAMetalDrawable else {
-            reportFailure()
             return false
         }
         let source = metalDrawable.texture
         guard let destination = destinationTexture(matching: source) else {
-            reportFailure()
             return false
         }
         if isTextureHeldByDisplay(destination) || isWriteInFlight(destination) {
-            reportFailure()
             return false
         }
 
@@ -221,7 +217,6 @@ final class AirPlayMetalFrameTap {
             encoded = encodeBlitOnOwnQueue(from: source, to: destination, started: started, presentAfterBlit: presentAfterOwnBlit)
         }
         guard encoded else {
-            reportFailure()
             return false
         }
         if commandBuffer == nil {
@@ -413,13 +408,6 @@ final class AirPlayMetalFrameTap {
             DispatchQueue.main.async {
                 fallback?()
             }
-        }
-    }
-
-    private func reportFailure() {
-        let report = onBlitFailure
-        DispatchQueue.main.async {
-            report?()
         }
     }
 

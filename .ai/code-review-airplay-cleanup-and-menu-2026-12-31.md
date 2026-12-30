@@ -6,7 +6,7 @@
 
 | ID | Kategorie | Schweregrad | Status | Kurzbeschreibung |
 |----|-----------|-------------|--------|------------------|
-| CR-001 | Toter Code | niedrig | offen | `onBlitFailure` und `reportFailure` haben nach dem Lösen der Messhilfe keinen Abnehmer |
+| CR-001 | Toter Code | niedrig | behoben | `onBlitFailure` und `reportFailure` haben nach dem Lösen der Messhilfe keinen Abnehmer |
 
 ## Abgleich der Plan-Aufgaben
 
