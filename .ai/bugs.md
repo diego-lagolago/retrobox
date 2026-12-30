@@ -57,10 +57,11 @@ Aus dem Lesen des Codes, nicht am Gerät nachgestellt.
 <a id="bug-8"></a>
 ### 8. Citra stürzt bei AirPlay ab
 
-- **Fehlerbild:** Ein 3DS-Spiel mit dem Kern Citra starten und AirPlay verbinden. Die App stürzt ab. Azahar läuft bei demselben Ablauf. Gemeldet vom Benutzer am 2026-12-31, Schema und Vollbildschalter nicht eigens genannt.
-- **Ort:** Citra-Start und AirPlay-Anschluss, `Business/Play/VIewControllers/PlayViewController.swift` → `updateCitra3DSViews`, `updateAirPlay`; `Business/AirPlay/AirPlayPictureDisplay.swift` → `startCitraSecondaryLayer`; `Tools/Cores/ThreeDS.swift` → `allocateSecondaryAirPlayLayer`. Die genaue Absturzstelle ist ohne Absturzbericht nicht festgelegt.
+- **Fehlerbild:** Ein 3DS-Spiel mit dem Kern Citra starten und AirPlay verbinden. Zuerst stürzte die App ab. Azahar läuft bei demselben Ablauf. Gemeldet vom Benutzer am 2026-12-31, Schema und Vollbildschalter nicht eigens genannt.
+- **Update 2026-12-31:** Nach der 2.4-Messung mit Weg 2 stürzt Citra bei AirPlay nicht mehr ab. Stattdessen hing der ganze Emulator so fest, dass das iPad neu gestartet werden musste, bevor die App wieder geöffnet werden konnte. Schema der neuen Messung nicht eigens genannt. Vollbildmodus der 2.4-Prüfung.
+- **Ort:** Citra-Start und AirPlay-Anschluss, `Business/Play/VIewControllers/PlayViewController.swift` → `updateCitra3DSViews`, `updateAirPlay`; `Business/AirPlay/AirPlayPictureDisplay.swift` → `startCitraSecondaryLayer`; `Tools/Cores/ThreeDS.swift` → `allocateSecondaryAirPlayLayer`. Die genaue Absturz- bzw. Hängestelle ist ohne Absturzbericht nicht festgelegt.
 - **Ursache:** Unbekannt. Citra ist `defaultCore == 0` und kein Libretro-Kern. Der Vollbildweg legt für Citra einen Zweit-Layer an oder kopiert das Fenster.
-- **Soll:** Citra läuft bei verbundenem AirPlay weiter, mit und ohne Vollbildmodus.
+- **Soll:** Citra läuft bei verbundenem AirPlay weiter, mit und ohne Vollbildmodus, ohne Absturz und ohne Hänger, der das Gerät blockiert.
 
 <!-- Vorlage für einen offenen Bug:
 

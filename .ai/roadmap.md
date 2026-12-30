@@ -7,7 +7,7 @@
 - [ ] 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 1.2 Bild wechselt zuverlässig — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 2.3 Prototyp: Spielbild gleichzeitig auf iPad und Fernseher — [Anleitung](./manual-tasks/device-checks.md)
-- [ ] 2.4 Vollbildkopie bremst das Spiel nicht — [Anleitung](./manual-tasks/device-checks.md)
+- [ ] 2.4 Vollbildkopie bremst das Spiel nicht — Weg 2 ohne Einfrieren bestätigt; Tempo-Zahlen noch offen — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 6.1 App heißt RetroBox und zeigt das Cartridge-Icon — [Anleitung](./manual-tasks/device-checks.md)
 
 Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [`features.md`](./features.md) und dem Code. Befunde stammen aus dem Lesen des Codes und sind nicht am Gerät geprüft, außer es steht dabei. Pfade relativ zu `ManicEmu/ManicEmu/Sources/`.
@@ -65,7 +65,7 @@ _Keine._
   - Ein DS-Spiel läuft gleichzeitig auf iPad und Fernseher, der Touchscreen ist auf dem iPad per Stift bedienbar.
   - Tempo mit und ohne Kopie ist gemessen, der Weg für Libretro und Citra steht in [`architecture.md`](./architecture.md) → Entscheidungen.
   - Die Umsetzung ist als 2.4 und folgende mit Größe eingetragen, 2.2 und 2.1 sind an das Ergebnis angepasst.
-- **Stand 2026-12-31:** Funktional abgenommen. Spätere Messung: Weg 1 zeigt bei PS1, PS2, PSP, DS und Azahar ein laufendes Bild. Weg 2 friert nach dem ersten Bild ein. Weg 3 bleibt schwarz. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Siehe [`architecture.md`](./architecture.md) → E-12 und [`bugs.md`](./bugs.md) → Bug 8. Der Code steht auf Weg 1.
+- **Stand 2026-12-31:** Funktional abgenommen. Spätere Messung: Weg 1 zeigt bei PS1, PS2, PSP, DS und Azahar ein laufendes Bild. Weg 2 friert nach dem ersten Bild ein. Weg 3 bleibt schwarz. Azahar läuft bei AirPlay. Citra stürzte damals bei AirPlay ab. Nach 2.4 kein Absturz mehr, dafür ein Hänger bis zum iPad-Neustart. Siehe [`architecture.md`](./architecture.md) → E-12 und [`bugs.md`](./bugs.md) → Bug 8. Der damalige Code stand auf Weg 1.
 
 ### 2.4 Vollbildkopie bremst das Spiel nicht
 
@@ -73,7 +73,7 @@ _Keine._
 - **Gewählt (2026-12-31):** Weg 2 bleibt bevorzugt, aber erst wenn das Einfrieren behoben ist. Siehe [`architecture.md`](./architecture.md) → E-12, abgelöst durch E-13. Der ausgelieferte Nicht-Citra-Code ist der reparierte Present-Mitschnitt.
 - **Soll:** Im Vollbildmodus bleibt das Spielbild auf iPad und Fernseher. Das Tempo ist nicht schlechter als ohne die Kopie. Der Fernseher zeigt jedes Bild neu.
 - **Hängt ab von:** 2.3.
-- **Stand 2026-12-31:** Umgesetzt, am Gerät ungeprüft. Ausgelieferter Nicht-Citra-Weg ist der reparierte Present-Mitschnitt. Siehe [`architecture.md`](./architecture.md) → E-13. Citra-Absturz bleibt Bug 8 und ist nicht Teil von 2.4.
+- **Stand 2026-12-31:** Weg 2 läuft im Vollbildmodus ohne Einfrieren, vom Benutzer an mehreren Emulatoren geprüft. Der Fix steht. Tempo-Zahlen und die übrigen Einzelschritte der Geräteprüfung sind in dieser Meldung nicht genannt. Ausgelieferter Nicht-Citra-Weg ist der reparierte Present-Mitschnitt. Siehe [`architecture.md`](./architecture.md) → E-13. Citra stürzt bei AirPlay nicht mehr ab, hing aber so fest, dass das iPad neu gestartet werden musste. Siehe [`bugs.md`](./bugs.md) → Bug 8. Bug 8 ist nicht Teil von 2.4.
 - **Abnahme:**
   - DS, Azahar, PS1, PS2 und PSP im Vollbildmodus: iPad und Fernseher zeigen das laufende Spielbild, der Fernseher friert nicht ein. Beim DS trifft der Stift den Touchscreen.
   - Das Tempo mit Vollbildkopie ist nicht schlechter als ohne AirPlay.

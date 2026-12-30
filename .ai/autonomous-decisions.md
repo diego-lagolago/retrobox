@@ -332,3 +332,15 @@
 - **Verworfen:** Die Version erst nach der Messung erhöhen. 2.4 nicht nach `main` bringen, solange T-006 offen ist. 2.2 schon jetzt planen oder umsetzen.
 - **Zurücknehmen:** `APP_VERSION` wieder auf `2.1.3` setzen und den Merge nach `main` nur mit einem neuen Commit rückgängig machen, ohne Force-Push. Den Stand-Satz unter 2.4 in `roadmap.md` auf den Messstand vor der Umsetzung setzen.
 
+## 2.4 Gerätemessung und Bug 8 (2026-12-31)
+
+- **Entscheidung:** Weg 2 gilt als ohne Einfrieren bestätigt. T-006 bleibt offen, weil Tempo-Zahlen, DS-Stift und die übrigen Einzelschritte in der Meldung fehlen. 2.4 wandert nicht nach `roadmap-done.md`. Das Aufräumen von Messhilfe, Weg 3 und totem Code startet in diesem Schritt nicht.
+- **Grund:** Der Benutzer bestätigt laufendes Fernseherbild ohne Einfrieren und nennt den Fix stehend. Die 2.4-Abnahme verlangt zusätzlich Tempo. Der vorherige Lauf wartet nach 2.4 auf die Freigabe der nächsten Aufgabe.
+- **Verworfen:** T-006 nur wegen des fehlenden Einfrierens abhaken. Sofort 2.2 beginnen. Das Aufräumen ohne Freigabe der nächsten Aufgabe starten.
+- **Zurücknehmen:** Den Messstand in `device-checks.md`, Roadmap und E-13 auf `? wartet` zurücksetzen.
+
+- **Entscheidung:** Bug 8 bleibt offen. Der Titel bleibt, das Fehlerbild nimmt den Hänger auf: Citra stürzt nach 2.4 nicht mehr ab, blockiert aber das iPad bis zum Neustart.
+- **Grund:** Der Benutzer verlangt das Update an Bug 8. Der Kernablauf Citra mit AirPlay bleibt blockiert.
+- **Verworfen:** Bug 8 schließen, weil der Absturz weg ist. Einen neuen Bug 9 nur für den Hänger anlegen.
+- **Zurücknehmen:** Das Update in `bugs.md` → Bug 8 entfernen und das Fehlerbild wieder auf den Absturz setzen.
+
