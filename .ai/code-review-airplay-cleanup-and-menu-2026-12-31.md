@@ -1,6 +1,6 @@
 # Code-Review 2.2 — AirPlay aufräumen und Menüpunkte ausblenden
 
-> **Inhalt:** Findings und Abgleich des Plans `airplay-cleanup-and-menu.md` gegen den Umsetzungsstand, einschließlich Plan-Aufgaben T-001 bis T-007 und T-009, Abnahmekriterien, Übersetzbarkeit, Review-Entscheidungen, CR-Review-Bindung 2026-12-31 und ungeprüfter Punkte.
+> **Inhalt:** Findings und Abgleich des Plans `airplay-cleanup-and-menu.md` gegen den Umsetzungsstand, einschließlich Plan-Aufgaben T-001 bis T-007 und T-009, Abnahmekriterien, Übersetzbarkeit, Review-Entscheidungen, CR-Review-Bindung 2026-12-31, Review-Check 2026-12-31 und ungeprüfter Punkte.
 
 **Baseline:** Commit `fabcf7a736b52ef3f5d935b13fac5e89a6675e58` (`feat(airplay): remove debug copy paths and idle iOS menus`, Refs: 2.2) auf `agent/roadmap-2026-12-30`. Vergleich gegen `677d182e`. Geprüfte Task-Datei: `.ai/feature-tasks/airplay-cleanup-and-menu.md`. Zusätzlich Roadmap-Zeile 2.2; maßgeblich ist der Benutzerauftrag im Plan, nicht die überholte Pixel-Abnahme. Working Tree danach: uncommittete lokale Signierungs-, Sync- und JIT-Dateien sowie lokale Änderungen an `project.pbxproj`; sie gehören nicht zu diesem Review. Soll-Stand von `project.pbxproj`: `git show fabcf7a7:ManicEmu/ManicEmu.xcodeproj/project.pbxproj`. Der geprüfte Produktcode, die Doku und `Config-TV.xcconfig` entsprechen `fabcf7a7`. Nur Plan-Aufgaben mit `- [✅] (JJJJ-MM-TT)` geprüft: T-001 bis T-007 und T-009. T-008 bleibt `- [ ]` mit `? wartet` und ist kein Finding. Der Implementierer hat `ManicEmuDebug` ohne Signierung gebaut (`BUILD SUCCEEDED`); das ist keine Gerätebestätigung. Dieses Review hat nicht neu gebaut.
 
@@ -52,6 +52,7 @@ E-6, E-7 und E-13 gelten. 5.1 und Bug 8 sind nicht Teil dieses Reviews. T-008 bl
 - **Abnahmekriterium:** `AirPlayMetalFrameTap.swift` enthält weder `onBlitFailure` noch `reportFailure`. Kein Blit-Fehlerpfad springt mehr nur für einen ungesetzten Fehlschlag-Callback auf den Hauptthread. `onBlitSuccess` zeigt weiter die kopierte Textur. `onNeedFallback` löst weiter den Sitzungsrückfall auf Weg 1 aus. Der Present-Mitschnitt ruft weiter weder Spiel-`nextDrawable` noch `currentDrawable` auf.
 - **CR-Review-Bindung (2026-12-31):** Nur `ManicEmu/ManicEmu/Sources/Business/AirPlay/AirPlayMetalFrameTap.swift`. Die Eigenschaft `var onBlitFailure: (() -> Void)?` entfernen. Die Methode `reportFailure()` entfernen. An den vier Blit-Fehlerstellen in `blitIfGameDrawable` nur den Aufruf `reportFailure()` streichen und das bestehende `return false` behalten: kein `CAMetalDrawable`, keine Zieltextur, gehaltene oder noch beschriebene Zieltextur, fehlgeschlagener Encode. Kein leeres `return` ohne `false`, kein Ersatz durch einen anderen Callback, kein sofortiger Sitzungsrückfall an diesen Stellen. `onBlitSuccess`, `onNeedFallback`, Present-Hooks, Blit, Texturwechsel, `hadSuccessfulBlit` und der 30-Present-Rückfall bleiben. Die Dauer in `onBlitSuccess` darf ungenutzt bleiben. `AirPlayPictureDisplay.swift` für dieses Finding nicht ändern: die Sitzung setzt weiter nur `onBlitSuccess` und `onNeedFallback`. Keine andere Datei ändern. Der Plan ließ `AirPlayMetalFrameTap.swift` unverändert, außer einem Messanschluss; dieser Fehlschlag-Anschluss ist genau der zurückgebliebene Messanschluss und darf deshalb entfernt werden, ohne Present-Hooks, Blit oder Fernseheranzeige umzubauen.
 - **Abnahme der CR-Umsetzung:** `AirPlayMetalFrameTap.swift` enthält weder `onBlitFailure` noch `reportFailure`. Die vier Blit-Fehlerstellen kehren weiter mit `return false` zurück, ohne `reportFailure()`. `AirPlayPictureDisplay.swift` setzt weiter `onBlitSuccess` und `onNeedFallback` und setzt `onBlitFailure` nicht. `handleTapSuccess` zeigt weiter `latestTexture`. `fallbackMetalTapToPath1` bleibt der Rückfall auf Weg 1. Der Mitschnitt ruft weiter weder Spiel-`nextDrawable` noch `currentDrawable` auf.
+- **Review-Check (2026-12-31):** Am Stand `d22a5ed6` erneut gelesen. Commit `d22a5ed6` entfernt `onBlitFailure` und `reportFailure()` und streicht an den vier Blit-Fehlerstellen nur den Aufruf, mit weiterem `return false`. Die CR-Review-Bindung ist erfüllt. Status bleibt `behoben`. Keine Regression.
 
 ## Prüfbereiche
 
@@ -143,3 +144,21 @@ Kaltstarttauglichkeit vorher: etwa 55 %. CR-001 nannte Fundstelle, toten Anschlu
 ### Verbliebene offene Punkte
 
 _Keine_ für die CR-Umsetzung. T-008 und die Geräteprüfung 2.2 bleiben fällig und gehören nicht zur CR-Umsetzung. Citra bei AirPlay bleibt Bug 8. iOS-Laufzeitklassen der Present-Selektoren bleiben Ungeprüft.
+
+## Review-Check 2026-12-31
+
+Geprüfter Stand: Commit `d22a5ed6276593acea83b5a6a78565d932c00993` (`fix(airplay): drop unused blit failure callback`, Refs: 2.2). Isolierter Working Tree von HEAD, danach nur dieses Review-Dokument. Vergleich gegen Baseline `fabcf7a736b52ef3f5d935b13fac5e89a6675e58`. Commits dazwischen: `434960cf` (Review-Dokument), `f09f652c` (CR-Review), `d22a5ed6` (CR-Umsetzung).
+
+| Finding | Status vorher | Status nachher |
+|---|---|---|
+| CR-001 | behoben | behoben |
+
+Zusammenfassung: 0 neu `behoben` (bereits durch die CR-Umsetzung `behoben`), 0 `drift`, 0 Regressionen. Die eine Fundstelle ist zuordenbar; die CR-Review-Bindung am aktuellen Code ist erfüllt. CR-001: `AirPlayMetalFrameTap.swift` enthält weder `onBlitFailure` noch `reportFailure`. Die vier Blit-Fehlerstellen in `blitIfGameDrawable` kehren mit `return false` zurück. `AirPlayPictureDisplay.swift` setzt weiter nur `onBlitSuccess` und `onNeedFallback`. `handleTapSuccess` zeigt weiter `latestTexture`. `fallbackMetalTapToPath1` bleibt der Rückfall auf Weg 1. Present-Hooks, Blit, Texturwechsel und der 30-Present-Rückfall sind unverändert. Der Mitschnitt hakt Spiel-`nextDrawable` weiter nur mit, ruft es nicht selbst; `currentDrawable` kommt nicht vor. Die Fernseher-`AirPlayMetalTextureView` holt weiter ihr eigenes `nextDrawable`.
+
+Nicht abgedeckte Änderungen an ursprünglich betroffenen Dateien: keine. Seit der Baseline geändert ist in den 2.2-Produktdateien nur `AirPlayMetalFrameTap.swift`, und zwar durch den CR-001-Fix. `AirPlayPictureDisplay.swift`, `AirPlayPictureCopy.swift`, `AirPlayViewController.swift`, `GameOption.swift`, `MappingOption.swift`, `PlayViewController.swift`, `documentation.md`, `.ai/architecture.md`, `.ai/features.md`, `.ai/manual-tasks/device-checks.md`, `.ai/bugs.md`, `.ai/bugs-done.md`, `project.pbxproj`, `Config-TV.xcconfig` und die Task-Datei sind seit der Baseline unverändert. `AirPlayCopyMetrics.swift` fehlt weiter.
+
+Prozessänderungen der Kette, keinem Finding zuzuordnen und ohne Produktwirkung: Review-Dokument inklusive CR-Review und Status `behoben`, Roadmap-Zellen, Protokoll in `.ai/autonomous-decisions.md`.
+
+Empfehlung erneutes Code-Review: nein. Ein Finding, zuordenbar, behoben ohne Regression, kein neuer Produktcode außerhalb der CR-Umsetzung.
+
+Ungeprüft wie beim Review: kein Build, keine Typprüfung, kein Lauf auf Simulator oder Gerät; T-008, fehlende iOS-Menüpunkte, Fernseherbild, Skin-Taste, optionales Apple TV, iOS-Laufzeitklassen der Present-Selektoren, Citra bei AirPlay (Bug 8). T-008 und die Geräteprüfung 2.2 bleiben fällig. Kein Finding nur deshalb.

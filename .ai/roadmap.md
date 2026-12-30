@@ -5,6 +5,7 @@
 ## Fällige manuelle Prüfungen
 
 - [ ] 2.3 Prototyp: Spielbild gleichzeitig auf iPad und Fernseher — [Anleitung](./manual-tasks/device-checks.md)
+- [ ] 2.2 AirPlay aufräumen und Menüpunkte ausblenden — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 6.1 App heißt RetroBox und zeigt das Cartridge-Icon — [Anleitung](./manual-tasks/device-checks.md)
 
 Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [`features.md`](./features.md) und dem Code. Befunde stammen aus dem Lesen des Codes und sind nicht am Gerät geprüft, außer es steht dabei. Pfade relativ zu `ManicEmu/ManicEmu/Sources/`.
@@ -49,7 +50,7 @@ _Keine._
 |---|---|---|---|---|---|---|---|---|---|
 | 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | [2026-12-30](./feature-tasks/airplay-simultaneous-picture.md) | 2026-12-30 | 2026-12-30 | [2026-12-31](./code-review-airplay-simultaneous-picture-2026-12-30.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
 | 2.4 | Vollbildkopie bremst das Spiel nicht | M | [2026-12-31](./feature-tasks/airplay-copy-without-slowdown.md) | 2026-12-31 | 2026-12-31 | [2026-12-31](./code-review-airplay-copy-without-slowdown-2026-12-31.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
-| 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M | [2026-12-31](./feature-tasks/airplay-cleanup-and-menu.md) | 2026-12-31 | 2026-12-31 | [2026-12-31](./code-review-airplay-cleanup-and-menu-2026-12-31.md) | 2026-12-31 | 2026-12-31 | 🚧 WIP 2026-12-31 |
+| 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M | [2026-12-31](./feature-tasks/airplay-cleanup-and-menu.md) | 2026-12-31 | 2026-12-31 | [2026-12-31](./code-review-airplay-cleanup-and-menu-2026-12-31.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
 | 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M | – | – | – | – | – | – | – |
 
 ### 2.3 Prototyp: Spielbild auf beiden Geräten
@@ -70,7 +71,7 @@ _Keine._
 - **Gewählt (2026-12-31):** Weg 2 bleibt bevorzugt, aber erst wenn das Einfrieren behoben ist. Siehe [`architecture.md`](./architecture.md) → E-12, abgelöst durch E-13. Der ausgelieferte Nicht-Citra-Code ist der reparierte Present-Mitschnitt.
 - **Soll:** Im Vollbildmodus bleibt das Spielbild auf iPad und Fernseher. Das Tempo ist nicht schlechter als ohne die Kopie. Der Fernseher zeigt jedes Bild neu.
 - **Hängt ab von:** 2.3.
-- **Stand 2026-12-31:** Abgenommen. Weg 2 läuft im Vollbildmodus ohne Einfrieren, an mehreren Emulatoren. DS-Stift trifft. Tempo ist flüssig und deutlich besser als Weg 1; Zahlen sind entbehrlich. Ausgelieferter Nicht-Citra-Weg ist der reparierte Present-Mitschnitt. Siehe [`architecture.md`](./architecture.md) → E-13. Citra stürzt bei AirPlay nicht mehr ab, hing aber so fest, dass das iPad neu gestartet werden musste. Siehe [`bugs.md`](./bugs.md) → Bug 8. Bug 8 ist nicht Teil von 2.4.
+- **Stand 2026-12-31:** Abgenommen. Weg 2 läuft im Vollbildmodus ohne Einfrieren, an mehreren Emulatoren. DS-Stift trifft. Tempo ist flüssig und deutlich besser als Weg 1; Zahlen sind entbehrlich. Ausgelieferter Nicht-Citra-Weg ist der reparierte Present-Mitschnitt. Siehe [`architecture.md`](./architecture.md) → E-13. Citra stürzt bei AirPlay nicht mehr ab, hing aber so fest, dass das iPad neu gestartet werden musste. Siehe [`bugs.md`](./bugs.md) → Bug 8. Bug 8 ist nicht Teil von 2.4. Das vereinbarte Aufräumen von Messhilfe, Weg-Umschalter und Weg 3 läuft mit 2.2 und ist am Gerät ungeprüft.
 - **Abnahme:**
   - DS, Azahar, PS1, PS2 und PSP im Vollbildmodus: iPad und Fernseher zeigen das laufende Spielbild, der Fernseher friert nicht ein. Beim DS trifft der Stift den Touchscreen.
   - Das Tempo mit Vollbildkopie ist nicht schlechter als ohne AirPlay.
@@ -82,19 +83,16 @@ _Keine._
 - **Entschieden (2026-12-30):** Die freie Anordnung der Bildschirme aus dem Skin gilt auch im Vollbildmodus. „AirPlay-Skalierung“ und „AirPlay-Layout“ entfallen auf iPhone und iPad (siehe [`architecture.md`](./architecture.md) → E-6).
 - **Befund, Anordnung:** Frei verschieben und skalieren lassen sich die Bildschirme im Editor für Flex-Skins (`FlexSkinSettingViewController`). Die Werte stehen im Skin. Ohne AirPlay rechnet `updateDualScreenViews` daraus schon heute die Lage beider Bildschirme in dem Rechteck aus, das beide umschließt (`getDualScreenViewFrame`). Der Vollbildmodus kann dieses Ergebnis verwenden, statt eigene Layouts zu berechnen.
 - **Befund, oberer Bildschirm flacher und Text abgeschnitten:** Das galt für die alten AirPlay-Layouts, nicht für 2.1. Beim Layout „Nebeneinander“ übernahm der obere DS-Bildschirm das Verhältnis der „AirPlay-Skalierung“, der Touchscreen blieb fest bei 4:3. Seit die 1:1-Kopie die Skin-Anordnung vom iPad übernimmt, entfällt diese Ursache.
-- **Soll:** Der Fernseher zeigt den Bereich mit beiden Bildschirmen, ohne Skin, Tasten und Menü, so groß wie möglich und mittig. Zwei DS-Bildschirme nebeneinander füllen die ganze Breite, bei 1920 × 1080 also je 960 × 720 Pixel. Oben und unten bleibt dabei ein schwarzer Rand, weil nichts verzerrt wird. Der Rand ist in Ordnung, solange er beide Bildschirme gleich betrifft und keiner anders skaliert wird als der andere (vom Benutzer bestätigt, 2026-12-30).
-- **Hängt ab von:** 2.3 und 2.4. 2.2 legt die Anordnung auf den Vollbildweg, nachdem 2.4 ein laufendes Fernseherbild ohne die Bremsung trägt.
-- **Zu klären im Plan:**
-  - Lücken zwischen den Bildschirmen im Skin: Sie würden das Bild auf dem Fernseher verkleinern.
-  - Verhalten bei Systemen mit einem Bildschirm, wenn die Skalierung entfällt.
-  - Gespeicherte Kürzel, Tastenbelegungen und Menüsortierungen, die auf die entfallenen Einstellungen zeigen.
-  - Apple TV nutzt dieselben Auswahllisten für „TV-Layout“ und „TV-Skalierung“. Dort bleiben sie.
+- **Entschieden (2026-12-31):** Maßgeblich ist die 1:1-Kopie der Skin-Anordnung, nicht die früheren Pixelziele. Auf iPhone und iPad entfallen die Menüpunkte AirPlay, AirPlay-Skalierung, AirPlay-Layout, Bildskalierung, Bildschirm wechseln und Zweiter Bildschirm. Die DEBUG-Messhilfe und Weg 3 von 2.4 werden zurückgebaut; Weg 1 bleibt stiller Rückfall. Apple TV behält TV-Skalierung und TV-Layout.
+- **Soll:** Der Fernseher zeigt im Vollbildmodus die 1:1-Kopie des Spielbildes in der Skin-Anordnung, ohne Skin, Tasten und Menü. Anordnung und zweiter Bildschirm folgen dem Skin bzw. dem Flex-Editor.
+- **Hängt ab von:** 2.3 und 2.4.
+- **Stand 2026-12-31:** Umgesetzt, am Gerät ungeprüft. Plan: [`feature-tasks/airplay-cleanup-and-menu.md`](./feature-tasks/airplay-cleanup-and-menu.md). Siehe [`architecture.md`](./architecture.md) → E-14. Die frühere Abnahme mit voller Breite, Pixelzielen 960 × 720 und dem Menüpunkt „Bildschirm wechseln“ ist durch die Benutzerentscheidung überholt.
 - **Abnahme:**
-  - DS und 3DS: Jede im Flex-Editor erstellte Anordnung erscheint gleich auf dem Fernseher, auch nach Drehen, Skinwechsel und „Bildschirm wechseln“.
-  - Nebeneinander ohne Lücke füllen beide DS-Bildschirme die volle Breite des Fernsehers und sind gleich hoch.
-  - Beide Bildschirme haben die gleiche Qualität und das im Skin eingestellte Verhältnis. Bei gleicher Größe im Skin sind sie auf dem Fernseher gleich groß. Nichts ist abgeschnitten.
-  - Das Menü ist auf dem Fernseher nicht zu sehen.
-  - Die beiden AirPlay-Einstellungen erscheinen auf iPhone und iPad nirgends mehr.
+  - DS, Azahar, PS1, PS2 oder PSP im Vollbildmodus: iPad zeigt das Spiel, der Fernseher zeigt das laufende Spielbild in der Skin-Anordnung, ohne Menü.
+  - Im Spielmenü auf iPhone und iPad fehlen AirPlay, AirPlay-Skalierung, AirPlay-Layout, Bildskalierung, Bildschirm wechseln und Zweiter Bildschirm.
+  - Der Schalter „AirPlay-Vollbildmodus“ bleibt unter Einstellungen → Erweitert.
+  - DS oder 3DS: Eine Skin- oder Controllertaste mit Bildschirmwechsel tauscht weiter, falls belegt. Der Flex-Editor ändert die Anordnung auf Gerät und Fernseher.
+  - In `ManicEmuDebug` erscheint kein Zahlen-Overlay, Tippen wechselt keinen Kopieweg.
   - `documentation.md` entspricht dem neuen Verhalten.
 
 ### 2.1 In der Auflösung des Fernsehers zeichnen

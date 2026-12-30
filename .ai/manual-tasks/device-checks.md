@@ -50,7 +50,7 @@ Abgenommen 2026-12-31. Weg 2 läuft im Vollbildmodus ohne Einfrieren, an mehrere
 1. Vollbildmodus an, ausgelieferter Weg 2: Fernseher zeigt jedes Bild neu und friert nicht ein. Bestätigt.
 2. DS-Stift trifft den Touchscreen. Bestätigt.
 3. Tempo mit Vollbildkopie: flüssig und deutlich besser als Weg 1. Bestätigt, ohne Zahlen.
-4. DEBUG-Umschalter, Spiegelung ohne Vollbild und Verbinden/Trennen gehören nicht mehr zur 2.4-Abnahme. Spiegelung prüft 1.1, Bildwechsel prüft 1.2. Die Messhilfe soll zurückgebaut werden.
+4. DEBUG-Umschalter, Spiegelung ohne Vollbild und Verbinden/Trennen gehören nicht mehr zur 2.4-Abnahme. Spiegelung prüft 1.1, Bildwechsel prüft 1.2. Den Rückbau der Messhilfe prüft 2.2.
 5. Citra bei AirPlay: Bug 8, kein Abnahmekriterium von 2.4.
 
 ## 2.2 AirPlay aufräumen und Menüpunkte ausblenden
