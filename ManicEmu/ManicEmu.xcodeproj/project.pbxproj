@@ -182,18 +182,23 @@
 		00000000000051A1000000BB /* SectionIndexViewItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 574789BA2D4F8769006F0D99 /* SectionIndexViewItem.swift */; };
 		00000000000051A1000000BC /* AirPlayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57F1A9382D7D703500D0CC93 /* AirPlayViewController.swift */; };
 		A2B3C0230000000000000101 /* AirPlayPictureCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000001 /* AirPlayPictureCopy.swift */; };
+		A2B3C0240000000000000101 /* AirPlayMetalFrameTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0240000000000000001 /* AirPlayMetalFrameTap.swift */; };
 		A2B3C0230000000000000102 /* AirPlayPictureDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000002 /* AirPlayPictureDisplay.swift */; };
 		A2B3C0230000000000000103 /* AirPlayCopyMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000003 /* AirPlayCopyMetrics.swift */; };
 		A2B3C0230000000000000201 /* AirPlayPictureCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000001 /* AirPlayPictureCopy.swift */; };
+		A2B3C0240000000000000201 /* AirPlayMetalFrameTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0240000000000000001 /* AirPlayMetalFrameTap.swift */; };
 		A2B3C0230000000000000202 /* AirPlayPictureDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000002 /* AirPlayPictureDisplay.swift */; };
 		A2B3C0230000000000000203 /* AirPlayCopyMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000003 /* AirPlayCopyMetrics.swift */; };
 		A2B3C0230000000000000301 /* AirPlayPictureCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000001 /* AirPlayPictureCopy.swift */; };
+		A2B3C0240000000000000301 /* AirPlayMetalFrameTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0240000000000000001 /* AirPlayMetalFrameTap.swift */; };
 		A2B3C0230000000000000302 /* AirPlayPictureDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000002 /* AirPlayPictureDisplay.swift */; };
 		A2B3C0230000000000000303 /* AirPlayCopyMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000003 /* AirPlayCopyMetrics.swift */; };
 		A2B3C0230000000000000401 /* AirPlayPictureCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000001 /* AirPlayPictureCopy.swift */; };
+		A2B3C0240000000000000401 /* AirPlayMetalFrameTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0240000000000000001 /* AirPlayMetalFrameTap.swift */; };
 		A2B3C0230000000000000402 /* AirPlayPictureDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000002 /* AirPlayPictureDisplay.swift */; };
 		A2B3C0230000000000000403 /* AirPlayCopyMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000003 /* AirPlayCopyMetrics.swift */; };
 		A2B3C0230000000000000501 /* AirPlayPictureCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000001 /* AirPlayPictureCopy.swift */; };
+		A2B3C0240000000000000501 /* AirPlayMetalFrameTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0240000000000000001 /* AirPlayMetalFrameTap.swift */; };
 		A2B3C0230000000000000502 /* AirPlayPictureDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000002 /* AirPlayPictureDisplay.swift */; };
 		A2B3C0230000000000000503 /* AirPlayCopyMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B3C0230000000000000003 /* AirPlayCopyMetrics.swift */; };
 		00000000000051A1000000BD /* N64.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D0BC092E1AD2BB008C3049 /* N64.swift */; };
@@ -9510,6 +9515,7 @@
 		57F1A9332D7D6D7C00D0CC93 /* ExternalSceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalSceneDelegate.swift; sourceTree = "<group>"; };
 		57F1A9382D7D703500D0CC93 /* AirPlayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayViewController.swift; sourceTree = "<group>"; };
 		A2B3C0230000000000000001 /* AirPlayPictureCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayPictureCopy.swift; sourceTree = "<group>"; };
+		A2B3C0240000000000000001 /* AirPlayMetalFrameTap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayMetalFrameTap.swift; sourceTree = "<group>"; };
 		A2B3C0230000000000000002 /* AirPlayPictureDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayPictureDisplay.swift; sourceTree = "<group>"; };
 		A2B3C0230000000000000003 /* AirPlayCopyMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirPlayCopyMetrics.swift; sourceTree = "<group>"; };
 		57F1D37D2FF0D3CE00FC5B2A /* GameOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOption.swift; sourceTree = "<group>"; };
@@ -16230,6 +16236,7 @@
 			isa = PBXGroup;
 			children = (
 				A2B3C0230000000000000001 /* AirPlayPictureCopy.swift */,
+				A2B3C0240000000000000001 /* AirPlayMetalFrameTap.swift */,
 				A2B3C0230000000000000002 /* AirPlayPictureDisplay.swift */,
 				A2B3C0230000000000000003 /* AirPlayCopyMetrics.swift */,
 				57F1A9372D7D702700D0CC93 /* ViewController */,
@@ -17814,6 +17821,7 @@
 				00000000000051A1000000BB /* SectionIndexViewItem.swift in Sources */,
 				00000000000051A1000000BC /* AirPlayViewController.swift in Sources */,
 				A2B3C0230000000000000101 /* AirPlayPictureCopy.swift in Sources */,
+				A2B3C0240000000000000101 /* AirPlayMetalFrameTap.swift in Sources */,
 				A2B3C0230000000000000102 /* AirPlayPictureDisplay.swift in Sources */,
 				A2B3C0230000000000000103 /* AirPlayCopyMetrics.swift in Sources */,
 				00000000000051A1000000BD /* N64.swift in Sources */,
@@ -18281,6 +18289,7 @@
 				57909424303C7D9100A53656 /* SectionIndexViewItem.swift in Sources */,
 				57909425303C7D9100A53656 /* AirPlayViewController.swift in Sources */,
 				A2B3C0230000000000000201 /* AirPlayPictureCopy.swift in Sources */,
+				A2B3C0240000000000000201 /* AirPlayMetalFrameTap.swift in Sources */,
 				A2B3C0230000000000000202 /* AirPlayPictureDisplay.swift in Sources */,
 				A2B3C0230000000000000203 /* AirPlayCopyMetrics.swift in Sources */,
 				57909426303C7D9100A53656 /* N64.swift in Sources */,
@@ -19208,6 +19217,7 @@
 				57CDCE0A2FD5CBD3005BA4C8 /* SectionIndexViewItem.swift in Sources */,
 				57CDCE0B2FD5CBD3005BA4C8 /* AirPlayViewController.swift in Sources */,
 				A2B3C0230000000000000301 /* AirPlayPictureCopy.swift in Sources */,
+				A2B3C0240000000000000301 /* AirPlayMetalFrameTap.swift in Sources */,
 				A2B3C0230000000000000302 /* AirPlayPictureDisplay.swift in Sources */,
 				A2B3C0230000000000000303 /* AirPlayCopyMetrics.swift in Sources */,
 				57CDCE0C2FD5CBD3005BA4C8 /* N64.swift in Sources */,
@@ -19693,6 +19703,7 @@
 				574789BE2D4F8769006F0D99 /* SectionIndexViewItem.swift in Sources */,
 				57F1A9392D7D704300D0CC93 /* AirPlayViewController.swift in Sources */,
 				A2B3C0230000000000000401 /* AirPlayPictureCopy.swift in Sources */,
+				A2B3C0240000000000000401 /* AirPlayMetalFrameTap.swift in Sources */,
 				A2B3C0230000000000000402 /* AirPlayPictureDisplay.swift in Sources */,
 				A2B3C0230000000000000403 /* AirPlayCopyMetrics.swift in Sources */,
 				57D0BC0A2E1AD2BE008C3049 /* N64.swift in Sources */,
@@ -20179,6 +20190,7 @@
 				E56910D430C2FD5100B58659 /* SectionIndexViewItem.swift in Sources */,
 				E56910D530C2FD5100B58659 /* AirPlayViewController.swift in Sources */,
 				A2B3C0230000000000000501 /* AirPlayPictureCopy.swift in Sources */,
+				A2B3C0240000000000000501 /* AirPlayMetalFrameTap.swift in Sources */,
 				A2B3C0230000000000000502 /* AirPlayPictureDisplay.swift in Sources */,
 				A2B3C0230000000000000503 /* AirPlayCopyMetrics.swift in Sources */,
 				E56910D630C2FD5100B58659 /* N64.swift in Sources */,

@@ -51,7 +51,7 @@ Das Xcode-Projekt führt jede Datei einzeln. Eine neue Swift-Datei wird erst geb
 
 ## AirPlay
 
-Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine Kopie oder bei Citra einen Zweit-Layer. `LibretroCore.snapshot` pausiert und ist kein Live-Weg. Messung 2026-12-31, Schema `ManicEmuDebug`: Weg 1 zeigt bei PS1, PS2, PSP, DS und Azahar ein laufendes Bild und bleibt bei DS langsam. Weg 2 zeigt zuerst ein Bild und friert danach ein. Weg 3 bleibt schwarz. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Ohne Vollbildmodus spiegeln die geprüften Emulatoren. Der ausgelieferte Code steht auf Weg 1. Weg 2 wird erst Vollbildweg, wenn die Kopie jedes Bild neu liest. Siehe E-12.
+Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine Kopie oder bei Citra einen Zweit-Layer. `LibretroCore.snapshot` pausiert und ist kein Live-Weg. Ausgelieferter Nicht-Citra-Weg ist der reparierte Present-Mitschnitt: die App hört das Present der Spiel-`CAMetalLayer` mit, kopiert die Drawable-Textur in eine eigene Textur und zeigt diese auf dem Fernseher. Die Kopie ruft `nextDrawable` und `currentDrawable` nicht auf. Der heutige Weg 2 mit `contents` oder `currentDrawable` und Weg 3 sind kein Vollbildweg. Weg 1 (`asImage()`) bleibt DEBUG-Weg und Sitzungsrückfall ohne `CAMetalLayer`, bei nicht setzbarem Hook und wenn der Mitschnitt nach dem Start kein erfolgreiches Bild liefert. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Ohne Vollbildmodus spiegeln die geprüften Emulatoren. Ob der reparierte Weg jedes Fernseherbild neu zeigt und das Tempo hält, ist `? wartet`. Siehe E-13.
 
 **In der App (hier änderbar):**
 
@@ -59,7 +59,7 @@ Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine K
 |---|---|
 | `Base/ExternalSceneDelegate.swift` | Fenster auf dem externen Bildschirm, ein- und ausblenden |
 | `Business/AirPlay/ViewController/AirPlayViewController.swift` | Kopien-View oder Citra-Zweitansicht einsetzen. `addLibretroView` bleibt für einen späteren Weg, der Prototyp hängt `gameMetalView` damit nicht um |
-| `Business/AirPlay/AirPlayPictureCopy.swift`, `AirPlayPictureDisplay.swift`, `AirPlayCopyMetrics.swift` | Laufende Kopie, Fernseheranzeige, DEBUG-Messhilfe. Nur iOS |
+| `Business/AirPlay/AirPlayPictureCopy.swift`, `AirPlayPictureDisplay.swift`, `AirPlayCopyMetrics.swift`, `AirPlayMetalFrameTap.swift` | Laufende Kopie, Present-Mitschnitt, Fernseheranzeige, DEBUG-Messhilfe. Nur iOS |
 | `PlayViewController.swift` → `updateAirPlay`, `registerAirPlayScene`, `updateDualScreenViews` | Spielbild bleibt auf dem iPad. Im Vollbildmodus erhält der Fernseher eine Kopie oder bei Citra einen Zweit-Layer. Szene ab iOS 27 anmelden; die Anmeldung folgt Mitgliedschaft und Vollbildmodus. Den Vollbild-Schalter beobachten und nach dem Hintergrund den Bildort neu setzen. Solange das Bild in der Spielszene liegt, gilt auf dem iPad die Skin-Anordnung |
 | `GameOptionTypes.swift` → `AirPlayScaling`, `AirPlayLayout` | Auswahlmöglichkeiten |
 
@@ -211,6 +211,14 @@ Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadat
 
 ### E-12 Weg 2 friert nach dem ersten Bild ein (2026-12-31)
 
+**Abgelöst 2026-12-31 durch E-13.**
+
 - **Entscheidung:** Weg 2 bleibt der bevorzugte Vollbildweg für die geprüften Emulatoren, sobald der Fernseher jedes Bild neu zeigt. Bis dahin stellt 2.4 den ausgelieferten Code nicht auf den heutigen Weg 2 um. Weg 1 bleibt der stabile Erstweg und bremst. Weg 3 scheidet aus. Der Code wird in diesem Schritt nicht geändert.
 - **Grund:** Messung des Benutzers, 2026-12-31. PS1, PS2 und PSP: Weg 1 gut, Weg 2 zeigt das erste Bild und friert dann ein, Weg 3 schwarz. Dieselbe Einfrierung tritt danach auch bei DS auf; Weg 1 bleibt dort langsam. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab, siehe `bugs.md` → Bug 8. Ohne Vollbildmodus spiegeln die geprüften Emulatoren. Der Fehler am oberen 3DS-Bildschirm erscheint auch auf dem Gerät und gehört nicht zu AirPlay. Im Code liefert Weg 2 nur dann ein neues Bild, wenn `layer.contents` ein `CGImage` ist oder eine `MTKView` eine lesbare Drawable-Textur hat. Die übliche Libretro-Fläche ist eine `UIView` mit `CAMetalLayer`, keine `MTKView`. Schlägt die Kopie fehl, bleibt das letzte Bild auf dem Fernseher stehen. Die Einblendung zählt auch fehlgeschlagene Versuche, deshalb können hohe Kopienzahlen und 0 ms neben einem eingefrorenen Bild stehen.
 - **Verworfen:** Den heutigen Weg 2 ausliefern, weil er schnell wirkt. Weg 3. Die erste DS-Lesung von Weg 2 als laufendes Bild stehen lassen. Den Einfrier-Fehler als erledigt behandeln, bevor eine neue Aufnahme am Gerät ein laufendes Bild zeigt.
+
+### E-13 Reparierter Weg 2 als Code-Stand (2026-12-31, vorläufig)
+
+- **Entscheidung:** Vorläufig, solange die Geräteprüfung 2.4 fehlt. Ausgelieferter Nicht-Citra-Weg ist der reparierte Weg 2: Present-Mitschnitt der gefundenen Spiel-`CAMetalLayer`. Der Kern behält sein `nextDrawable`. Die App kopiert die Drawable-Textur vor dem Present in eine eigene Textur und zeigt diese auf dem Fernseher. Weg 1 bleibt DEBUG und Sitzungsrückfall ohne `CAMetalLayer`, bei nicht setzbarem Hook und nach 30 Spiel-Presents ohne erfolgreichen Blit. Der heutige Weg 2 wird nicht ausgeliefert. Citra bleibt bei E-9, soweit 2.4 Citra nicht umstellt. Bug 8 bleibt. Gerätewerte zu laufendem Fernseherbild und Tempo fehlen.
+- **Grund:** E-12 verbietet den heutigen Weg 2. Weg 1 erfüllt das Tempo-Soll nicht. Ohne Fork kann die App das laufende Metal-Bild lesen, indem sie das Present mithört und selbst weder `nextDrawable` noch `currentDrawable` aufruft. `MTLDrawable` hat öffentlich keine Layer-Eigenschaft; die Zuordnung nutzt `CAMetalDrawable.layer` und die gemerkte Drawable-Identität nach mithörendem `nextDrawable`.
+- **Verworfen:** Den heutigen Weg 2 ausliefern. Weg 1 als Dauerweg. Weg 3. Sofortiger Fork. `currentDrawable` oder `nextDrawable` in der Kopie.

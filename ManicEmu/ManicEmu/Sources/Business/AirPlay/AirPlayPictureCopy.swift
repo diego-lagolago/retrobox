@@ -8,7 +8,7 @@ import Metal
 import MetalKit
 import UIKit
 
-/// Copy candidates for a running picture. Candidate 1 is the shipped default.
+/// Copy candidates for a running picture. Candidate 2 is the shipped present tap.
 enum AirPlayPictureCopyCandidate: Int {
     case asImage = 1
     case metalLayer = 2
@@ -18,7 +18,7 @@ enum AirPlayPictureCopyCandidate: Int {
 /// Copies the play-scene picture once per display refresh. Does not call LibretroCore.snapshot.
 final class AirPlayPictureCopy {
     weak var sourceView: UIView?
-    var candidate: AirPlayPictureCopyCandidate = .asImage
+    var candidate: AirPlayPictureCopyCandidate = .metalLayer
     var onFrame: ((UIImage, TimeInterval) -> Void)?
     var onCopyAttempt: ((TimeInterval) -> Void)?
 
@@ -49,8 +49,10 @@ final class AirPlayPictureCopy {
         let started = CACurrentMediaTime()
         let image = copyCurrentFrame()
         let duration = CACurrentMediaTime() - started
-        onCopyAttempt?(duration)
-        guard let image else { return }
+        guard let image else {
+            onCopyAttempt?(duration)
+            return
+        }
         onFrame?(image, duration)
     }
 
@@ -63,7 +65,7 @@ final class AirPlayPictureCopy {
         case .asImage:
             return surface.asImage()
         case .metalLayer:
-            return copyMetalLayer(from: surface) ?? copyMetalLayer(from: sourceView)
+            return nil
         case .snapshotView:
             return copySnapshotView(from: surface)
         }
@@ -76,6 +78,12 @@ final class AirPlayPictureCopy {
         if let nested = firstMetalView(in: gameView) {
             return nested
         }
+        if gameView.layer is CAMetalLayer {
+            return gameView
+        }
+        if let nestedLayerView = firstCAMetalLayerView(in: gameView) {
+            return nestedLayerView
+        }
         return gameView
     }
 
@@ -85,6 +93,18 @@ final class AirPlayPictureCopy {
                 return metalView
             }
             if let nested = firstMetalView(in: child) {
+                return nested
+            }
+        }
+        return nil
+    }
+
+    private static func firstCAMetalLayerView(in view: UIView) -> UIView? {
+        for child in view.subviews {
+            if child.layer is CAMetalLayer {
+                return child
+            }
+            if let nested = firstCAMetalLayerView(in: child) {
                 return nested
             }
         }
@@ -102,56 +122,6 @@ final class AirPlayPictureCopy {
         return image
     }
 
-    /// Reads CAMetalLayer contents or a CPU-readable drawable texture when the app can get them without a Libretro change.
-    private func copyMetalLayer(from view: UIView) -> UIImage? {
-        let layer = view.layer
-        if let image = imageFromLayerContents(layer.contents) {
-            return image
-        }
-        guard let metalLayer = layer as? CAMetalLayer else { return nil }
-        if let image = imageFromLayerContents(metalLayer.contents) {
-            return image
-        }
-        guard let metalView = view as? MTKView,
-              let texture = metalView.currentDrawable?.texture else { return nil }
-        return imageFromTexture(texture)
-    }
-
-    private func imageFromLayerContents(_ contents: Any?) -> UIImage? {
-        guard let contents else { return nil }
-        let object = contents as AnyObject
-        guard CFGetTypeID(object) == CGImage.typeID else { return nil }
-        return UIImage(cgImage: object as! CGImage)
-    }
-
-    private func imageFromTexture(_ texture: MTLTexture) -> UIImage? {
-        guard texture.storageMode != .private else { return nil }
-        let width = texture.width
-        let height = texture.height
-        guard width > 0, height > 0 else { return nil }
-        let bytesPerPixel = 4
-        let bytesPerRow = width * bytesPerPixel
-        var bytes = [UInt8](repeating: 0, count: height * bytesPerRow)
-        texture.getBytes(&bytes,
-                         bytesPerRow: bytesPerRow,
-                         from: MTLRegionMake2D(0, 0, width, height),
-                         mipmapLevel: 0)
-        let colorSpace = CGColorSpaceCreateDeviceRGB()
-        let bitmapInfo = CGBitmapInfo.byteOrder32Little.union(CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedFirst.rawValue))
-        guard let provider = CGDataProvider(data: Data(bytes) as CFData),
-              let cgImage = CGImage(width: width,
-                                    height: height,
-                                    bitsPerComponent: 8,
-                                    bitsPerPixel: 32,
-                                    bytesPerRow: bytesPerRow,
-                                    space: colorSpace,
-                                    bitmapInfo: bitmapInfo,
-                                    provider: provider,
-                                    decode: nil,
-                                    shouldInterpolate: false,
-                                    intent: .defaultIntent) else { return nil }
-        return UIImage(cgImage: cgImage)
-    }
 }
 
 /// Forwards CADisplayLink ticks without retaining the copy loop.

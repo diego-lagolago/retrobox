@@ -12,11 +12,15 @@ final class AirPlayCopyMetrics: NSObject {
 
     private weak var session: AirPlayPictureSession?
     private var overlay: UILabel?
-    private var copiesInWindow = 0
+    private var successesInWindow = 0
+    private var failuresInWindow = 0
     private var windowStarted = CACurrentMediaTime()
-    private var lastDuration: TimeInterval = 0
-    private var copiesPerSecond: Double = 0
+    private var lastSuccessDuration: TimeInterval = 0
+    private var successesPerSecond: Double = 0
+    private var failuresPerSecond: Double = 0
     private var lastLog = CACurrentMediaTime()
+    private var tapClock: CADisplayLink?
+    private var tapClockProxy: MetricsClockProxy?
 
     private override init() {
         super.init()
@@ -26,10 +30,12 @@ final class AirPlayCopyMetrics: NSObject {
 #if DEBUG
         self.session = session
         if overlay == nil {
-            copiesInWindow = 0
+            successesInWindow = 0
+            failuresInWindow = 0
             windowStarted = CACurrentMediaTime()
-            copiesPerSecond = 0
-            lastDuration = 0
+            successesPerSecond = 0
+            failuresPerSecond = 0
+            lastSuccessDuration = 0
         }
         showOverlay(on: playView)
         refreshPath(session.currentPathNumber)
@@ -38,38 +44,91 @@ final class AirPlayCopyMetrics: NSObject {
 
     func stop() {
 #if DEBUG
+        stopTapClock()
         overlay?.removeFromSuperview()
         overlay = nil
         session = nil
 #endif
     }
 
-    func recordCopy(duration: TimeInterval) {
+    func startTapClock() {
 #if DEBUG
-        lastDuration = duration
-        copiesInWindow += 1
-        let now = CACurrentMediaTime()
-        let elapsed = now - windowStarted
-        if elapsed >= 1 {
-            copiesPerSecond = Double(copiesInWindow) / elapsed
-            copiesInWindow = 0
-            windowStarted = now
-        }
+        guard tapClock == nil else { return }
+        let proxy = MetricsClockProxy()
+        proxy.owner = self
+        tapClockProxy = proxy
+        let link = CADisplayLink(target: proxy, selector: #selector(MetricsClockProxy.tick(_:)))
+        link.add(to: .main, forMode: .common)
+        tapClock = link
+#endif
+    }
+
+    func stopTapClock() {
+#if DEBUG
+        tapClock?.invalidate()
+        tapClock = nil
+        tapClockProxy = nil
+#endif
+    }
+
+    func recordSuccess(duration: TimeInterval) {
+#if DEBUG
+        lastSuccessDuration = duration
+        successesInWindow += 1
+        rollWindowIfNeeded()
         refreshPath(session?.currentPathNumber ?? 0)
-        if now - lastLog >= 1 {
-            lastLog = now
-            Log.debug("[AirPlayCopy] copies/s \(String(format: "%.1f", copiesPerSecond)) duration_ms \(String(format: "%.2f", lastDuration * 1000)) path \(session?.currentPathNumber ?? 0)")
-        }
+        logIfNeeded()
+#endif
+    }
+
+    func recordFailure() {
+#if DEBUG
+        failuresInWindow += 1
+        rollWindowIfNeeded()
+        refreshPath(session?.currentPathNumber ?? 0)
+        logIfNeeded()
 #endif
     }
 
     func refreshPath(_ path: Int) {
 #if DEBUG
-        overlay?.text = String(format: "%.0f  %.1f  %d", copiesPerSecond, lastDuration * 1000, path)
+        overlay?.text = String(format: "%.0f  %.0f  %.1f  %d",
+                               successesPerSecond,
+                               failuresPerSecond,
+                               lastSuccessDuration * 1000,
+                               path)
+#endif
+    }
+
+    fileprivate func clockTick() {
+#if DEBUG
+        rollWindowIfNeeded()
+        refreshPath(session?.currentPathNumber ?? 0)
 #endif
     }
 
 #if DEBUG
+    private func rollWindowIfNeeded() {
+        let now = CACurrentMediaTime()
+        let elapsed = now - windowStarted
+        guard elapsed >= 1 else { return }
+        successesPerSecond = Double(successesInWindow) / elapsed
+        failuresPerSecond = Double(failuresInWindow) / elapsed
+        successesInWindow = 0
+        failuresInWindow = 0
+        windowStarted = now
+        if successesPerSecond == 0 {
+            lastSuccessDuration = 0
+        }
+    }
+
+    private func logIfNeeded() {
+        let now = CACurrentMediaTime()
+        guard now - lastLog >= 1 else { return }
+        lastLog = now
+        Log.debug("[AirPlayCopy] success/s \(String(format: "%.1f", successesPerSecond)) fail/s \(String(format: "%.1f", failuresPerSecond)) duration_ms \(String(format: "%.2f", lastSuccessDuration * 1000)) path \(session?.currentPathNumber ?? 0)")
+    }
+
     private func showOverlay(on playView: UIView) {
         let label = overlay ?? UILabel()
         label.font = .monospacedDigitSystemFont(ofSize: 13, weight: .medium)
@@ -85,7 +144,7 @@ final class AirPlayCopyMetrics: NSObject {
                 label.leadingAnchor.constraint(equalTo: playView.safeAreaLayoutGuide.leadingAnchor, constant: 8),
                 label.topAnchor.constraint(equalTo: playView.safeAreaLayoutGuide.topAnchor, constant: 8),
                 label.heightAnchor.constraint(equalToConstant: 22),
-                label.widthAnchor.constraint(greaterThanOrEqualToConstant: 120)
+                label.widthAnchor.constraint(greaterThanOrEqualToConstant: 160)
             ])
         }
         if label.gestureRecognizers?.isEmpty ?? true {
@@ -99,4 +158,13 @@ final class AirPlayCopyMetrics: NSObject {
         session?.cycleDebugPath()
     }
 #endif
+}
+
+/// Forwards the DEBUG metrics clock without retaining the metrics object.
+private final class MetricsClockProxy: NSObject {
+    weak var owner: AirPlayCopyMetrics?
+
+    @objc func tick(_ link: CADisplayLink) {
+        owner?.clockTick()
+    }
 }

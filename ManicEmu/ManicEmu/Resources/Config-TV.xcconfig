@@ -20,7 +20,7 @@ CODE_SIGN_ENTITLEMENTS = ManicEmuTV/Resources/ManicEmuTV.entitlements
 FRAMEWORK_SEARCH_PATHS = $(PROJECT_DIR)/../Cores/tvOS $(inherited)
 
 // Scene / external display / Duo / JIT
-TV_EXCLUDED_BASE = ApplicationSceneDelegate.swift ExternalSceneDelegate.swift AirPlayViewController.swift AirPlayPictureCopy.swift AirPlayPictureDisplay.swift AirPlayCopyMetrics.swift DuoTabletopControlController.swift DuoTabletopControlWindow.swift DuoTabletopKit.swift TabletopSizeTransitionCoordinator.swift DuoHingeKit.swift DuoTabletopControlView.swift EntitlementChecker.swift JITEnablerRequestHandler.swift main.m StikJITExtensionLauncher.swift StikJITHostCoordinator.swift StikJITManager.swift StikJITXPC.swift JITSettingView.swift
+TV_EXCLUDED_BASE = ApplicationSceneDelegate.swift ExternalSceneDelegate.swift AirPlayViewController.swift AirPlayPictureCopy.swift AirPlayPictureDisplay.swift AirPlayCopyMetrics.swift AirPlayMetalFrameTap.swift DuoTabletopControlController.swift DuoTabletopControlWindow.swift DuoTabletopKit.swift TabletopSizeTransitionCoordinator.swift DuoHingeKit.swift DuoTabletopControlView.swift EntitlementChecker.swift JITEnablerRequestHandler.swift main.m StikJITExtensionLauncher.swift StikJITHostCoordinator.swift StikJITManager.swift StikJITXPC.swift JITSettingView.swift
 
 // Transfer host side (the Apple TV is the client)
 TV_EXCLUDED_TRANSFER = TVHostServer.swift TVHostView.swift

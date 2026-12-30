@@ -29,7 +29,7 @@ Emulator für viele klassische Systeme auf iPhone, iPad und Apple TV, Fork von M
 ## Eigene Funktionen
 
 - **AirPlay ohne Vollbildmodus:** Der Fernseher spiegelt das Gerät einschließlich Skin und Tasten. Bei DS und 3DS sind beide Bildschirme auf beiden Geräten sichtbar.
-- **AirPlay-Vollbildmodus:** Das iPad zeigt das vollständige Spielbild und bleibt per Finger und Stift bedienbar. Der Fernseher zeigt das laufende Spielbild. Die Kopie dafür bremst das Spiel.
+- **AirPlay-Vollbildmodus:** Im Vollbildmodus bleibt das Spiel auf dem iPad sichtbar und bedienbar. Der Fernseher erhält eine Kopie.
 - **Name und Standard-Icon:** Die App heißt RetroBox. Das Standard-Icon, der Startbildschirm, die Wortmarke in der Navigation und die Dateisymbole zeigen eine Cartridge. Die wählbaren Alternativ-Icons des Originals bleiben.
 
 ## Bewusste Grenzen

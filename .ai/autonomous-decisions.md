@@ -290,3 +290,10 @@
 - **Verworfen:** Unbegrenzt das letzte Bild halten. Altes `nil`-Kriterium für Weg 2. Den ganzen AirPlay-Abschnitt neu schreiben. Den Satz „T-001 bis T-006 ohne Gerät abschließbar“ stehen lassen.
 - **Zurücknehmen:** Die 30er-Regel, das T-004-Kriterium, den T-007-Zusatz und den Kontextsatz im Plan zurücksetzen.
 
+## 2.4 Vollbildkopie bremst das Spiel nicht, Umsetzung (2026-12-31)
+
+- **Entscheidung:** Der alte Leser mit `contents` und `currentDrawable` ist aus `AirPlayPictureCopy.swift` entfernt. Die Citra-Fensterkopie nutzt intern Weg 1. Die Messhilfe zählt einen Mitschnitt-Erfolg erst nach dem GPU-Abschluss. Die Zieltextur hat `shaderRead` und `shaderWrite`.
+- **Grund:** T-003 verbietet den heutigen Weg 2 auch in DEBUG. Citra startet den Present-Mitschnitt nicht. Ein Encode ohne GPU-Ende ist noch kein neues Fernseherbild. `shaderWrite` macht den Blit als Ziel nutzbar; der Plan verlangt mindestens `shaderRead`.
+- **Verworfen:** Den alten Leser tot im Code lassen. Citra über denselben Erstweg wie Libretro. Erfolg schon beim Encode zählen. Usage nur `shaderRead`.
+- **Zurücknehmen:** Den alten Leser wieder einbauen, ohne ihn zu wählen. Den Citra-Zweig nur über `copy.candidate` laufen lassen. `onBlitSuccess` direkt nach dem Encode aufrufen. Usage auf `shaderRead` setzen.
+

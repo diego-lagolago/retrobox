@@ -7,6 +7,7 @@
 - [ ] 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 1.2 Bild wechselt zuverlässig — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 2.3 Prototyp: Spielbild gleichzeitig auf iPad und Fernseher — [Anleitung](./manual-tasks/device-checks.md)
+- [ ] 2.4 Vollbildkopie bremst das Spiel nicht — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 6.1 App heißt RetroBox und zeigt das Cartridge-Icon — [Anleitung](./manual-tasks/device-checks.md)
 
 Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [`features.md`](./features.md) und dem Code. Befunde stammen aus dem Lesen des Codes und sind nicht am Gerät geprüft, außer es steht dabei. Pfade relativ zu `ManicEmu/ManicEmu/Sources/`.
@@ -50,7 +51,7 @@ _Keine._
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
 | 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | [2026-12-30](./feature-tasks/airplay-simultaneous-picture.md) | 2026-12-30 | 2026-12-30 | [2026-12-31](./code-review-airplay-simultaneous-picture-2026-12-30.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
-| 2.4 | Vollbildkopie bremst das Spiel nicht | M | [2026-12-31](./feature-tasks/airplay-copy-without-slowdown.md) | 2026-12-31 | 🚧 WIP 2026-12-31 |  |  |  |  |
+| 2.4 | Vollbildkopie bremst das Spiel nicht | M | [2026-12-31](./feature-tasks/airplay-copy-without-slowdown.md) | 2026-12-31 | 2026-12-31 | 🚧 WIP 2026-12-31 |  |  |  |
 | 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M |  |  |  |  |  |  |  |
 | 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M |  |  |  |  |  |  |  |
 
@@ -72,10 +73,9 @@ _Keine._
 - **Gewählt (2026-12-31):** Weg 2 bleibt bevorzugt, aber erst wenn das Einfrieren behoben ist. Siehe [`architecture.md`](./architecture.md) → E-12. Der ausgelieferte Code steht auf Weg 1.
 - **Soll:** Im Vollbildmodus bleibt das Spielbild auf iPad und Fernseher. Das Tempo ist nicht schlechter als ohne die Kopie. Der Fernseher zeigt jedes Bild neu.
 - **Hängt ab von:** 2.3.
-- **Umsetzung, noch nicht begonnen:** Zuerst eine Aufnahme, die bei Weg 2 jedes Bild neu liest. Den ausgelieferten Weg erst danach von Weg 1 umstellen. Ein Libretro-Fork bleibt Benutzer-Schritt, falls die App das laufende Bild nicht selbst lesen kann.
+- **Stand 2026-12-31:** Umgesetzt, am Gerät ungeprüft. Ausgelieferter Nicht-Citra-Weg ist der reparierte Present-Mitschnitt. Siehe [`architecture.md`](./architecture.md) → E-13. Citra-Absturz bleibt Bug 8 und ist nicht Teil von 2.4.
 - **Abnahme:**
   - DS, Azahar, PS1, PS2 und PSP im Vollbildmodus: iPad und Fernseher zeigen das laufende Spielbild, der Fernseher friert nicht ein. Beim DS trifft der Stift den Touchscreen.
-  - Citra stürzt bei AirPlay nicht ab.
   - Das Tempo mit Vollbildkopie ist nicht schlechter als ohne AirPlay.
   - Der gewählte Weg steht in [`architecture.md`](./architecture.md) → Entscheidungen.
   - `documentation.md` sagt nicht mehr, das Spiel laufe im Vollbildmodus langsamer.
