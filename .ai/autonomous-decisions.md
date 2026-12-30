@@ -297,3 +297,10 @@
 - **Verworfen:** Den alten Leser tot im Code lassen. Citra über denselben Erstweg wie Libretro. Erfolg schon beim Encode zählen. Usage nur `shaderRead`.
 - **Zurücknehmen:** Den alten Leser wieder einbauen, ohne ihn zu wählen. Den Citra-Zweig nur über `copy.candidate` laufen lassen. `onBlitSuccess` direkt nach dem Encode aufrufen. Usage auf `shaderRead` setzen.
 
+## Code-Review 2.4 (2026-12-31)
+
+- **Entscheidung:** T-006, fehlende Geräteprüfung, fehlende Unit-Tests, Bug 8 und die Folgeaufgaben 2.2/2.1 sind keine Findings. Der geerbte Befehlspuffer-Swizzle ist kein Finding, solange jeder Ersatz das Original ruft.
+- **Grund:** Plan und `AGENTS.md`. Citra bleibt außerhalb. Der Plan verlangt prozessweite Hooks und Filter auf die Spiel-Layer.
+- **Verworfen:** CR nur wegen `? wartet`, Testaussetzung, Citra-Absturz, fehlender Fernseher-Anordnung oder `class_getInstanceMethod` ohne belegten Bruch.
+- **Zurücknehmen:** Findings nachziehen, falls die Geräteprüfung oder ein iOS-Lauf zeigt, dass fremde Presents brechen.
+
