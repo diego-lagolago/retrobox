@@ -10,9 +10,7 @@ Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [
 
 ## Offene Entscheidungen
 
-| Nr. | Frage | Vorschlag |
-|---|---|---|
-| 2.3 | Reicht die Spiegelung aus 1.1, oder soll das Spiel im Vollbildmodus gleichzeitig auf iPad und Fernseher laufen? | Erst 1.1 am Gerät prüfen. Der Vollbildmodus auf beiden Geräten braucht voraussichtlich einen Fork von Libretro. |
+_Keine._
 
 ## 1. AirPlay: iPad spiegeln
 
@@ -28,8 +26,8 @@ Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [
 - **Abnahme:**
   - Vollbildmodus aus, DS und 3DS: Der Fernseher zeigt dasselbe wie das iPad, mit Skin und Tasten. Beide Bildschirme sind auf beiden Geräten sichtbar.
   - Skin wechseln, drehen und Bildschirme tauschen ändern beide Bilder gleich.
-  - Touch trifft den unteren Bildschirm an der richtigen Stelle.
-  - Der Vollbildmodus verhält sich wie vorher.
+  - Finger und Stift treffen den Touchscreen auf dem iPad an der richtigen Stelle.
+  - Der Vollbildmodus verhält sich wie vorher. Das Bild auf beiden Geräten kommt dort mit 2.3 und den Folgeaufgaben.
   - `documentation.md` entspricht dem neuen Verhalten.
 
 ### 1.2 Bild wechselt zuverlässig
@@ -48,22 +46,36 @@ Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [
 
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
+| 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M |  |  |  |  |  |  |  |
 | 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M |  |  |  |  |  |  |  |
 | 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M |  |  |  |  |  |  |  |
-| 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | ⏸ wartet |  |  |  |  |  |  |
+
+### 2.3 Prototyp: Spielbild auf beiden Geräten
+
+- **Entschieden (2026-12-30):** Das iPad zeigt in jedem Modus beide Bildschirme und bleibt per Finger und Stift bedienbar (siehe [`architecture.md`](./architecture.md) → E-7).
+- **Befund:** Im Vollbildmodus verschiebt `updateAirPlay` das eine Spielbild vom iPad auf den Fernseher. Das iPad zeigt dann kein Bild.
+- **Ansatz, zu prüfen:** Das Bild bleibt auf dem iPad, der Fernseher bekommt je Frame eine Kopie des Bereichs mit beiden Bildschirmen. Anordnung und Touch blieben damit unverändert, 2.2 würde deutlich kleiner. Deshalb steht diese Aufgabe vor 2.2.
+- **Risiken:** Für Libretro ist voraussichtlich ein eigener Fork nötig, den der Benutzer anlegt. Citra liegt nur als fertiges Framework vor, dort ist ein anderer Weg nötig. Die Kopie darf das Spiel nicht bremsen (siehe 3.1).
+- **Abnahme:**
+  - Ein DS-Spiel läuft gleichzeitig auf iPad und Fernseher, der Touchscreen ist auf dem iPad per Stift bedienbar.
+  - Tempo mit und ohne Kopie ist gemessen, der Weg für Libretro und Citra steht in [`architecture.md`](./architecture.md) → Entscheidungen.
+  - Die Umsetzung ist als 2.4 und folgende mit Größe eingetragen, 2.2 und 2.1 sind an das Ergebnis angepasst.
 
 ### 2.2 Fernseher übernimmt die Anordnung vom iPad
 
 - **Entschieden (2026-12-30):** Die freie Anordnung der Bildschirme aus dem Skin gilt auch im Vollbildmodus. „AirPlay-Skalierung“ und „AirPlay-Layout“ entfallen auf iPhone und iPad (siehe [`architecture.md`](./architecture.md) → E-6).
 - **Befund, Anordnung:** Frei verschieben und skalieren lassen sich die Bildschirme im Editor für Flex-Skins (`FlexSkinSettingViewController`). Die Werte stehen im Skin. Ohne AirPlay rechnet `updateDualScreenViews` daraus schon heute die Lage beider Bildschirme in dem Rechteck aus, das beide umschließt (`getDualScreenViewFrame`). Der Vollbildmodus kann dieses Ergebnis verwenden, statt eigene Layouts zu berechnen.
-- **Befund, oberer Bildschirm flacher und Text abgeschnitten:** Beim Layout „Nebeneinander“ übernimmt der obere DS-Bildschirm das Verhältnis der „AirPlay-Skalierung“, der Touchscreen bleibt fest bei 4:3. Bei „Vollbild“ oder „Breitbild“ auf einem iPad mit zweifacher Pixeldichte bekommt der Touchscreen 256 × 192 Pixel, genau wie das Original, der obere nur 256 × 144. Ein Viertel der Bildzeilen fehlt. Mit dem Wegfall der eigenen Layouts entfällt die Ursache.
-- **Soll:** Der Fernseher zeigt den Bereich mit beiden Bildschirmen, ohne Skin, Tasten und Menü, so groß wie möglich und mittig.
+- **Befund, oberer Bildschirm flacher und Text abgeschnitten:** Beim Layout „Nebeneinander“ übernimmt der obere DS-Bildschirm das Verhältnis der „AirPlay-Skalierung“, der Touchscreen bleibt fest bei 4:3. Bei „Vollbild“ oder „Breitbild“ auf einem iPad mit zweifacher Pixeldichte bekommt der Touchscreen 256 × 192 Pixel, genau wie das Original, der obere nur 256 × 144. Ein Viertel der Bildzeilen fehlt. Am Gerät bestätigt (2026-12-30): Mit „Standard (4:3)“ sind beide gleich hoch und gut lesbar, füllen den Fernseher aber nicht. Grund: Vergrößert wird nur nach der Höhe eines 4:3-Bilds, nicht auf die Breite des Fernsehers. Mit dem Wegfall der eigenen Layouts entfällt die Ursache.
+- **Soll:** Der Fernseher zeigt den Bereich mit beiden Bildschirmen, ohne Skin, Tasten und Menü, so groß wie möglich und mittig. Zwei DS-Bildschirme nebeneinander füllen die ganze Breite, bei 1920 × 1080 also je 960 × 720 Pixel. Oben und unten bleibt dabei ein schwarzer Rand, weil nichts verzerrt wird.
+- **Hängt ab von:** 2.3.
 - **Zu klären im Plan:**
+  - Lücken zwischen den Bildschirmen im Skin: Sie würden das Bild auf dem Fernseher verkleinern.
   - Verhalten bei Systemen mit einem Bildschirm, wenn die Skalierung entfällt.
   - Gespeicherte Kürzel, Tastenbelegungen und Menüsortierungen, die auf die entfallenen Einstellungen zeigen.
   - Apple TV nutzt dieselben Auswahllisten für „TV-Layout“ und „TV-Skalierung“. Dort bleiben sie.
 - **Abnahme:**
   - DS und 3DS: Jede im Flex-Editor erstellte Anordnung erscheint gleich auf dem Fernseher, auch nach Drehen, Skinwechsel und „Bildschirm wechseln“.
+  - Nebeneinander ohne Lücke füllen beide DS-Bildschirme die volle Breite des Fernsehers und sind gleich hoch.
   - Beide Bildschirme haben die gleiche Qualität und das im Skin eingestellte Verhältnis. Bei gleicher Größe im Skin sind sie auf dem Fernseher gleich groß. Nichts ist abgeschnitten.
   - Das Menü ist auf dem Fernseher nicht zu sehen.
   - Die beiden AirPlay-Einstellungen erscheinen auf iPhone und iPad nirgends mehr.
@@ -78,12 +90,6 @@ Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [
   - Text auf beiden Bildschirmen von DS und 3DS ist mindestens so gut lesbar wie in Delta.
   - Touch und Shader funktionieren weiter, das Tempo sinkt nicht spürbar.
   - `documentation.md` entspricht dem neuen Verhalten.
-
-### 2.3 Prototyp: Spielbild auf beiden Geräten
-
-- **Befund:** Im Vollbildmodus wird das eine Spielbild vom iPad auf den Fernseher verschoben. Das iPad zeigt dann kein Bild, das ist die Bauart und kein Einzelfehler. Delta zeigt in dem Fall ebenfalls nur einen Hinweis auf dem iPad, lässt in der Voreinstellung aber den Touchscreen dort.
-- **Ziel:** klären, ob und wie das Bild ohne spürbaren Tempoverlust doppelt ausgegeben werden kann, bei Libretro-Kernen und bei Citra.
-- **Abnahme:** Ergebnis und Entscheidung stehen in [`architecture.md`](./architecture.md) → Entscheidungen, Folgeaufgaben sind mit Größe eingetragen.
 
 ## 3. AirPlay: flüssig spielen
 
@@ -139,7 +145,7 @@ Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [
 - **Entschieden (2026-12-30):** Nach einer Auswahl schließt sich nur der Dialog der Einstellung, das Menü bleibt offen. Vorbild ist „Vorspulen“. Ausnahmen sind Save State erstellen und laden.
 - **Befund:** Das Schließen ist je Option fest eingebaut (`hideSheetInGaming` in `Business/Games/Models/GameOptionPerform.swift`). „Vorspulen“ ruft es nicht auf. Beim AirPlay-Layout ist es technisch nicht nötig: Das Layout wird sofort bei der Auswahl gesetzt, nicht erst beim Schließen.
 - **Risiko:** Bei offenem Menü ist das Spiel angehalten, und Libretro zeichnet dann kein neues Bild. Eine Änderung am Bild wäre erst nach dem Schließen zu sehen. Deshalb muss nach der Auswahl ein Bild neu gezeichnet werden, während das Spiel sonst angehalten bleibt.
-- **Annahme, im Plan zu bestätigen:** Aktionen, die das Spiel verlassen oder ein laufendes Spiel brauchen, schließen das Menü weiterhin: Beenden, Neustart, Home-Menü, Disc wechseln, DS zuklappen und Pusten.
+- **Weiter schließen, vom Benutzer bestätigt (2026-12-30):** Aktionen, die das Spiel verlassen oder ein laufendes Spiel brauchen, schließen das Menü: Beenden, Neustart, Home-Menü, Disc wechseln, DS zuklappen und Pusten.
 - **Abnahme:**
   - Jede Einstellung im Spielmenü lässt das Menü offen und zeigt den neuen Wert sofort an. Save State erstellen und laden schließen es.
   - Änderungen am Bild sind bei offenem Menü im sichtbaren Teil des Spiels und auf dem Fernseher zu sehen.

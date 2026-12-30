@@ -173,3 +173,8 @@ Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadat
 
 - **Entscheidung:** Der AirPlay-Vollbildmodus übernimmt die Anordnung der Bildschirme aus dem Skin. Die Einstellungen „AirPlay-Skalierung“ und „AirPlay-Layout“ entfallen auf iPhone und iPad. Der Vollbildmodus bleibt, weil er nur das Spiel zeigt, ohne Skin, Tasten und Menü.
 - **Verworfen:** Feste AirPlay-Layouts verbessern. Sie bleiben weniger flexibel als der Editor für Flex-Skins und müssten doppelt gepflegt werden.
+
+### E-7 iPad zeigt bei AirPlay immer das Spiel (2026-12-30)
+
+- **Entscheidung:** Das iPad zeigt in jedem AirPlay-Modus das vollständige Spielbild und bleibt per Finger und Stift bedienbar. Spiele mit Touchscreen sind sonst nicht spielbar.
+- **Verworfen:** Das Spielbild wie im Original vom iPad auf den Fernseher verschieben.
