@@ -6,7 +6,7 @@
 
 | ID | Kategorie | Schweregrad | Status | Kurzbeschreibung |
 |----|-----------|-------------|--------|------------------|
-| CR-001 | Aufgaben-Abgleich | niedrig | offen | `documentation.md` nennt die Voreinstellung „AirPlay-Vollbildmodus an“ nicht |
+| CR-001 | Aufgaben-Abgleich | niedrig | behoben | `documentation.md` nennt die Voreinstellung „AirPlay-Vollbildmodus an“ nicht |
 
 ## Abgleich der Abnahmekriterien
 
@@ -56,6 +56,7 @@ Die App wurde nicht gebaut. Statische Prüfung:
 - **Beschreibung:** Die Anleitung beschreibt Spiegelung ohne Vollbildmodus und Übertragung mit Vollbildmodus und nennt den Ort des Schalters. Sie sagt nicht, dass „AirPlay-Vollbildmodus“ nach der Einrichtung eingeschaltet ist. `feature-docs.md` verlangt Standardwerte, soweit sie für die Funktion zutreffen. Ohne diesen Satz wirkt die neue Spiegelung wie der Normalfall, obwohl Anwender den Schalter zuerst ausschalten müssen. Die Geräteanleitung unter `.ai/manual-tasks/device-checks.md` nennt die Voreinstellung bereits.
 - **Empfehlung:** In `documentation.md` im Abschnitt „AirPlay-Vollbildmodus“ den Absatz, der mit „Voraussetzung:“ beginnt, um genau diesen Satz ergänzen: „Der Schalter ist nach der Einrichtung eingeschaltet.“ Der Satz steht unmittelbar nach „Den Schalter finden Sie unter Einstellungen → Erweitert → AirPlay-Vollbildmodus.“ im selben Absatz. Stil der Neueinrichtung, ohne Upgrade-Hinweis. Nur diesen Satz einfügen. Jeder andere Satz in `documentation.md` bleibt unverändert. `.ai/features.md`, `architecture.md`, `.ai/manual-tasks/device-checks.md` und der App-Code bleiben bei der CR-Umsetzung unverändert. Mitgliedschaft und ein zusätzlicher Hinweis, den Schalter zum Spiegeln auszuschalten, gehören nicht zu diesem Finding: Der ausgeschaltete Zustand ist bereits beschrieben, und in den Debug- und Sideload-Builds ist der Schalter bedienbar.
 - **Abnahmekriterium:** Im Abschnitt „AirPlay-Vollbildmodus“ enthält der Absatz mit „Voraussetzung:“ den Satz „Der Schalter ist nach der Einrichtung eingeschaltet.“ unmittelbar nach dem Satz zum Ort des Schalters. Jeder andere Satz in `documentation.md` ist unverändert. `.ai/features.md` bleibt unverändert.
+- **CR-Umsetzung (2026-12-30):** Im Absatz „Voraussetzung:“ in `documentation.md` steht der Satz „Der Schalter ist nach der Einrichtung eingeschaltet.“ unmittelbar nach dem Satz zum Ort des Schalters. Kein anderer Satz in `documentation.md` geändert. `.ai/features.md`, `architecture.md`, `device-checks.md` und der App-Code unverändert. Status: `behoben`.
 
 ## Prioritäten
 
