@@ -375,3 +375,17 @@
 - **Verworfen:** 2.1 als offene Schärfe-Aufgabe behalten. Einen Fork nur für höhere AirPlay-Zeichenauflösung verlangen.
 - **Zurücknehmen:** 2.1 in der Roadmap wieder als offene Aufgabe mit leeren Prozesszellen führen.
 
+## Aufräumen 2.4 und Rest 2.2, Start (2026-12-31)
+
+- **Entscheidung:** Ein gemeinsamer Lauf für das vereinbarte Aufräumen von 2.4 und den Rest von 2.2. Die Prozesskette läuft in der Zeile 2.2. 2.4 bleibt abgenommen; das Aufräumen ändert den abgenommenen Present-Mitschnitt nicht, außer Messhilfe, Weg 3 und totem Code. 5.1, Bug 8, 3.1, 4.1, 4.2 und 6.1 beginnen nicht.
+- **Grund:** Der Benutzer verlangt die Aufräumarbeiten von 2.4 inklusive 2.2 in einem orchestrierten Lauf. Die Anordnung ist durch die 1:1-Kopie schon da. Übrig sind Menüpunkte, Doku und der Rückbau der Messhilfe.
+- **Verworfen:** Zwei getrennte Prozessketten. 2.2 als reinen Layout-Umbau neu bauen. 5.1 in denselben Lauf ziehen.
+- **Zurücknehmen:** Den Lauf in zwei Roadmap-Aufgaben teilen und die 2.2-Zelle Plan wieder leeren.
+
+## Aufräumen 2.4 und Rest 2.2, Plan (2026-12-31)
+
+- **Entscheidung:** Gespeicherte Extra-Werte, Kürzel, Sortierung und Mappings der entfallenen Optionen bleiben gespeichert und werden ignoriert. Der Menüpunkt „Bildschirm wechseln“ fällt auf iPhone und iPad weg; die Mapping-Taste `reverseScreens` bleibt wirksam. Apple TV behält neben TV-Skalierung und TV-Layout auch die bisherigen TV-Punkte Bildschirm wechseln, Bildskalierung und Zweiter Bildschirm. Mit dem DEBUG-Umschalter entfällt auch das Citra-Umschalten 4/5. Bug 2 wird geschlossen, weil der iOS-Auslöser entfällt.
+- **Grund:** Keine Daten verlieren, leicht rückgängig, wenig Änderung am Original. Die vereinbarte Aufräumliste gilt für iPhone und iPad. Ohne Menüpunkt wäre der Bildschirmwechsel sonst nur noch über den Flex-Editor oder eine unwirksame Skin-Taste möglich.
+- **Verworfen:** Gespeicherte Rohwerte migrieren oder löschen. `reverseScreens` mit dem Menüpunkt abschalten. Die drei TV-Punkte auf Apple TV mit entfernen, obwohl der Benutzer sie dort nicht abbestellt hat. Bug 2 offen lassen, obwohl der Menü- und Kürzelweg auf iOS entfällt.
+- **Zurücknehmen:** Im Plan `.ai/feature-tasks/airplay-cleanup-and-menu.md` die Abschnitte zu Daten, Mapping und Apple TV ändern und die Umsetzung daran ausrichten.
+
