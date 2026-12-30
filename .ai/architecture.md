@@ -58,7 +58,7 @@ Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine K
 | Ort | Aufgabe |
 |---|---|
 | `Base/ExternalSceneDelegate.swift` | Fenster auf dem externen Bildschirm, ein- und ausblenden |
-| `Business/AirPlay/ViewController/AirPlayViewController.swift` | Kopien-View oder Citra-Zweitansicht einsetzen. `addLibretroView` bleibt für einen späteren Weg, der Prototyp hängt `gameMetalView` damit nicht um |
+| `Business/AirPlay/ViewController/AirPlayViewController.swift` | Kopien-View oder Citra-Zweitansicht einsetzen. `addLibretroView` bleibt ungenutzt, der Fernseher bekommt die Kopie des iPad-Bildes |
 | `Business/AirPlay/AirPlayPictureCopy.swift`, `AirPlayPictureDisplay.swift`, `AirPlayCopyMetrics.swift`, `AirPlayMetalFrameTap.swift` | Laufende Kopie, Present-Mitschnitt, Fernseheranzeige, DEBUG-Messhilfe. Nur iOS |
 | `PlayViewController.swift` → `updateAirPlay`, `registerAirPlayScene`, `updateDualScreenViews` | Spielbild bleibt auf dem iPad. Im Vollbildmodus erhält der Fernseher eine Kopie oder bei Citra einen Zweit-Layer. Szene ab iOS 27 anmelden; die Anmeldung folgt Mitgliedschaft und Vollbildmodus. Den Vollbild-Schalter beobachten und nach dem Hintergrund den Bildort neu setzen. Solange das Bild in der Spielszene liegt, gilt auf dem iPad die Skin-Anordnung |
 | `GameOptionTypes.swift` → `AirPlayScaling`, `AirPlayLayout` | Auswahlmöglichkeiten |
@@ -71,13 +71,13 @@ Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine K
 | `Dependencies/Libretro`: `audio/drivers/coreaudio*` | Tonausgabe |
 | `Dependencies/DeltaCore`: `DeltaCore/Emulator Core/Audio/AudioManager.swift` | Ton-Sitzung für Kerne ohne Libretro |
 
-**Auffälligkeiten, Verdacht ohne Test:**
+**Auffälligkeiten:**
 
-- `AirPlayViewController.addLibretroView` legt das Bild in der kleinen Größe des Originalsystems an und vergrößert es dann per Transformation. Das kann unscharf wirken.
-- Vergrößert wird nur nach der Höhe. Ein Bild, das breiter ist als der Fernseher, kann seitlich abgeschnitten werden.
-- Libretro liest Skalierung und Bildfrequenz vom Bildschirm des iPhones (`UIScreen mainScreen`), nicht vom Fernseher.
+- Die Lesbarkeit von Text hängt am Seitenverhältnis der Screens, nicht an der Fernseherauflösung. Abgeschnittener Text kam von den alten AirPlay-Layouts. Supersampling bleibt Sache des Emulatorkerns.
+- Native geringe Auflösung wirkt auf einem großen Fernseher verpixelt. Das ist keine fehlende AirPlay-Auflösung.
+- Libretro liest Skalierung und Bildfrequenz vom Bildschirm des iPhones (`UIScreen mainScreen`), nicht vom Fernseher. Das betrifft 3.1.
 
-**Faustregel:** Größe, Lage, Layout, Verbinden und Trennen gehen in der App. Bildtakt, Schärfe beim Zeichnen und Ton liegen eher in Libretro, seltener in DeltaCore.
+**Faustregel:** Größe, Lage, Layout, Verbinden und Trennen gehen in der App. Bildtakt und Ton liegen eher in Libretro, seltener in DeltaCore.
 
 ## Submodule ändern
 

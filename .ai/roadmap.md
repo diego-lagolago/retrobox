@@ -50,7 +50,7 @@ _Keine._
 | 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | [2026-12-30](./feature-tasks/airplay-simultaneous-picture.md) | 2026-12-30 | 2026-12-30 | [2026-12-31](./code-review-airplay-simultaneous-picture-2026-12-30.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
 | 2.4 | Vollbildkopie bremst das Spiel nicht | M | [2026-12-31](./feature-tasks/airplay-copy-without-slowdown.md) | 2026-12-31 | 2026-12-31 | [2026-12-31](./code-review-airplay-copy-without-slowdown-2026-12-31.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
 | 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M |  |  |  |  |  |  |  |
-| 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M |  |  |  |  |  |  |  |
+| 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M | – | – | – | – | – | – | – |
 
 ### 2.3 Prototyp: Spielbild auf beiden Geräten
 
@@ -99,13 +99,8 @@ _Keine._
 
 ### 2.1 In der Auflösung des Fernsehers zeichnen
 
-- **Befund:** `AirPlayViewController.addLibretroView` legt das Bild in der Größe des Originalsystems an und vergrößert es danach. Beide DS-Bildschirme teilen sich so auf einem iPad höchstens 512 × 384 Pixel. Sobald ein Bildschirm weniger Pixel bekommt als im Original, fehlen Teile der Schrift. In der Voreinstellung „Eingebettet“ bleiben dem kleinen Bildschirm rund 154 statt 256 Pixel Breite.
-- **Hängt ab von:** 2.2.
-- **Abnahme:**
-  - Das Bild wird in der Auflösung des Fernsehers gezeichnet, kein Bildschirm bekommt weniger Pixel als im Original, soweit seine Größe im Skin es zulässt.
-  - Text auf beiden Bildschirmen von DS und 3DS ist mindestens so gut lesbar wie in Delta.
-  - Touch und Shader funktionieren weiter, das Tempo sinkt nicht spürbar.
-  - `documentation.md` entspricht dem neuen Verhalten.
+- **Stand 2026-12-31:** Entfällt. Die Lesbarkeit hing nicht an der Zeichenauflösung, sondern am abgeschnittenen Text durch falsche Seitenverhältnisse der alten AirPlay-Layouts. Das ist mit der 1:1-Übernahme der Skin-Anordnung behoben. Supersampling bleibt Sache des Emulatorkerns. Native geringe Auflösung wirkt auf einem großen Fernseher verpixelt; der Text bleibt lesbar, solange nichts abgeschnitten ist. Am Mac ist die Lesbarkeit optimal. Der Fernseher ist dazu nicht eigens geprüft.
+- **Befund, überholt:** `AirPlayViewController.addLibretroView` zeichnete klein und vergrößerte danach. Der ausgelieferte Vollbildweg nutzt diese View nicht mehr; der Fernseher bekommt die Kopie des iPad-Bildes.
 
 ## 3. AirPlay: flüssig spielen
 

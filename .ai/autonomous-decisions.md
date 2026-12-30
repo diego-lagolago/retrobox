@@ -368,3 +368,10 @@
 - **Verworfen:** 2.1 als erledigt behandeln, nur weil die Screens jetzt wie angereiht erscheinen. 1.1 und 1.2 weiter als ungeprüft führen.
 - **Zurücknehmen:** 1.1 und 1.2 wieder unter die fälligen Prüfungen setzen. 2.1 wieder mit dem Abschneiden des oberen DS-Bildschirms vermengen.
 
+## 2.1 entfällt (2026-12-31)
+
+- **Entscheidung:** 2.1 entfällt. Das Fernseherbild wird nicht eigens in Fernseherauflösung neu gezeichnet. Lesbarkeit kommt vom richtigen Seitenverhältnis, nicht von mehr Pixeln auf dem Fernseher.
+- **Grund:** Der Benutzer stellt klar: Lesbarkeit am Mac ist optimal. Text ist lesbar, wenn er nicht abgeschnitten ist. Die alte 2.1-Annahme, fehlende Pixel würden Schrift unleserlich machen, trifft nicht zu. Supersampling gehört zum Emulatorkern. Der Fernseher ist dazu nicht eigens geprüft; der Benutzer erwartet dasselbe Ergebnis.
+- **Verworfen:** 2.1 als offene Schärfe-Aufgabe behalten. Einen Fork nur für höhere AirPlay-Zeichenauflösung verlangen.
+- **Zurücknehmen:** 2.1 in der Roadmap wieder als offene Aufgabe mit leeren Prozesszellen führen.
+
