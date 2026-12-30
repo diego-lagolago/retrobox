@@ -361,3 +361,10 @@
 - **Verworfen:** 5.1 als erledigt behandeln, sobald die AirPlay-Punkte fehlen.
 - **Zurücknehmen:** 5.1 wieder als durch das Entfernen der AirPlay-Punkte erledigt markieren.
 
+## 1.1, 1.2 und die Frage zu 2.1 (2026-12-31)
+
+- **Entscheidung:** 1.1 und 1.2 gelten als am Gerät bestätigt. Der abgeschnittene obere DS-Bildschirm gehört zu 2.2, nicht zu 2.1. 2.1 bleibt die Schärfe bzw. die Zeichenauflösung des Fernseherbildes.
+- **Grund:** Der Benutzer hat Spiegelung ohne Vollbild sowie Verbinden und Trennen geprüft. Der Befund 256 × 144 statt 256 × 192 steht in der Roadmap unter 2.2 und kam von den alten AirPlay-Layouts. 2.1 beschreibt, dass `addLibretroView` klein zeichnet und danach vergrößert.
+- **Verworfen:** 2.1 als erledigt behandeln, nur weil die Screens jetzt wie angereiht erscheinen. 1.1 und 1.2 weiter als ungeprüft führen.
+- **Zurücknehmen:** 1.1 und 1.2 wieder unter die fälligen Prüfungen setzen. 2.1 wieder mit dem Abschneiden des oberen DS-Bildschirms vermengen.
+

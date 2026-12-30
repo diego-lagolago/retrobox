@@ -6,7 +6,7 @@ Schema zum Bauen: `ManicEmuDebug`, sofern nicht anders angegeben. „AirPlay-Vol
 
 ## 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad
 
-Umgesetzt, am Gerät ungeprüft. Vor dem Verbinden den Schalter setzen; Umschalten während des Spiels gehört zu 1.2.
+Abgenommen 2026-12-31. Der Benutzer hat die Spiegelung ohne Vollbild geprüft: in Ordnung. Vor dem Verbinden den Schalter setzen; Umschalten während des Spiels gehört zu 1.2.
 
 1. Vollbildmodus **aus**, DS-Spiel starten, AirPlay zum Fernseher verbinden. Der Fernseher zeigt Skin, Tasten und beide Bildschirme wie das iPad.
 2. Dasselbe mit 3DS (Citra und Azahar, soweit vorhanden).
@@ -18,7 +18,7 @@ Umgesetzt, am Gerät ungeprüft. Vor dem Verbinden den Schalter setzen; Umschalt
 
 ## 1.2 Bild wechselt zuverlässig
 
-Umgesetzt, am Gerät ungeprüft. Jeder Schritt: Bild am richtigen Ort, kein Bildschirm schwarz. iPad. Systeme: ein DS-Spiel, ein 3DS-Spiel (Azahar; Citra wenn auf dem Gerät startbar), ein System mit einem Bildschirm (z. B. GBA oder SNES). Vollbildmodus in der Voreinstellung an; für Spiegelung den Schalter vorher ausschalten. Schema `ManicEmuDebug`.
+Abgenommen 2026-12-31. Der Benutzer hat Verbinden und Trennen geprüft: in Ordnung. Jeder Schritt: Bild am richtigen Ort, kein Bildschirm schwarz. iPad. Systeme: ein DS-Spiel, ein 3DS-Spiel (Azahar; Citra wenn auf dem Gerät startbar), ein System mit einem Bildschirm (z. B. GBA oder SNES). Vollbildmodus in der Voreinstellung an; für Spiegelung den Schalter vorher ausschalten. Schema `ManicEmuDebug`.
 
 1. Vollbildmodus an. AirPlay in der Spiel-Bibliothek verbinden, dann Spiel starten. iPad zeigt das Spiel. Fernseherwirkung des Vollbildmodus prüft 2.3.
 2. Spiel läuft, Spielmenü zu. AirPlay trennen. iPad zeigt das Spiel weiter, kein Spielbereich schwarz.

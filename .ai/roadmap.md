@@ -4,8 +4,6 @@
 
 ## Fällige manuelle Prüfungen
 
-- [ ] 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad — [Anleitung](./manual-tasks/device-checks.md)
-- [ ] 1.2 Bild wechselt zuverlässig — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 2.3 Prototyp: Spielbild gleichzeitig auf iPad und Fernseher — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 6.1 App heißt RetroBox und zeigt das Cartridge-Icon — [Anleitung](./manual-tasks/device-checks.md)
 
@@ -83,7 +81,7 @@ _Keine._
 
 - **Entschieden (2026-12-30):** Die freie Anordnung der Bildschirme aus dem Skin gilt auch im Vollbildmodus. „AirPlay-Skalierung“ und „AirPlay-Layout“ entfallen auf iPhone und iPad (siehe [`architecture.md`](./architecture.md) → E-6).
 - **Befund, Anordnung:** Frei verschieben und skalieren lassen sich die Bildschirme im Editor für Flex-Skins (`FlexSkinSettingViewController`). Die Werte stehen im Skin. Ohne AirPlay rechnet `updateDualScreenViews` daraus schon heute die Lage beider Bildschirme in dem Rechteck aus, das beide umschließt (`getDualScreenViewFrame`). Der Vollbildmodus kann dieses Ergebnis verwenden, statt eigene Layouts zu berechnen.
-- **Befund, oberer Bildschirm flacher und Text abgeschnitten:** Beim Layout „Nebeneinander“ übernimmt der obere DS-Bildschirm das Verhältnis der „AirPlay-Skalierung“, der Touchscreen bleibt fest bei 4:3. Bei „Vollbild“ oder „Breitbild“ auf einem iPad mit zweifacher Pixeldichte bekommt der Touchscreen 256 × 192 Pixel, genau wie das Original, der obere nur 256 × 144. Ein Viertel der Bildzeilen fehlt. Am Gerät bestätigt (2026-12-30): Mit „Standard (4:3)“ sind beide gleich hoch und gut lesbar, füllen den Fernseher aber nicht. Grund: Vergrößert wird nur nach der Höhe eines 4:3-Bilds, nicht auf die Breite des Fernsehers. Mit dem Wegfall der eigenen Layouts entfällt die Ursache.
+- **Befund, oberer Bildschirm flacher und Text abgeschnitten:** Das galt für die alten AirPlay-Layouts, nicht für 2.1. Beim Layout „Nebeneinander“ übernahm der obere DS-Bildschirm das Verhältnis der „AirPlay-Skalierung“, der Touchscreen blieb fest bei 4:3. Seit die 1:1-Kopie die Skin-Anordnung vom iPad übernimmt, entfällt diese Ursache.
 - **Soll:** Der Fernseher zeigt den Bereich mit beiden Bildschirmen, ohne Skin, Tasten und Menü, so groß wie möglich und mittig. Zwei DS-Bildschirme nebeneinander füllen die ganze Breite, bei 1920 × 1080 also je 960 × 720 Pixel. Oben und unten bleibt dabei ein schwarzer Rand, weil nichts verzerrt wird. Der Rand ist in Ordnung, solange er beide Bildschirme gleich betrifft und keiner anders skaliert wird als der andere (vom Benutzer bestätigt, 2026-12-30).
 - **Hängt ab von:** 2.3 und 2.4. 2.2 legt die Anordnung auf den Vollbildweg, nachdem 2.4 ein laufendes Fernseherbild ohne die Bremsung trägt.
 - **Zu klären im Plan:**
