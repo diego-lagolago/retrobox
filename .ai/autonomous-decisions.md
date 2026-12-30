@@ -344,3 +344,20 @@
 - **Verworfen:** Bug 8 schließen, weil der Absturz weg ist. Einen neuen Bug 9 nur für den Hänger anlegen.
 - **Zurücknehmen:** Das Update in `bugs.md` → Bug 8 entfernen und das Fehlerbild wieder auf den Absturz setzen.
 
+## 2.4 Abnahme nach Stift und Tempo (2026-12-31)
+
+- **Entscheidung:** 2.4 gilt als am Gerät bestätigt. Tempozahlen sind entbehrlich, weil der Benutzer das Bild als flüssig und deutlich besser als Weg 1 meldet. DS-Stift trifft. Die übrigen Geräte-Einzelschritte zu Spiegelung und Bildwechsel gehören zu 1.1 und 1.2, nicht mehr zur 2.4-Abnahme.
+- **Grund:** Die Roadmap-Abnahme von 2.4 verlangt laufendes Bild, kein Einfrieren, DS-Stift und Tempo nicht schlechter als ohne die Kopie. Der Benutzer hat das gemeldet.
+- **Verworfen:** T-006 offen lassen, nur weil keine Kopienzahlen vorliegen. Die DEBUG-Umschaltprüfung nach dem beschlossenen Rückbau der Messhilfe noch verlangen.
+- **Zurücknehmen:** T-006 wieder öffnen und den Stand von 2.4 auf Tempo ohne Zahlen zurücksetzen.
+
+- **Entscheidung:** Die Anordnung vom iPad auf dem Fernseher gilt nach der 1:1-Kopie als vorhanden. Offen an 2.2 bleibt das Entfernen wirkungsloser Menüpunkte und die Doku. Der Benutzer will aus dem iPhone/iPad-Menü entfernen: AirPlay, AirPlay-Skalierung, AirPlay-Layout und Bildskalierung. Apple TV behält TV-Skalierung und TV-Layout.
+- **Grund:** Seit 1.1 und 2.3 bleibt `gameMetalView` in der Spielszene. `usesCustomLayout` greift auf iPhone und iPad deshalb nicht. Die Kopie übernimmt das iPad-Bild. Der Benutzer hat am DS geprüft, dass AirPlay-Skalierung, AirPlay-Layout und Bildskalierung das Rendering nicht ändern. 2.2 verlangte schon den Wegfall der beiden AirPlay-Einstellungen.
+- **Verworfen:** 2.2 als vollständig erledigt behandeln, solange die Menüpunkte und `documentation.md` noch die alten Einstellungen nennen. 5.1 streichen, weil andere Menüpunkte das Menü weiter schließen. 2.1 streichen, nur weil die Anordnung stimmt.
+- **Zurücknehmen:** 2.2 wieder als Layout-Umbau führen und die Menüpunkte stehen lassen.
+
+- **Entscheidung:** 5.1 bleibt. Das Entfernen der AirPlay-Menüpunkte schließt nur deren eigene Dialoge. Andere Einstellungen rufen weiter `hideSheetInGaming` auf.
+- **Grund:** Der Code schließt das Menü unter anderem bei Save State, Screenshot, Steuerung ausblenden, Bildschirm wechseln und Bildskalierung.
+- **Verworfen:** 5.1 als erledigt behandeln, sobald die AirPlay-Punkte fehlen.
+- **Zurücknehmen:** 5.1 wieder als durch das Entfernen der AirPlay-Punkte erledigt markieren.
+

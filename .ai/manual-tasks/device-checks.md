@@ -45,16 +45,13 @@ Funktional abgenommen (2026-12-31). Spätere Messung desselben Tages: PS1, PS2 u
 
 ## 2.4 Vollbildkopie bremst das Spiel nicht
 
-Messung des Benutzers, 2026-12-31: Weg 2 läuft im Vollbildmodus ohne Einfrieren, geprüft an mehreren Emulatoren. Der Fix steht. Tempo-Zahlen, DS-Stift und die übrigen Einzelschritte hat der Benutzer in dieser Meldung nicht einzeln genannt. Citra stürzt nicht mehr ab, hing aber so fest, dass das iPad neu gestartet werden musste; siehe [`bugs.md`](../bugs.md) → Bug 8. Jeder Schritt, soweit nicht anders gesagt: iPad nicht schwarz, beide DS- bzw. 3DS-Bildschirme auf dem iPad sichtbar. Vollbildmodus in der Voreinstellung an. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift. Systeme der Abnahme: ein DS-Spiel (melonDS, `defaultCore == 0`), ein 3DS-Spiel mit Azahar, je ein Spiel für PS1, PS2 und PSP. Citra nur beobachten.
+Abgenommen 2026-12-31. Weg 2 läuft im Vollbildmodus ohne Einfrieren, an mehreren Emulatoren. DS-Stift trifft den Touchscreen. Tempozahlen sind entbehrlich: das Bild ist flüssig, unterscheidet sich je System und ROM, und ist deutlich besser als Weg 1. Citra stürzt nicht mehr ab, hing aber so fest, dass das iPad neu gestartet werden musste; siehe [`bugs.md`](../bugs.md) → Bug 8.
 
-1. Vollbildmodus an. DS-Spiel starten, AirPlay verbinden. iPad zeigt Skin und beide Bildschirme. Stift trifft den Touchscreen. Fernseher zeigt jedes Bild neu und friert nicht ein: bestätigt für den ausgelieferten Weg 2, ohne Umschalten, an mehreren Emulatoren.
-2. Tempo ohne AirPlay: dasselbe DS-Spiel etwa 30 Sekunden spielen, gefühlt flüssig ja/nein notieren. `? wartet`.
-3. Tempo mit Vollbild und Kopie: dasselbe Spiel, dieselben 30 Sekunden. Vergleich zu Schritt 2 notieren. Zahlen der Messhilfe notieren. `? wartet`.
-4. Schritte 1 bis 3 mit Azahar, PS1, PS2 und PSP wiederholen. Laufendes Fernseherbild ohne Einfrieren: bestätigt an mehreren Emulatoren. Tempo-Zahlen: `? wartet`.
-5. In derselben gebauten App die DEBUG-Einblendung antippen, Weg 1, dann Weg 3, dann zurück auf den ausgelieferten Weg. `? wartet` bzw. entfällt nach dem geplanten Rückbau der Messhilfe.
-6. Vollbildmodus aus, AirPlay verbunden, DS-Spiel: Fernseher spiegelt das iPad wie 1.1. `? wartet`.
-7. Verbinden, Trennen, Hintergrund wie 1.2, Vollbild an: iPad bleibt mit Bild, kein schwarzer Spielbereich. `? wartet`: Fernseher nach dem erneuten Verbinden, Bild läuft weiter.
-8. Citra bei AirPlay: kein Absturz mehr. Der Emulator hing so fest, dass das iPad neu gestartet werden musste. Bug 8, kein Abnahmekriterium von 2.4.
+1. Vollbildmodus an, ausgelieferter Weg 2: Fernseher zeigt jedes Bild neu und friert nicht ein. Bestätigt.
+2. DS-Stift trifft den Touchscreen. Bestätigt.
+3. Tempo mit Vollbildkopie: flüssig und deutlich besser als Weg 1. Bestätigt, ohne Zahlen.
+4. DEBUG-Umschalter, Spiegelung ohne Vollbild und Verbinden/Trennen gehören nicht mehr zur 2.4-Abnahme. Spiegelung prüft 1.1, Bildwechsel prüft 1.2. Die Messhilfe soll zurückgebaut werden.
+5. Citra bei AirPlay: Bug 8, kein Abnahmekriterium von 2.4.
 
 ## 6.1 App heißt RetroBox und zeigt das Cartridge-Icon
 
