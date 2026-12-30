@@ -15,3 +15,16 @@ Umgesetzt, am Gerät ungeprüft. Vor dem Verbinden den Schalter setzen; Umschalt
 5. Vollbildmodus **an**, neu verbinden oder Spiel neu starten: Verhalten wie bisher (Spielbild auf dem Fernseher).
 6. Optional denselben Ablauf auf dem iPhone.
 7. Beobachten, ob bei melonDS ohne Controller ein Cursor auf dem Touchscreen erscheint (Bug 4) und ob Erfolgsmeldungen auf dem iPad fehlen (Bug 5).
+
+## 1.2 Bild wechselt zuverlässig
+
+Umgesetzt, am Gerät ungeprüft. Jeder Schritt: Bild am richtigen Ort, kein Bildschirm schwarz. iPad. Systeme: ein DS-Spiel, ein 3DS-Spiel (Azahar; Citra wenn auf dem Gerät startbar), ein System mit einem Bildschirm (z. B. GBA oder SNES). Vollbildmodus in der Voreinstellung an; für Spiegelung den Schalter vorher ausschalten. Schema `ManicEmuDebug`.
+
+1. Vollbildmodus an. AirPlay in der Spiel-Bibliothek verbinden, dann Spiel starten. Fernseher zeigt das Spielbild.
+2. Spiel läuft, Spielmenü zu. AirPlay trennen. iPad zeigt das Spiel wieder.
+3. Spiel läuft. AirPlay verbinden. Fernseher zeigt das Spielbild.
+4. Spielmenü öffnen, AirPlay verbinden und trennen. Nach jedem Schritt richtiger Ort.
+5. Vollbildmodus aus, AirPlay verbinden, Spiel starten. Fernseher spiegelt das iPad, beide DS- bzw. 3DS-Bildschirme sichtbar, 1.1 bleibt.
+6. Schalter „AirPlay-Vollbildmodus“ unter Einstellungen → Erweitert setzen, danach Spiel starten, AirPlay verbunden: einmal mit Schalter an, einmal aus. Jeweils richtiger Ort. Das Spiel verdeckt die Einstellungen; Umschalten bei laufendem Spiel ist in `ManicEmuDebug` über die Oberfläche nicht möglich. Den Observer prüft T-003 am Code. Erscheint die Mitgliedschafts-Nachfrage und setzt den Schalter auf an, folgt der Bildort.
+7. Spiel läuft, AirPlay verbunden, einmal mit Vollbildmodus an, einmal aus. App in den Hintergrund, zurück. Bild am richtigen Ort.
+8. Schritte 1 bis 4 und 6 mit dem System mit einem Bildschirm wiederholen.

@@ -46,6 +46,14 @@ Aus dem Lesen des Codes, nicht am Gerät nachgestellt.
 - **Ursache:** Die Meldung wird auf `ExternalSceneDelegate.externalWindow` gelegt, sobald `isAirPlaying` gilt. Ohne Vollbildmodus ist dieses Fenster versteckt.
 - **Soll:** Meldungen erscheinen auf dem sichtbaren Gerät, solange der Fernseher nur spiegelt.
 
+<a id="bug-6"></a>
+### 6. Spielbild bleibt auf dem Fernseher, wenn die Mitgliedschaft während des Spiels endet
+
+- **Fehlerbild:** Läuft ein Spiel im AirPlay-Vollbildmodus und endet die Mitgliedschaft, blendet das externe Fenster aus. Das Spielbild kann auf dem versteckten Fernseherfenster bleiben, das iPad zeigt dann keinen Spielbereich.
+- **Ort:** `Business/Play/VIewControllers/PlayViewController.swift`, Beobachter `MembershipChange`; `Base/ExternalSceneDelegate.swift`, `updateScene`
+- **Ursache:** `PlayViewController` ruft `updateAirPlay` bei `MembershipChange` nur auf, wenn `PurchaseManager.isMember` gilt. `ExternalSceneDelegate` blendet das Fenster aus, holt das Bild aber nicht zurück. In Debug- und Sideload-Builds ist die Mitgliedschaft immer frei; betroffen wäre vor allem `ManicEmuRelease`.
+- **Soll:** Endet die Mitgliedschaft bei laufendem Spiel, liegt das Spielbild wieder in der Spielszene.
+
 <!-- Vorlage für einen offenen Bug:
 
 <a id="bug-1"></a>

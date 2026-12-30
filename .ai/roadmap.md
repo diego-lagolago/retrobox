@@ -5,6 +5,7 @@
 ## Fällige manuelle Prüfungen
 
 - [ ] 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad — [Anleitung](./manual-tasks/device-checks.md)
+- [ ] 1.2 Bild wechselt zuverlässig — [Anleitung](./manual-tasks/device-checks.md)
 
 Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [`features.md`](./features.md) und dem Code. Befunde stammen aus dem Lesen des Codes und sind nicht am Gerät geprüft, außer es steht dabei. Pfade relativ zu `ManicEmu/ManicEmu/Sources/`.
 
@@ -17,7 +18,7 @@ _Keine._
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
 | 1.1 | Spiegelung zeigt bei DS und 3DS dieselbe Anordnung wie das iPad | S | – | – | 2026-12-30 | [2026-12-30](./code-review-1.1-airplay-mirror-2026-12-30.md) | 2026-12-30 | 2026-12-30 | 2026-12-30 |
-| 1.2 | Bild wechselt beim Verbinden, Trennen und Umschalten zuverlässig | M | [2026-12-30](./feature-tasks/airplay-picture-handoff.md) | 2026-12-30 |  |  |  |  |  |
+| 1.2 | Bild wechselt beim Verbinden, Trennen und Umschalten zuverlässig | M | [2026-12-30](./feature-tasks/airplay-picture-handoff.md) | 2026-12-30 | 2026-12-30 |  |  |  |  |
 
 ### 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad
 

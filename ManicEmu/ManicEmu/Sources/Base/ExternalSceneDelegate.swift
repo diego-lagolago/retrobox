@@ -54,6 +54,8 @@ class ExternalSceneDelegate: UIResponder, UIWindowSceneDelegate {
             stopPlayGameNotification = NotificationCenter.default.addObserver(forName: R.NotificationName.StopPlayGame, object: nil, queue: .main) { [weak self] notification in
                 self?.updateScene()
             }
+            // Delegate is ready: window, controller, and isAirPlaying are set.
+            PlayViewController.updateAirPlay()
         }
     }
     
@@ -73,6 +75,7 @@ class ExternalSceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         membershipNotification = nil
         ExternalSceneDelegate.isAirPlaying = false
+        PlayViewController.updateAirPlay()
     }
     
     private func updateScene() {

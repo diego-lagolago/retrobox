@@ -446,7 +446,7 @@ class PlayViewController: GameViewController {
             }
         }
         
-        settingsUpdateToken = Settings.defalut.observe(keyPaths: [\Settings.threeDSMode]) { [weak self] change in
+        settingsUpdateToken = Settings.defalut.observe(keyPaths: [\Settings.threeDSMode, \Settings.airPlay]) { [weak self] change in
             guard let self else { return }
             switch change {
             case .change(_, let properties):
@@ -455,6 +455,12 @@ class PlayViewController: GameViewController {
                        self.manicGame.isCitra3DS,
                        let citraCore = self.citraCore {
                         citraCore.updateConfig()
+                    }
+                    if property.name == "airPlay" {
+                        self.updateAirPlay()
+                        if #available(iOS 27.0, tvOS 27.0, *) {
+                            self.updateAirPlaySceneRegistrationEnabled()
+                        }
                     }
                 }
             default:
@@ -494,11 +500,19 @@ class PlayViewController: GameViewController {
         })
         notificationTokens.append(center.addObserver(forName: UIScene.willConnectNotification, object: nil, queue: .main) { [weak self] notification in
             //投屏开始
-            self?.updateAirPlay()
+            guard let scene = notification.object as? UIScene, Self.isExternalDisplayScene(scene) else { return }
+            // Wait one main-loop turn so ExternalSceneDelegate can finish willConnectTo.
+            DispatchQueue.main.async { [weak self] in
+                self?.updateAirPlay()
+            }
         })
         notificationTokens.append(center.addObserver(forName: UIScene.didDisconnectNotification, object: nil, queue: .main) { [weak self] notification in
             //投屏结束
-            self?.updateAirPlay()
+            guard let scene = notification.object as? UIScene, Self.isExternalDisplayScene(scene) else { return }
+            // Wait one main-loop turn so ExternalSceneDelegate can finish sceneDidDisconnect.
+            DispatchQueue.main.async { [weak self] in
+                self?.updateAirPlay()
+            }
         })
         notificationTokens.append(center.addObserver(forName: UIScene.willDeactivateNotification, object: nil, queue: .main) { [weak self] notification in
             // Entering background
@@ -517,6 +531,13 @@ class PlayViewController: GameViewController {
             if self.gameViewControllerShouldResume(self) {
                 self.resumeEmulationAndHandleAudio()
             }
+            // Re-place the picture after returning from the background.
+            if let scene = notification.object as? UIScene {
+                let isPlayScene = (scene as? UIWindowScene) === self.hostingWindowScene
+                if isPlayScene || Self.isExternalDisplayScene(scene) {
+                    self.updateAirPlay()
+                }
+            }
         })
         notificationTokens.append(center.addObserver(forName: UIWindow.didBecomeKeyNotification, object: nil, queue: .main) { [weak self] notification in
             // Key window changed
@@ -526,6 +547,9 @@ class PlayViewController: GameViewController {
         })
         notificationTokens.append(center.addObserver(forName: R.NotificationName.MembershipChange, object: nil, queue: .main) { [weak self] notification in
             //购买会员成功
+            if #available(iOS 27.0, tvOS 27.0, *) {
+                self?.updateAirPlaySceneRegistrationEnabled()
+            }
             if PurchaseManager.isMember {
                 UIView.hideAllAlert { [weak self] in
                     if ExternalSceneDelegate.isAirPlaying {
@@ -538,6 +562,9 @@ class PlayViewController: GameViewController {
                                     Settings.defalut.airPlay = true
                                 }
                                 self?.updateAirPlay()
+                                if #available(iOS 27.0, tvOS 27.0, *) {
+                                    self?.updateAirPlaySceneRegistrationEnabled()
+                                }
                             }, hideAction: { [weak self] _ in
                                 self?.resumeEmulationAndHandleAudio()
                             })
@@ -2938,7 +2965,7 @@ extension PlayViewController {
         configuration.delegateClass = ExternalSceneDelegate.self
         let accessory = UISceneAccessory.externalNonInteractive(sceneConfiguration: configuration)
         let registration = registerSceneAccessory(accessory)
-        registration.isEnabled = true
+        registration.isEnabled = PurchaseManager.isMember && Settings.defalut.airPlay
         airPlaySceneRegistration = registration
 #endif
     }
@@ -2950,6 +2977,24 @@ extension PlayViewController {
         unregisterSceneAccessory(registration)
         airPlaySceneRegistration = nil
 #endif
+    }
+    
+    /// iOS 27: enable the external scene accessory only for members with fullscreen AirPlay.
+    @available(iOS 27.0, tvOS 27.0, *)
+    private func updateAirPlaySceneRegistrationEnabled() {
+#if !os(tvOS)
+        guard let registration = airPlaySceneRegistration as? UISceneAccessoryRegistration else { return }
+        registration.isEnabled = PurchaseManager.isMember && Settings.defalut.airPlay
+#endif
+    }
+    
+    /// External AirPlay scenes use the same session-role branch as AppDelegate.
+    private static func isExternalDisplayScene(_ scene: UIScene) -> Bool {
+        if #available(iOS 16.0, tvOS 16.0, *) {
+            return scene.session.role == .windowExternalDisplayNonInteractive
+        } else {
+            return scene.session.role == .windowExternalDisplay
+        }
     }
     
     /// Move the game Metal view onto the AirPlay window, or back onto the phone.
@@ -2970,16 +3015,21 @@ extension PlayViewController {
                 updateDualScreenViews()
                 updateNDSCursor()
             }
-        } else {
-            if let _ = ExternalSceneDelegate.airPlayViewController, let gameMetalView {
+        } else if let gameMetalView {
+            // Return the picture whenever it should not stay on the TV.
+            // Do not require the weak AirPlay controller: it may already be gone after disconnect.
+            if gameMetalView.superview != view {
                 gameMetalView.removeFromSuperview()
                 view.insertSubview(gameMetalView, belowSubview: controllerView)
-                updateLibretroViews()
-                updateCitra3DSViews()
-                updatePCSX2View()
-                updateNDSCursor()
-                updatePSVView()
             }
+            updateLibretroViews()
+            updateCitra3DSViews()
+            updatePCSX2View()
+            updateNDSCursor()
+            updatePSVView()
+            updateJGenesisView()
+            updateJ2MEView()
+            updateRuffleView()
         }
 #endif
     }
