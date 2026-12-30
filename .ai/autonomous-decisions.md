@@ -229,3 +229,47 @@
 - **Verworfen:** Den heutigen Weg 2 trotzdem umstellen. Die erste DS-Lesung von Weg 2 stehen lassen. Sofort einen Fork verlangen, bevor feststeht, ob die App das laufende Bild selbst lesen kann.
 - **Zurücknehmen:** E-12 als abgelöst markieren und Roadmap sowie Geräteprüfung auf die dann bestätigte Messung setzen. E-12 nicht löschen.
 
+## 2.4 Start des Laufs (2026-12-31)
+
+- **Entscheidung:** Der Lauf arbeitet auf dem vorhandenen Branch `agent/roadmap-2026-12-30` weiter, nicht auf einem neuen Branch `agent/2.3`. Der lokale `HEAD` ist `6b26d257` und enthält die Mess-Doku bereits. `origin/main` steht noch auf `44575370`. Es gibt keinen Branch `agent/2.3`.
+- **Grund:** Der Auftrag nennt `agent/2.3` und uncommittete Mess-Doku. Im Repo liegt die Doku als Commit `docs(airplay): record path freeze and Citra crash` auf dem bisherigen Arbeitsbranch und auf lokalem `main`. Ein neuer Branch würde denselben Stand nur umbenennen.
+- **Verworfen:** Einen Branch `agent/2.3` anlegen. Die bereits committete Mess-Doku erneut als uncommitteten Arbeitsbaum behandeln.
+- **Zurücknehmen:** Die 2.4-Commits auf einen anderen Branch legen, ohne Force-Push. Den Mess-Commit nicht umschreiben.
+
+- **Entscheidung:** Der Citra-Absturz bei AirPlay (Bug 8) und der Fehler am oberen 3DS-Bildschirm gehören nicht zu 2.4. Die Roadmap-Abnahme „Citra stürzt bei AirPlay nicht ab“ setzt dieser Lauf nicht um.
+- **Grund:** Der Auftrag vom 2026-12-31 nennt beides ausdrücklich als nicht Teil des Scopes. Azahar ist der 3DS-Weg von 2.4.
+- **Verworfen:** Bug 8 in 2.4 mitbeheben. Die Roadmap-Zeile vor dem Plan als erfüllt behandeln.
+- **Zurücknehmen:** Bug 8 nach Freigabe als eigene Aufgabe oder als Teil von 2.4 aufnehmen und die Abnahme wieder einsetzen.
+
+- **Entscheidung:** Lokale Signatur-, Team-, Bundle-ID-, App-Group- und iCloud-Änderungen bleiben uncommittet, auch `Config-Base.xcconfig` mit `com.lago-it.retrobox`. Beim Versions-Bump am Ende wird nur `APP_VERSION` im committeten Stand von `2.1.3` auf `2.1.4` gesetzt.
+- **Grund:** Der Auftrag und `project-code-style.md` verbieten das Committen dieser lokalen Kennungen. Die Patch-Version steigt nach der abgeschlossenen Aufgabe um 1.
+- **Verworfen:** Die lokalen Kennungen mitcommitten. Die Version unverändert lassen, weil `AGENTS.md` sie sonst nur beim Deploy erhöht. Der aktuelle Auftrag verlangt die Erhöhung nach 2.4.
+- **Zurücknehmen:** `APP_VERSION` wieder auf `2.1.3` setzen. Die lokalen Kennungen unberührt lassen.
+
+## 2.4 Vollbildkopie bremst das Spiel nicht, Plan (2026-12-31)
+
+- **Entscheidung:** Ausgelieferter Code-Stand wird der reparierte Weg 2, nicht Weg 1. Weg 1 bleibt DEBUG und Sitzungsrückfall ohne `CAMetalLayer`.
+- **Grund:** E-12 verbietet den heutigen Weg 2. Weg 1 erfüllt das Tempo-Soll nicht. Der Plan muss den reparierten Weg zum Code-Stand machen; die Gerätebestätigung bleibt `? wartet`.
+- **Verworfen:** Weg 1 als Dauerweg. Den heutigen Weg 2 ausliefern.
+- **Zurücknehmen:** Plan `.ai/feature-tasks/airplay-copy-without-slowdown.md` auf Weg 1 als Erstweg setzen.
+
+- **Entscheidung:** Die Reparatur ist ein App-seitiger Present-Mitschnitt in der neuen Datei `AirPlayMetalFrameTap.swift`. Die Kopie ruft `nextDrawable` und `currentDrawable` nicht auf.
+- **Grund:** Nach dem Present gibt es ohne Fork keine öffentliche Textur außer über diese beiden Aufrufe. Ein Hook nur in `metal.m` träfe Vulkan, PS2 und Vita nicht.
+- **Verworfen:** `contents` erneut als Live-Quelle. `currentDrawable` nach `framebufferOnly = NO`. Sofortiger Fork. `gameMetalView` umhängen.
+- **Zurücknehmen:** T-003 im Plan auf einen anderen App-Weg oder auf einen Fork-Hinweis umstellen.
+
+- **Entscheidung:** Die Flächensuche nimmt `MTKView` und `CAMetalLayer`, einschließlich Unteransichten. `currentDrawable` gilt als Diebstahlrisiko, nicht als allein bewiesene Einfrier-Ursache.
+- **Grund:** Die heutige Suche findet nur `MTKView`. Vulkan, PS2 und Vita sind `UIView` mit `CAMetalLayer`. Für PS2 und Vulkan erklärt schon `nil` plus stehengebliebenes letztes Bild das Einfrieren. Der SDK-Header sagt nicht, dass der Getter `nextDrawable` holt.
+- **Verworfen:** Nur `MTKView` suchen. Das Einfrieren allein `currentDrawable` zuschreiben.
+- **Zurücknehmen:** T-002 und den Befundsatz im Plan ändern.
+
+- **Entscheidung:** Der Fernseher zeigt die eigene Textur auf einer eigenen `MTKView`. Die DEBUG-Messhilfe trennt Erfolg und Fehlschlag. Die Wegnummer des reparierten Wegs bleibt 2.
+- **Grund:** Weg 1 bremst über den CPU-Umweg. Die heutige Einblendung ließ 0 ms und hohe Zähler wie ein laufendes Bild wirken.
+- **Verworfen:** Blit plus `getBytes` plus `UIImageView` als Erstweg. Die alte Dreizahl-Einblendung.
+- **Zurücknehmen:** T-003 und T-004 im Plan auf den alten Anzeigeweg setzen.
+
+- **Entscheidung:** Ein Fork wird jetzt nicht verlangt. `documentation.md` verliert den Langsamer-Satz, sobald der reparierte Weg Code-Stand ist, und schreibt das Tempo nicht als gemessen gut. `E-13` löst `E-12` ab. Citra und Bug 8 bleiben außerhalb. T-006 bleibt `? wartet` und blockiert T-007 nicht.
+- **Grund:** Weg 1 liest das laufende Bild ohne Fork. Der Present-Mitschnitt ist ein weiterer App-Weg. Ohne Gerät ist das Tempo unbestätigt. `project-autonomy.md` lässt die Kette weiterlaufen.
+- **Verworfen:** Sofort `⏸ wartet` wegen Fork. Den Langsamer-Satz bis zur Messung stehen lassen, obwohl Weg 1 nicht mehr der Regelweg ist. Bug 8 in 2.4 ziehen.
+- **Zurücknehmen:** Plan auf Fork-Hinweis, alten Anleitungssatz oder Citra-Abnahme setzen.
+
