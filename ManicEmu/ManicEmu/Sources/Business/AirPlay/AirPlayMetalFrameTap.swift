@@ -23,14 +23,17 @@ final class AirPlayMetalFrameTap {
     private var presentHookReady = false
     private var armed = false
     private weak var gameLayer: CAMetalLayer?
-    private weak var gameMetalView: MTKView?
     private var savedLayerFramebufferOnly: Bool?
     private var savedViewFramebufferOnly: Bool?
     private var framebufferLayer: CAMetalLayer?
     private var framebufferView: MTKView?
     private var drawableIDs = Set<ObjectIdentifier>()
     private var copiedDrawableIDs = Set<ObjectIdentifier>()
-    private var destinationTexture: MTLTexture?
+    private var destinationTextures: [MTLTexture] = []
+    private var writeIndex = 0
+    private var publishedTexture: MTLTexture?
+    private var displayedTextureHolds: [ObjectIdentifier: Int] = [:]
+    private var inFlightWrites = Set<ObjectIdentifier>()
     private var copyQueue: MTLCommandQueue?
     private var seenFirstGamePresent = false
     private var presentsAfterFirst = 0
@@ -44,7 +47,7 @@ final class AirPlayMetalFrameTap {
     var latestTexture: MTLTexture? {
         lock.lock()
         defer { lock.unlock() }
-        return destinationTexture
+        return publishedTexture
     }
 
     var isArmed: Bool {
@@ -94,10 +97,13 @@ final class AirPlayMetalFrameTap {
         lock.lock()
         generation += 1
         gameLayer = layer
-        gameMetalView = metalView
         drawableIDs.removeAll()
         copiedDrawableIDs.removeAll()
-        destinationTexture = nil
+        destinationTextures.removeAll()
+        writeIndex = 0
+        publishedTexture = nil
+        displayedTextureHolds.removeAll()
+        inFlightWrites.removeAll()
         seenFirstGamePresent = false
         presentsAfterFirst = 0
         hadSuccessfulBlit = false
@@ -120,10 +126,13 @@ final class AirPlayMetalFrameTap {
         lock.lock()
         armed = false
         gameLayer = nil
-        gameMetalView = nil
         drawableIDs.removeAll()
         copiedDrawableIDs.removeAll()
-        destinationTexture = nil
+        destinationTextures.removeAll()
+        writeIndex = 0
+        publishedTexture = nil
+        displayedTextureHolds.removeAll()
+        inFlightWrites.removeAll()
         seenFirstGamePresent = false
         presentsAfterFirst = 0
         hadSuccessfulBlit = false
@@ -153,14 +162,15 @@ final class AirPlayMetalFrameTap {
         blitIfGameDrawable(drawable: drawable, commandBuffer: commandBuffer as? MTLCommandBuffer)
     }
 
-    fileprivate func handleDrawablePresent(drawable: AnyObject) {
+    /// Returns true when the original drawable present was deferred until the own copy blit completes.
+    fileprivate func handleDrawablePresent(drawable: AnyObject, presentOriginal: @escaping () -> Void) -> Bool {
         lock.lock()
         let alreadyCopied = copiedDrawableIDs.contains(ObjectIdentifier(drawable))
         lock.unlock()
         if alreadyCopied {
-            return
+            return false
         }
-        blitIfGameDrawable(drawable: drawable, commandBuffer: nil)
+        return blitIfGameDrawable(drawable: drawable, commandBuffer: nil, presentAfterOwnBlit: presentOriginal)
     }
 
     fileprivate func forgetDrawable(_ drawable: AnyObject) {
@@ -171,27 +181,32 @@ final class AirPlayMetalFrameTap {
         lock.unlock()
     }
 
-    private func blitIfGameDrawable(drawable: AnyObject, commandBuffer: MTLCommandBuffer?) {
+    @discardableResult
+    private func blitIfGameDrawable(drawable: AnyObject, commandBuffer: MTLCommandBuffer?, presentAfterOwnBlit: (() -> Void)? = nil) -> Bool {
         lock.lock()
         let armedNow = armed
         let gameLayer = self.gameLayer
         let knownIDs = drawableIDs
         lock.unlock()
-        guard armedNow, let gameLayer else { return }
+        guard armedNow, let gameLayer else { return false }
 
-        guard let mappedLayer = layer(for: drawable, knownIDs: knownIDs) else { return }
-        guard mappedLayer === gameLayer else { return }
+        guard let mappedLayer = layer(for: drawable, knownIDs: knownIDs) else { return false }
+        guard mappedLayer === gameLayer else { return false }
 
         noteGamePresent()
         let started = CACurrentMediaTime()
         guard let metalDrawable = drawable as? CAMetalDrawable else {
             reportFailure()
-            return
+            return false
         }
         let source = metalDrawable.texture
         guard let destination = destinationTexture(matching: source) else {
             reportFailure()
-            return
+            return false
+        }
+        if isTextureHeldByDisplay(destination) || isWriteInFlight(destination) {
+            reportFailure()
+            return false
         }
 
         let encoded: Bool
@@ -203,11 +218,11 @@ final class AirPlayMetalFrameTap {
                 lock.unlock()
             }
         } else {
-            encoded = encodeBlitOnOwnQueue(from: source, to: destination, started: started)
+            encoded = encodeBlitOnOwnQueue(from: source, to: destination, started: started, presentAfterBlit: presentAfterOwnBlit)
         }
         guard encoded else {
             reportFailure()
-            return
+            return false
         }
         if commandBuffer == nil {
             lock.lock()
@@ -217,6 +232,7 @@ final class AirPlayMetalFrameTap {
         lock.lock()
         hadSuccessfulBlit = true
         lock.unlock()
+        return commandBuffer == nil && presentAfterOwnBlit != nil
     }
 
     private func layer(for drawable: AnyObject, knownIDs: Set<ObjectIdentifier>) -> CAMetalLayer? {
@@ -234,12 +250,16 @@ final class AirPlayMetalFrameTap {
 
     private func destinationTexture(matching source: MTLTexture) -> MTLTexture? {
         lock.lock()
-        if let destinationTexture,
-           destinationTexture.device === source.device,
-           destinationTexture.width == source.width,
-           destinationTexture.height == source.height,
-           destinationTexture.pixelFormat == source.pixelFormat {
-            let texture = destinationTexture
+        if destinationTextures.count == 2,
+           destinationTextures[0].device === source.device,
+           destinationTextures[0].width == source.width,
+           destinationTextures[0].height == source.height,
+           destinationTextures[0].pixelFormat == source.pixelFormat,
+           destinationTextures[1].device === source.device,
+           destinationTextures[1].width == source.width,
+           destinationTextures[1].height == source.height,
+           destinationTextures[1].pixelFormat == source.pixelFormat {
+            let texture = destinationTextures[writeIndex]
             lock.unlock()
             return texture
         }
@@ -251,9 +271,13 @@ final class AirPlayMetalFrameTap {
                                                                 mipmapped: false)
         descriptor.usage = [.shaderRead, .shaderWrite]
         descriptor.storageMode = .private
-        guard let texture = source.device.makeTexture(descriptor: descriptor) else { return nil }
+        guard let first = source.device.makeTexture(descriptor: descriptor),
+              let second = source.device.makeTexture(descriptor: descriptor) else { return nil }
         lock.lock()
-        destinationTexture = texture
+        destinationTextures = [first, second]
+        writeIndex = 0
+        publishedTexture = nil
+        let texture = destinationTextures[writeIndex]
         lock.unlock()
         return texture
     }
@@ -271,9 +295,14 @@ final class AirPlayMetalFrameTap {
                      destinationLevel: 0,
                      destinationOrigin: MTLOrigin(x: 0, y: 0, z: 0))
         encoder.endEncoding()
+        markWriteInFlight(destination)
         let tapGeneration = currentGeneration()
+        let writtenTexture = destination
         commandBuffer.addCompletedHandler { [weak self] _ in
-            guard let self, self.publishTextureIfCurrent(tapGeneration) else { return }
+            guard let self else { return }
+            self.clearWriteInFlight(writtenTexture)
+            guard self.publishTextureIfCurrent(tapGeneration) else { return }
+            self.publishCompletedWrite(writtenTexture)
             let duration = CACurrentMediaTime() - started
             let report = self.onBlitSuccess
             DispatchQueue.main.async {
@@ -283,13 +312,71 @@ final class AirPlayMetalFrameTap {
         return true
     }
 
-    private func encodeBlitOnOwnQueue(from source: MTLTexture, to destination: MTLTexture, started: TimeInterval) -> Bool {
+    private func publishCompletedWrite(_ texture: MTLTexture) {
+        lock.lock()
+        publishedTexture = texture
+        writeIndex = writeIndex == 0 ? 1 : 0
+        lock.unlock()
+    }
+
+    fileprivate func holdDisplayedTexture(_ texture: MTLTexture) {
+        let identifier = ObjectIdentifier(texture)
+        lock.lock()
+        displayedTextureHolds[identifier, default: 0] += 1
+        lock.unlock()
+    }
+
+    fileprivate func releaseDisplayedTexture(_ texture: MTLTexture) {
+        let identifier = ObjectIdentifier(texture)
+        lock.lock()
+        if let count = displayedTextureHolds[identifier] {
+            if count <= 1 {
+                displayedTextureHolds.removeValue(forKey: identifier)
+            } else {
+                displayedTextureHolds[identifier] = count - 1
+            }
+        }
+        lock.unlock()
+    }
+
+    private func isTextureHeldByDisplay(_ texture: MTLTexture) -> Bool {
+        lock.lock()
+        let held = displayedTextureHolds[ObjectIdentifier(texture)] != nil
+        lock.unlock()
+        return held
+    }
+
+    private func markWriteInFlight(_ texture: MTLTexture) {
+        lock.lock()
+        inFlightWrites.insert(ObjectIdentifier(texture))
+        lock.unlock()
+    }
+
+    private func clearWriteInFlight(_ texture: MTLTexture) {
+        lock.lock()
+        inFlightWrites.remove(ObjectIdentifier(texture))
+        lock.unlock()
+    }
+
+    private func isWriteInFlight(_ texture: MTLTexture) -> Bool {
+        lock.lock()
+        let inFlight = inFlightWrites.contains(ObjectIdentifier(texture))
+        lock.unlock()
+        return inFlight
+    }
+
+    private func encodeBlitOnOwnQueue(from source: MTLTexture, to destination: MTLTexture, started: TimeInterval, presentAfterBlit: (() -> Void)?) -> Bool {
         lock.lock()
         let queue = copyQueue ?? source.device.makeCommandQueue()
         copyQueue = queue
         lock.unlock()
         guard let queue, let commandBuffer = queue.makeCommandBuffer() else { return false }
         guard encodeBlit(from: source, to: destination, on: commandBuffer, started: started) else { return false }
+        if let presentAfterBlit {
+            commandBuffer.addCompletedHandler { _ in
+                presentAfterBlit()
+            }
+        }
         commandBuffer.commit()
         return true
     }
@@ -485,12 +572,17 @@ final class AirPlayMetalFrameTap {
         guard let method = class_getInstanceMethod(cls, selector) else { return false }
         originalDrawablePresentIMP = method_getImplementation(method)
         let block: @convention(block) (AnyObject) -> Void = { drawable in
-            AirPlayMetalFrameTap.shared.handleDrawablePresent(drawable: drawable)
-            if let original = originalDrawablePresentIMP {
-                let call = unsafeBitCast(original, to: DrawablePresentFn.self)
-                call(drawable, selector)
+            let presentOriginal = {
+                if let original = originalDrawablePresentIMP {
+                    let call = unsafeBitCast(original, to: DrawablePresentFn.self)
+                    call(drawable, selector)
+                }
+                AirPlayMetalFrameTap.shared.forgetDrawable(drawable)
             }
-            AirPlayMetalFrameTap.shared.forgetDrawable(drawable)
+            let deferred = AirPlayMetalFrameTap.shared.handleDrawablePresent(drawable: drawable, presentOriginal: presentOriginal)
+            if !deferred {
+                presentOriginal()
+            }
         }
         method_setImplementation(method, imp_implementationWithBlock(block))
         return true
@@ -501,12 +593,17 @@ final class AirPlayMetalFrameTap {
         guard let method = class_getInstanceMethod(cls, selector) else { return false }
         originalDrawablePresentAtTimeIMP = method_getImplementation(method)
         let block: @convention(block) (AnyObject, CFTimeInterval) -> Void = { drawable, time in
-            AirPlayMetalFrameTap.shared.handleDrawablePresent(drawable: drawable)
-            if let original = originalDrawablePresentAtTimeIMP {
-                let call = unsafeBitCast(original, to: DrawablePresentTimeFn.self)
-                call(drawable, selector, time)
+            let presentOriginal = {
+                if let original = originalDrawablePresentAtTimeIMP {
+                    let call = unsafeBitCast(original, to: DrawablePresentTimeFn.self)
+                    call(drawable, selector, time)
+                }
+                AirPlayMetalFrameTap.shared.forgetDrawable(drawable)
             }
-            AirPlayMetalFrameTap.shared.forgetDrawable(drawable)
+            let deferred = AirPlayMetalFrameTap.shared.handleDrawablePresent(drawable: drawable, presentOriginal: presentOriginal)
+            if !deferred {
+                presentOriginal()
+            }
         }
         method_setImplementation(method, imp_implementationWithBlock(block))
         return true
@@ -517,12 +614,17 @@ final class AirPlayMetalFrameTap {
         guard let method = class_getInstanceMethod(cls, selector) else { return false }
         originalDrawablePresentAfterIMP = method_getImplementation(method)
         let block: @convention(block) (AnyObject, CFTimeInterval) -> Void = { drawable, duration in
-            AirPlayMetalFrameTap.shared.handleDrawablePresent(drawable: drawable)
-            if let original = originalDrawablePresentAfterIMP {
-                let call = unsafeBitCast(original, to: DrawablePresentTimeFn.self)
-                call(drawable, selector, duration)
+            let presentOriginal = {
+                if let original = originalDrawablePresentAfterIMP {
+                    let call = unsafeBitCast(original, to: DrawablePresentTimeFn.self)
+                    call(drawable, selector, duration)
+                }
+                AirPlayMetalFrameTap.shared.forgetDrawable(drawable)
             }
-            AirPlayMetalFrameTap.shared.forgetDrawable(drawable)
+            let deferred = AirPlayMetalFrameTap.shared.handleDrawablePresent(drawable: drawable, presentOriginal: presentOriginal)
+            if !deferred {
+                presentOriginal()
+            }
         }
         method_setImplementation(method, imp_implementationWithBlock(block))
         return true
@@ -546,6 +648,9 @@ final class AirPlayMetalTextureView: MTKView {
 
     func show(_ texture: MTLTexture?) {
         latestTexture = texture
+        if let texture {
+            AirPlayMetalFrameTap.shared.holdDisplayedTexture(texture)
+        }
         presentLatestTexture()
     }
 
@@ -555,13 +660,22 @@ final class AirPlayMetalTextureView: MTKView {
         framebufferOnly = true
         backgroundColor = .black
         isOpaque = true
-        autoResizeDrawable = true
+        contentMode = .scaleAspectFit
+        if let metalLayer = layer as? CAMetalLayer {
+            metalLayer.contentsGravity = .resizeAspect
+        }
+        autoResizeDrawable = false
         displayQueue = device?.makeCommandQueue()
     }
 
     private func presentLatestTexture() {
         guard let texture = latestTexture,
-              let layer = layer as? CAMetalLayer else { return }
+              let layer = layer as? CAMetalLayer else {
+            if let texture = latestTexture {
+                AirPlayMetalFrameTap.shared.releaseDisplayedTexture(texture)
+            }
+            return
+        }
         if layer.pixelFormat != texture.pixelFormat {
             layer.pixelFormat = texture.pixelFormat
         }
@@ -569,12 +683,23 @@ final class AirPlayMetalTextureView: MTKView {
         if layer.drawableSize != size {
             layer.drawableSize = size
         }
-        guard let drawable = layer.nextDrawable() else { return }
+        guard let drawable = layer.nextDrawable() else {
+            AirPlayMetalFrameTap.shared.releaseDisplayedTexture(texture)
+            return
+        }
         let destination = drawable.texture
-        guard destination.width > 0, destination.height > 0 else { return }
+        guard destination.width > 0, destination.height > 0 else {
+            drawable.present()
+            AirPlayMetalFrameTap.shared.releaseDisplayedTexture(texture)
+            return
+        }
         guard let queue = displayQueue ?? device?.makeCommandQueue(),
               let commandBuffer = queue.makeCommandBuffer(),
-              let encoder = commandBuffer.makeBlitCommandEncoder() else { return }
+              let encoder = commandBuffer.makeBlitCommandEncoder() else {
+            drawable.present()
+            AirPlayMetalFrameTap.shared.releaseDisplayedTexture(texture)
+            return
+        }
         displayQueue = queue
         let width = min(texture.width, destination.width)
         let height = min(texture.height, destination.height)
@@ -588,6 +713,10 @@ final class AirPlayMetalTextureView: MTKView {
                      destinationLevel: 0,
                      destinationOrigin: MTLOrigin(x: 0, y: 0, z: 0))
         encoder.endEncoding()
+        let heldTexture = texture
+        commandBuffer.addCompletedHandler { _ in
+            AirPlayMetalFrameTap.shared.releaseDisplayedTexture(heldTexture)
+        }
         commandBuffer.present(drawable)
         commandBuffer.commit()
     }

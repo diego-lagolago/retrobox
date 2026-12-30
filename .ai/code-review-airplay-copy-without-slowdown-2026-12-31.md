@@ -6,11 +6,11 @@
 
 | ID | Kategorie | Schweregrad | Status | Kurzbeschreibung |
 |----|-----------|-------------|--------|------------------|
-| CR-001 | Runtime-Risiken | mittel | offen | Fernseher-`nextDrawable` ohne Present, wenn nach dem Holen Encoder oder Größe scheitert |
-| CR-002 | Runtime-Risiken | mittel | offen | Dieselbe Zieltextur wird gelesen, während der nächste Spiel-Blit sie beschreibt |
-| CR-003 | Runtime-Risiken | mittel | offen | `drawable.present` präsentiert, bevor der eigene Blit die Drawable-Textur fertig gelesen hat |
-| CR-004 | Aufgaben-Abgleich | mittel | offen | Fernseher-`MTKView` streckt das Spielbild statt Seitenverhältnis wie die 2.3-`UIImageView` |
-| CR-005 | Toter Code | niedrig | offen | `gameMetalView` im Mitschnitt wird gesetzt und geleert, aber nie gelesen |
+| CR-001 | Runtime-Risiken | mittel | behoben | Fernseher-`nextDrawable` ohne Present, wenn nach dem Holen Encoder oder Größe scheitert |
+| CR-002 | Runtime-Risiken | mittel | behoben | Dieselbe Zieltextur wird gelesen, während der nächste Spiel-Blit sie beschreibt |
+| CR-003 | Runtime-Risiken | mittel | behoben | `drawable.present` präsentiert, bevor der eigene Blit die Drawable-Textur fertig gelesen hat |
+| CR-004 | Aufgaben-Abgleich | mittel | behoben | Fernseher-`MTKView` streckt das Spielbild statt Seitenverhältnis wie die 2.3-`UIImageView` |
+| CR-005 | Toter Code | niedrig | behoben | `gameMetalView` im Mitschnitt wird gesetzt und geleert, aber nie gelesen |
 
 ## Abgleich der Plan-Aufgaben
 

@@ -51,7 +51,7 @@ _Keine._
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
 | 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | [2026-12-30](./feature-tasks/airplay-simultaneous-picture.md) | 2026-12-30 | 2026-12-30 | [2026-12-31](./code-review-airplay-simultaneous-picture-2026-12-30.md) | 2026-12-31 | 2026-12-31 | 2026-12-31 |
-| 2.4 | Vollbildkopie bremst das Spiel nicht | M | [2026-12-31](./feature-tasks/airplay-copy-without-slowdown.md) | 2026-12-31 | 2026-12-31 | [2026-12-31](./code-review-airplay-copy-without-slowdown-2026-12-31.md) | 2026-12-31 | 🚧 WIP 2026-12-31 |  |
+| 2.4 | Vollbildkopie bremst das Spiel nicht | M | [2026-12-31](./feature-tasks/airplay-copy-without-slowdown.md) | 2026-12-31 | 2026-12-31 | [2026-12-31](./code-review-airplay-copy-without-slowdown-2026-12-31.md) | 2026-12-31 | 2026-12-31 | 🚧 WIP 2026-12-31 |
 | 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M |  |  |  |  |  |  |  |
 | 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M |  |  |  |  |  |  |  |
 

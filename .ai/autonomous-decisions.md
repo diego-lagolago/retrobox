@@ -311,3 +311,10 @@
 - **Verworfen:** Drawable ohne Present fallen lassen. Eine Textur plus Extra-Kopie. `waitUntilCompleted` auf Main. Letterbox-Blit. Das tote Feld künstlich lesen.
 - **Zurücknehmen:** Die CR-Review-Bindungen im Review-Dokument auf die jeweils verworfenen Wege setzen.
 
+## CR-Umsetzung 2.4 (2026-12-31)
+
+- **Entscheidung:** Der Spiel-Blit entfällt schon, wenn die Schreibtextur noch von der Fernseher-View gehalten wird oder ein Schreib-Blit dieselbe Textur noch beschreibt. Der nächste Kopierversuch wartet nicht.
+- **Grund:** Schreiben in eine gehaltene oder noch beschriebene Textur bleibt verboten. Der Schreibindex wechselt erst nach dem GPU-Abschluss.
+- **Verworfen:** Trotzdem in die gehaltene Schreibtextur kopieren. Auf die Freigabe warten.
+- **Zurücknehmen:** Die beiden Sperren in `blitIfGameDrawable` entfernen und nur den Fall „beide Texturen gehalten“ behalten.
+
