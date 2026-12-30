@@ -12,7 +12,6 @@ import UIKit
 enum AirPlayPictureCopyCandidate: Int {
     case asImage = 1
     case metalLayer = 2
-    case snapshotView = 3
 }
 
 /// Copies the play-scene picture once per display refresh. Does not call LibretroCore.snapshot.
@@ -66,8 +65,6 @@ final class AirPlayPictureCopy {
             return surface.asImage()
         case .metalLayer:
             return nil
-        case .snapshotView:
-            return copySnapshotView(from: surface)
         }
     }
 
@@ -109,17 +106,6 @@ final class AirPlayPictureCopy {
             }
         }
         return nil
-    }
-
-    private func copySnapshotView(from view: UIView) -> UIImage? {
-        guard let snapshot = view.snapshotView(afterScreenUpdates: false) else { return nil }
-        snapshot.frame = view.bounds
-        snapshot.isHidden = true
-        view.addSubview(snapshot)
-        snapshot.layoutIfNeeded()
-        let image = snapshot.asImage()
-        snapshot.removeFromSuperview()
-        return image
     }
 
 }

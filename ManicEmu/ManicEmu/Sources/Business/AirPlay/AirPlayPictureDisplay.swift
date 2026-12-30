@@ -22,7 +22,6 @@ final class AirPlayPictureSession {
     private var textureView: AirPlayMetalTextureView?
     private var citraMetalView: MTKView?
     private weak var airPlayViewController: AirPlayViewController?
-    private weak var playView: UIView?
     private weak var citraBridge: ThreeDSEmulatorBridge?
     private var isCitra = false
     private var citraPath: AirPlayCitraPicturePath = .secondaryLayer
@@ -35,19 +34,12 @@ final class AirPlayPictureSession {
         imageView.backgroundColor = .black
         imageView.clipsToBounds = true
         copy.candidate = .metalLayer
-        copy.onFrame = { [weak self] image, duration in
+        copy.onFrame = { [weak self] image, _ in
             self?.imageView.image = image
-            AirPlayCopyMetrics.shared.recordSuccess(duration: duration)
-        }
-        copy.onCopyAttempt = { _ in
-            AirPlayCopyMetrics.shared.recordFailure()
         }
         let tap = AirPlayMetalFrameTap.shared
-        tap.onBlitSuccess = { [weak self] duration in
-            self?.handleTapSuccess(duration: duration)
-        }
-        tap.onBlitFailure = { [weak self] in
-            self?.handleTapFailure()
+        tap.onBlitSuccess = { [weak self] _ in
+            self?.handleTapSuccess()
         }
         tap.onNeedFallback = { [weak self] in
             self?.fallbackMetalTapToPath1()
@@ -55,25 +47,21 @@ final class AirPlayPictureSession {
     }
 
     func start(sourceView: UIView,
-               playView: UIView,
                airPlayViewController: AirPlayViewController,
                isCitra: Bool,
                citraBridge: ThreeDSEmulatorBridge?) {
         let sameSource = copy.sourceView === sourceView
         self.airPlayViewController = airPlayViewController
-        self.playView = playView
         self.citraBridge = citraBridge
         self.isCitra = isCitra
         copy.sourceView = sourceView
         if running, sameSource {
             applyCurrentPath()
-            AirPlayCopyMetrics.shared.start(on: playView, session: self)
             return
         }
         running = true
         sessionFallbackToPath1 = false
         applyCurrentPath()
-        AirPlayCopyMetrics.shared.start(on: playView, session: self)
     }
 
     func stop() {
@@ -85,44 +73,12 @@ final class AirPlayPictureSession {
         textureView?.removeFromSuperview()
         citraMetalView?.removeFromSuperview()
         airPlayViewController?.removePictureCopyView()
-        AirPlayCopyMetrics.shared.stop()
         airPlayViewController = nil
-        playView = nil
         citraBridge = nil
         copy.sourceView = nil
         copy.candidate = .metalLayer
         citraPath = .secondaryLayer
         sessionFallbackToPath1 = false
-    }
-
-    var currentPathNumber: Int {
-        if isCitra {
-            return citraPath.rawValue
-        }
-        return copy.candidate.rawValue
-    }
-
-    func cycleDebugPath() {
-#if DEBUG
-        if isCitra {
-            citraPath = (citraPath == .secondaryLayer) ? .windowCopy : .secondaryLayer
-        } else {
-            switch copy.candidate {
-            case .metalLayer:
-                copy.candidate = .asImage
-            case .asImage:
-                copy.candidate = .snapshotView
-            case .snapshotView:
-                copy.candidate = .metalLayer
-            }
-            sessionFallbackToPath1 = false
-        }
-        if running {
-            applyCurrentPath()
-        }
-        AirPlayCopyMetrics.shared.refreshPath(currentPathNumber)
-        Log.debug("[AirPlayCopy] path \(currentPathNumber)")
-#endif
     }
 
     private func applyCurrentPath() {
@@ -169,7 +125,6 @@ final class AirPlayPictureSession {
         }
         usingMetalTap = true
         showTextureView(on: airPlayViewController, device: metalLayer.device)
-        AirPlayCopyMetrics.shared.startTapClock()
         return true
     }
 
@@ -182,15 +137,9 @@ final class AirPlayPictureSession {
         airPlayViewController.addPictureCopyView(view)
     }
 
-    private func handleTapSuccess(duration: TimeInterval) {
+    private func handleTapSuccess() {
         guard usingMetalTap else { return }
         textureView?.show(AirPlayMetalFrameTap.shared.latestTexture)
-        AirPlayCopyMetrics.shared.recordSuccess(duration: duration)
-    }
-
-    private func handleTapFailure() {
-        guard usingMetalTap else { return }
-        AirPlayCopyMetrics.shared.recordFailure()
     }
 
     private func fallbackMetalTapToPath1() {
@@ -199,7 +148,6 @@ final class AirPlayPictureSession {
         stopMetalTap()
         copy.candidate = .asImage
         applyCurrentPath()
-        AirPlayCopyMetrics.shared.refreshPath(currentPathNumber)
     }
 
     private func stopMetalTap() {
@@ -207,7 +155,6 @@ final class AirPlayPictureSession {
         AirPlayMetalFrameTap.shared.disarm()
         textureView?.show(nil)
         textureView?.removeFromSuperview()
-        AirPlayCopyMetrics.shared.stopTapClock()
     }
 
     private func startWindowCopy(on airPlayViewController: AirPlayViewController) {

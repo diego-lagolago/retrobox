@@ -1302,6 +1302,13 @@ enum GameOption: Int, CaseIterable {
         #endif
     }
     
+    #if !os(tvOS)
+    /// iOS fullscreen copies the skin layout, so these menu items no longer change the picture.
+    private static let iosHiddenMenuOptions: Set<Self> = [
+        .airplay, .airPlayScaling, .airPlayLayout, .screenScaling, .swapScreen, .dualScreenPosition
+    ]
+    #endif
+    
     #if os(tvOS)
     /// Options that need touch, AirPlay, JIT, PDFKit, or the iOS-only cores never show on Apple TV.
     private static let tvUnavailableOptions: Set<Self> = [
@@ -1347,6 +1354,9 @@ enum GameOption: Int, CaseIterable {
                             .reload,
                             .quit]
             }
+#if !os(tvOS)
+            options.removeAll(where: { iosHiddenMenuOptions.contains($0) })
+#endif
             return options
         }
         
@@ -1614,6 +1624,10 @@ enum GameOption: Int, CaseIterable {
         
         allOptions.subtract(disableOptionsForScene(scene))
         
+#if !os(tvOS)
+        allOptions.subtract(iosHiddenMenuOptions)
+#endif
+        
         return Array(allOptions)
     }
     
@@ -1694,6 +1708,9 @@ enum GameOption: Int, CaseIterable {
                 })
             })
             
+#if !os(tvOS)
+            optionsSet.subtract(iosHiddenMenuOptions)
+#endif
             return Array(optionsSet)
         }
         
@@ -1735,7 +1752,11 @@ enum GameOption: Int, CaseIterable {
 #if os(tvOS)
         allCases
 #else
-        allCases.filter { $0 != .tvHideSkin && $0 != .tvScaling && $0 != .tvLayout }
+        allCases.filter {
+            $0 != .tvHideSkin && $0 != .tvScaling && $0 != .tvLayout
+                && $0 != .airplay && $0 != .airPlayScaling && $0 != .airPlayLayout
+                && $0 != .screenScaling && $0 != .swapScreen && $0 != .dualScreenPosition
+        }
 #endif
     }
     
@@ -1744,7 +1765,11 @@ enum GameOption: Int, CaseIterable {
         defaultGroupAndSort
 #else
         defaultGroupAndSort.compactMap { group in
-            let filtered = group.filter { $0 != .tvHideSkin && $0 != .tvScaling && $0 != .tvLayout }
+            let filtered = group.filter {
+                $0 != .tvHideSkin && $0 != .tvScaling && $0 != .tvLayout
+                    && $0 != .airplay && $0 != .airPlayScaling && $0 != .airPlayLayout
+                    && $0 != .screenScaling && $0 != .swapScreen && $0 != .dualScreenPosition
+            }
             return filtered.isEmpty ? nil : filtered
         }
 #endif

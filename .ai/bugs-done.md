@@ -2,6 +2,16 @@
 
 > **Inhalt:** Vollständige Einträge erledigter Bugs aus [`bugs.md`](./bugs.md), mit Fehlerbild, Ursache, Fix und Regressionstest. Wird nicht mehr inhaltlich gepflegt. Nicht Teil der Standardlektüre.
 
+<a id="bug-2"></a>
+### 2. Spiel bleibt pausiert, wenn die schon gewählte AirPlay-Skalierung erneut gewählt wird
+
+- **Fehlerbild:** „AirPlay-Skalierung“ ohne offenes Spielmenü aufrufen, z. B. über ein Kürzel, und die markierte Option antippen. Das Spiel läuft nicht weiter.
+- **Ort:** `Business/Games/Models/GameOptionPerform.swift`, `performStringAction`, Zweig `airPlayScaling`
+- **Ursache:** `resumeEmulationIfNeed` wird nur bei geänderter Auswahl aufgerufen.
+- **Soll:** Das Spiel läuft nach jeder Auswahl weiter.
+- **Fix (2026-12-31):** Auf iPhone und iPad entfallen Menüpunkt und Kürzel für AirPlay-Skalierung. Der bisherige Auslöser ist dort nicht mehr erreichbar. Apple TV zeigte den Punkt schon nicht.
+- **Regressionstest:** keiner, weil es kein Test-Target gibt und Tests ausgesetzt sind. Manuelle Prüfung: Spielmenü auf iPhone oder iPad, der Eintrag „AirPlay-Skalierung“ fehlt. Am Gerät ungeprüft, T-008 `? wartet`.
+
 <a id="bug-7"></a>
 ### 7. Debug-Bau scheitert an der AirPlay-Messhilfe
 

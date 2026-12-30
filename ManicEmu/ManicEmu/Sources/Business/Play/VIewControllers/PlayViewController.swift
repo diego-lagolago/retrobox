@@ -3043,7 +3043,6 @@ extension PlayViewController {
     private func startAirPlayPictureCopyIfPossible() {
         guard let gameMetalView, let airPlayViewController = ExternalSceneDelegate.airPlayViewController else { return }
         AirPlayPictureSession.shared.start(sourceView: gameMetalView,
-                                           playView: view,
                                            airPlayViewController: airPlayViewController,
                                            isCitra: manicGame.isCitra3DS,
                                            citraBridge: citraCore)

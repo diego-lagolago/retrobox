@@ -105,6 +105,13 @@ enum MappingOption: String, CaseIterable {
         var availableGameOptions: [GameOption] = GameOption.availableOptions(games: games, scene: .gaming)
         availableGameOptions = GameOption.groupAndSortOptions(availableGameOptions).flatMap({ $0 })
         var availableMappingOptions = availableGameOptions.compactMap({ Self.GameOptionMappings.key(forValue: $0) })
+#if !os(tvOS)
+        // swapScreen is no longer an iOS menu item; reverseScreens stays bindable for skins and controllers.
+        if games.allSatisfy({ $0.supportSwapScreen }),
+           !availableMappingOptions.contains(where: { $0 == .reverseScreens }) {
+            availableMappingOptions.append(.reverseScreens)
+        }
+#endif
         if let toggleFastForwardIndex = availableMappingOptions.firstIndex(where: { $0 == .toggleFastForward }) {
             availableMappingOptions.insert(contentsOf: [
                 .fastForward2x,

@@ -14,14 +14,6 @@ Aus dem Lesen des Codes, nicht am Gerät nachgestellt.
 - **Ursache:** Die Meldung zur erfolgreichen Verbindung enthält `oauthToken` und `oauthRefreshToken`.
 - **Soll:** Token erscheinen nie im Protokoll (siehe [`security-and-errors.md`](./standards/security-and-errors.md)).
 
-<a id="bug-2"></a>
-### 2. Spiel bleibt pausiert, wenn die schon gewählte AirPlay-Skalierung erneut gewählt wird
-
-- **Fehlerbild:** „AirPlay-Skalierung“ ohne offenes Spielmenü aufrufen, z. B. über ein Kürzel, und die markierte Option antippen. Das Spiel läuft nicht weiter.
-- **Ort:** `Business/Games/Models/GameOptionPerform.swift`, `performStringAction`, Zweig `airPlayScaling`
-- **Ursache:** `resumeEmulationIfNeed` wird nur bei geänderter Auswahl aufgerufen.
-- **Soll:** Das Spiel läuft nach jeder Auswahl weiter.
-
 <a id="bug-3"></a>
 ### 3. Mikrofon und „Steuerung ausblenden“ lassen sich nicht für mehrere Spiele zugleich ändern
 
@@ -79,3 +71,4 @@ Aus dem Lesen des Codes, nicht am Gerät nachgestellt.
 > Nicht Teil der Standardlektüre. Je erledigtem Bug eine Zeile: Nummer, ursprünglicher Titel, Link nach `bugs-done.md`, Datum. Nur bei Bedarf gezielt durchsuchen, z. B. bei einem ähnlichen Fehlerbild.
 
 - 7. Debug-Bau scheitert an der AirPlay-Messhilfe — [bugs-done.md](./bugs-done.md#bug-7) (2026-12-31)
+- 2. Spiel bleibt pausiert, wenn die schon gewählte AirPlay-Skalierung erneut gewählt wird — [bugs-done.md](./bugs-done.md#bug-2) (2026-12-31)

@@ -1,6 +1,6 @@
 # Prüfungen am Gerät
 
-> **Inhalt:** Schritte, mit denen der Benutzer umgesetzte Roadmap-Aufgaben 1.1, 1.2, 2.3, 2.4 und 6.1 am Gerät bestätigt, weil Agenten die App nicht bauen und nicht am Gerät prüfen können.
+> **Inhalt:** Schritte, mit denen der Benutzer umgesetzte Roadmap-Aufgaben 1.1, 1.2, 2.3, 2.4, 2.2-Aufräumen und 6.1 am Gerät bestätigt, weil Agenten die App nicht bauen und nicht am Gerät prüfen können.
 
 Schema zum Bauen: `ManicEmuDebug`, sofern nicht anders angegeben. „AirPlay-Vollbildmodus“ steht in der Voreinstellung auf an.
 
@@ -10,7 +10,7 @@ Abgenommen 2026-12-31. Der Benutzer hat die Spiegelung ohne Vollbild geprüft: i
 
 1. Vollbildmodus **aus**, DS-Spiel starten, AirPlay zum Fernseher verbinden. Der Fernseher zeigt Skin, Tasten und beide Bildschirme wie das iPad.
 2. Dasselbe mit 3DS (Citra und Azahar, soweit vorhanden).
-3. Skin wechseln, Gerät drehen, „Bildschirm wechseln“: beide Anzeigen ändern sich gleich.
+3. Skin wechseln, Gerät drehen, Skin- oder Controllertaste für den Bildschirmwechsel: beide Anzeigen ändern sich gleich.
 4. Finger und Stift auf dem Touchscreen des iPads: Treffer an der richtigen Stelle.
 5. Vollbildmodus **an**, neu verbinden oder Spiel neu starten: Das iPad zeigt das Spiel weiter. Ob der Fernseher das Spielbild zeigt, prüft 2.3.
 6. Optional denselben Ablauf auf dem iPhone.
@@ -52,6 +52,18 @@ Abgenommen 2026-12-31. Weg 2 läuft im Vollbildmodus ohne Einfrieren, an mehrere
 3. Tempo mit Vollbildkopie: flüssig und deutlich besser als Weg 1. Bestätigt, ohne Zahlen.
 4. DEBUG-Umschalter, Spiegelung ohne Vollbild und Verbinden/Trennen gehören nicht mehr zur 2.4-Abnahme. Spiegelung prüft 1.1, Bildwechsel prüft 1.2. Die Messhilfe soll zurückgebaut werden.
 5. Citra bei AirPlay: Bug 8, kein Abnahmekriterium von 2.4.
+
+## 2.2 AirPlay aufräumen und Menüpunkte ausblenden
+
+Umgesetzt, am Gerät ungeprüft. Schema `ManicEmuDebug`. iPhone oder iPad, AirPlay zum Fernseher. Vollbildmodus in der Voreinstellung an.
+
+1. `ManicEmuDebug`: Im Spiel mit Vollbild und AirPlay erscheint kein Zahlen-Overlay. Tippen oben links wechselt keinen Weg. `? wartet`.
+2. DS, Azahar, PS1, PS2 oder PSP, Vollbild an: iPad zeigt das Spiel, Fernseher zeigt das laufende Spielbild in der Skin-Anordnung, ohne Menü. `? wartet`.
+3. Spielmenü auf iPhone oder iPad, laufendes Spiel und Bibliothek: die Einträge „AirPlay“, „AirPlay-Skalierung“, „AirPlay-Layout“, „Bildskalierung“, „Bildschirm wechseln“ und „Zweiter Bildschirm“ fehlen. `? wartet`.
+4. Einstellungen → Erweitert → „AirPlay-Vollbildmodus“ ist weiter da. `? wartet`.
+5. DS oder 3DS: Eine Skin- oder Controllertaste mit Bildschirmwechsel tauscht weiter, falls eine solche Taste belegt ist. Der entfernte Menüpunkt ist dafür nicht nötig. Flex-Editor ändert die Anordnung auf Gerät und Fernseher. `? wartet`.
+6. Optional Apple TV: TV-Skalierung, TV-Layout und TV-Skin ausblenden sind weiter im Menü. „Bildschirm wechseln“, „Bildskalierung“ und „Zweiter Bildschirm“ bleiben, soweit sie dort bisher standen. `? wartet`.
+7. Citra bei AirPlay nur als FYI: Bug 8, kein Abnahmekriterium dieses Plans.
 
 ## 6.1 App heißt RetroBox und zeigt das Cartridge-Icon
 
