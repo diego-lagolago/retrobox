@@ -76,7 +76,7 @@
 "ImportServiceListPasteTitle" = "قراءة الحافظة";
 "ImportServiceListPasteDetail" = "يدعم النسخ من macOS أو تطبيقات الملفات";
 "ImportTopHintTitle" = "قصة مليئة بالأحلام والمغامرات تبدأ من هنا!";
-"ImportDragAndDropTips" = "اسحب الملفات إلى أي واجهة في Manic EMU للنقل";
+"ImportDragAndDropTips" = "اسحب الملفات إلى أي واجهة في RetroBox للنقل";
 "ImportChannelTips" = "للأسئلة، انضم إلى %@ للحصول على المساعدة";
 "ToastConnectCloudDriveSuccess" = "تم الاتصال بـ %@ بنجاح";
 "AlertImportFilesSuccess" = "تم استيراد الموارد بنجاح";
@@ -107,7 +107,7 @@
 "TimeDurationHourFormat" = "%d ساعة";
 "TimeDurationMinuteFormat" = "%d دقيقة";
 "FatalErrorTitle" = "خطأ جسيم";
-"FatalErrorDesc" = "فشل تحميل موارد النظام، قد تواجه مشاكل كبيرة أثناء تشغيل Manic EMU";
+"FatalErrorDesc" = "فشل تحميل موارد النظام، قد تواجه مشاكل كبيرة أثناء تشغيل RetroBox";
 "AirPlayDesc" = "ابدأ مغامرتك الآن!";
 "ToastSuccess" = "تم الحفظ بنجاح";
 "ToastFailed" = "فشل الحفظ";
@@ -183,7 +183,7 @@
 "iCloudTitle" = "مزامنة iCloud";
 "QATitle" = "الأسئلة الشائعة";
 "FeedbackTitle" = "ملاحظات";
-"ShareAppTitle" = "شارك «Manic EMU» مع الأصدقاء";
+"ShareAppTitle" = "شارك «RetroBox» مع الأصدقاء";
 "JoinQQTitle" = "انضم لقناة QQ";
 "JoinTelegramTitle" = "انضم لـ Telegram";
 "ClearCacheTitle" = "مسح الذاكرة المؤقتة";
@@ -307,7 +307,7 @@
 "Hi" = "مرحبًا،";
 
 //Permission
-"PrePermissionPhotoTitle" = "السماح لـ Manic EMU بالوصول إلى الألبوم؟";
+"PrePermissionPhotoTitle" = "السماح لـ RetroBox بالوصول إلى الألبوم؟";
 "PrePermissionPhotoMessage" = "لحفظ اللقطات أو اختيار الأغلفة";
 "PrePermissionPhotoCancel" = "لاحقًا";
 "PrePermissionPhotoConfirm" = "السماح";
@@ -315,7 +315,7 @@
 "DeniedPermissionPhotoMessage" = "يجب منح الصلاحية لحفظ اللقطات";
 "DeniedPermissionPhotoCancel" = "رفض";
 "DeniedPermissionPhotoConfirm" = "الذهاب للإعدادات";
-"PrePermissionCameraTitle" = "السماح لـ Manic EMU باستخدام الكاميرا؟";
+"PrePermissionCameraTitle" = "السماح لـ RetroBox باستخدام الكاميرا؟";
 "PrePermissionCameraMessage" = "لالتقاط صور كأغلفة للألعاب";
 "PrePermissionCameraCancel" = "لاحقًا";
 "PrePermissionCameraConfirm" = "السماح";
@@ -439,12 +439,12 @@
 "ReadConfigFileFailed" = "تعذر قراءة ملف الإعدادات";
 "SwitchEmulationCore" = "تبديل النواة";
 "SwitchEmulationCoreDetail" = "تبديل نواة المحاكاة لـ %@\nسيؤدي تغيير النواة إلى تعطيل قراءة حفظات النواة السابقة. للوصول إليها، ارجع إلى النواة الأصلية";
-"NewSkinDesc" = "يدعم Manic EMU السكنات بصيغتي .manicskin و .deltaskin .gammaskin. ملاحظة: يجب أن تتطابق مواصفات السكنة المستوردة مع المنصة الحالية، وإلا لن تظهر في القائمة.\nكما نوفر وصولاً لمجتمعات سكنات تابعة لجهات خارجية. هذه المجتمعات غير مرتبطة رسمياً بـ Manic EMU. عند التحميل، اتبع شروط الخدمة لكل موقع بدقة";
+"NewSkinDesc" = "يدعم RetroBox السكنات بصيغتي .manicskin و .deltaskin .gammaskin. ملاحظة: يجب أن تتطابق مواصفات السكنة المستوردة مع المنصة الحالية، وإلا لن تظهر في القائمة.\nكما نوفر وصولاً لمجتمعات سكنات تابعة لجهات خارجية. هذه المجتمعات غير مرتبطة رسمياً بـ RetroBox. عند التحميل، اتبع شروط الخدمة لكل موقع بدقة";
 "VisitSite" = "زيارة %@";
 "OpenFile" = "فتح ملف";
 "WebViewDownloadBegin" = "بدأ التحميل";
 "RespectSilentMode" = "احترام الوضع الصامت";
-"RespectSilentModeDesc" = "عند التفعيل، سيشغل Manic EMU الصوت فقط خارج الوضع الصامت";
+"RespectSilentModeDesc" = "عند التفعيل، سيشغل RetroBox الصوت فقط خارج الوضع الصامت";
 "SimulateBlowingTitle" = "محاكاة النفخ";
 "PaletteTitle" = "لوحة الألوان";
 "SkinResetForAll" = "إعادة تعيين جميع سكنات المنصات";
@@ -558,8 +558,8 @@
 "Ascending" = "تصاعدي";
 "Descending" = "تنازلي";
 "JumpTips" = "جاري فتح صفحة خارجية";
-"ThirdPartGameInfoTips" = "معلومات اللعبة مقدمة من طرف طرف ثالث، استخدم حكمك. إذا فشلت Manic EMU في تطابق اللعبة، ابحث عنها يدويًا.";
-"NotSupportHardcore" = "الوضع المتقدم معطّل لهذه اللعبة. ربما لم تُرخص Manic EMU من قبل RetroAchievements، أو أن اللعبة لا تدعم الوضع الصعب.";
+"ThirdPartGameInfoTips" = "معلومات اللعبة مقدمة من طرف طرف ثالث، استخدم حكمك. إذا فشلت RetroBox في تطابق اللعبة، ابحث عنها يدويًا.";
+"NotSupportHardcore" = "الوضع المتقدم معطّل لهذه اللعبة. ربما لم تُرخص RetroBox من قبل RetroAchievements، أو أن اللعبة لا تدعم الوضع الصعب.";
 "FilesImporterErrorBadCue" = "فشل استيراد %@. ملف الملف قد يحتوي على أخطاء أو لا يكون مُشفرًا بشكل صحيح. يرجى التحقق من التنسيق.";
 "Leaderboard" = "لوحة المتصدرين";
 "LeaderboardStart" = "بداية اللوحة: ";
@@ -616,7 +616,7 @@
 "GameListBackgroundUpload" = "رفع";
 "GameplayManuals" = "كتيبات اللعبة";
 "GameplayManualsNoExists" = "لا يوجد كتيب متاح لهذه اللعبة.";
-"GameplayManualsDesc" = "لإضافة كتيب، ضع ملف PDF في تطبيق Manic EMU. لإزالته، انتقل إلى ملفات > Manic EMU > كتيبات واحذف الملف.";
+"GameplayManualsDesc" = "لإضافة كتيب، ضع ملف PDF في تطبيق RetroBox. لإزالته، انتقل إلى ملفات > RetroBox > كتيبات واحذف الملف.";
 "CleanUnsupportSkins" = "تنظيف السكنات غير المدعومة";
 "NotFoundUnsupportSkins" = "لم يتم العثور على سكنات غير مدعومة.";
 "UnsupportSkinsDesc" = "السكنات التالية غير مدعومة على هذا الجهاز:\n%@ملاحظة: إزالتها ستحذف هذه السكنات من الأجهزة الأخرى المتزامنة عبر iCloud.";
@@ -695,7 +695,7 @@
 "Shaders" = "الشادرات";
 "DownloadRetroArchShaders" = "هل ترغب في تنزيل الشادرات من RetroArch؟ عند الانتهاء، سيتم تحديث فئة شادرات RetroArch تلقائيًا. يمكنك إلغاء هذه العملية في أي وقت من خلال مدير التنزيل.";
 "RetroArchShaderUnzipFailed" = "تعذر استخراج %@. ربما تعرض الملف للتلف أثناء التنزيل. يرجى المحاولة مرة أخرى.";
-"ImportShader" = "ضع ملفات الشادرات في مجلد ‘Manic EMU-Shaders’، ثم أعد فتح هذه الصفحة لتحديث وتحميل الشادرات.";
+"ImportShader" = "ضع ملفات الشادرات في مجلد ‘RetroBox-Shaders’، ثم أعد فتح هذه الصفحة لتحديث وتحميل الشادرات.";
 "CustomShaderDesc" = "قم بإنشاء شادرات مخصصة عن طريق تعديل الشادرات الحالية.";
 "AppendShadersTitle" = "إضافة شادرات";
 "AppendShadersDetail" = "أضف الشادرات في بداية أو نهاية المكدس الحالي";
@@ -767,7 +767,7 @@
 "Width" = "العرض";
 "Height" = "الارتفاع";
 "ScreenSize" = "حجم الشاشة";
-"J2MESettingsTips" = "نظرًا للاختلافات في معايير JAR، قد لا يكتشف Manic EMU دائمًا دقة الشاشة أو اتجاهها الصحيح. للحصول على أفضل نتائج عرض، يمكنك تكوينها يدويًا.";
+"J2MESettingsTips" = "نظرًا للاختلافات في معايير JAR، قد لا يكتشف RetroBox دائمًا دقة الشاشة أو اتجاهها الصحيح. للحصول على أفضل نتائج عرض، يمكنك تكوينها يدويًا.";
 "J2MEScreenChange" = "تم حفظ إعدادات شاشة J2ME. لتطبيق التغييرات فورًا، يجب إعادة تعيين اللعبة. قد يتم فقدان أي تقدم غير محفوظ. إعادة التعيين الآن؟";
 "Later" = "لاحقًا";
 "ResetImmediately" = "إعادة تعيين الآن";
@@ -775,17 +775,17 @@
 "ZipHandlerTitle" = "معالجة ملفات ZIP";
 "ZipHandlerDetail" = "يمكن لبعض المنصات (مثل DOS و Arcade) تحميل ROM مباشرة من ملفات .zip. بالنسبة للمنصات الأخرى، يجب استخراج ROM داخل ملف .zip قبل الاستيراد.\n\nسيتم استخراج الملفات المحددة واستيرادها بشكل فردي، بينما سيتم استيراد الملفات غير المحددة كملف ZIP ROM واحد.";
 "InsertDisc" = "إدخال قرص";
-"InsertDiscAlert" = "يمكنك إدخال قرص عن طريق اختيار لعبة أخرى من نفس المنصة في مكتبتك، أو عن طريق اختيار ملف قرص من الملفات. نظرًا لقيود نظام ملفات iOS، سيتم نسخ ملفات الأقراص المختارة من الملفات إلى ذاكرة التخزين المؤقت لـ Manic EMU.";
+"InsertDiscAlert" = "يمكنك إدخال قرص عن طريق اختيار لعبة أخرى من نفس المنصة في مكتبتك، أو عن طريق اختيار ملف قرص من الملفات. نظرًا لقيود نظام ملفات iOS، سيتم نسخ ملفات الأقراص المختارة من الملفات إلى ذاكرة التخزين المؤقت لـ RetroBox.";
 "InsertDiscFailed" = "فشل إدخال القرص";
 "GenerateHomeMenu" = "إنشاء القائمة الرئيسية";
 "SkinSoundEffects" = "مؤثرات صوتية للواجهة";
 "Pretendo" = "شبكة Pretendo";
 "BadIpAddress" = "عنوان IP غير صالح. يرجى المحاولة مرة أخرى.";
 "ArticBaseSettings" = "إعدادات Artic Base";
-"ArticBaseDesc" = "يتيح Artic Base، الذي طوره فريق Azahar، نقل البيانات الفريدة لجهاز 3DS حقيقي إلى Manic EMU. هذه البيانات مطلوبة لتمكين ميزات الشبكة.\n\nاتبع الخطوات أدناه لإكمال النقل:\n1. قم بتثبيت %@ على جهاز 3DS الخاص بك وابدأ الخدمة.\n2. تأكد من أن Manic EMU وجهاز 3DS متصلان بنفس الشبكة.\n3. أدخل عنوان IP المعروض على شاشة 3DS أدناه.\n4. انقر على بدء النقل وأكمل تحديث النظام.\n\nبعد إكمال هذه الخطوات، سيظهر إدخال القائمة الرئيسية في مكتبتك.";
-"ArticBaseHeadsUp" = "سيؤدي استيراد البيانات من جهاز حقيقي إلى استبدال بيانات 3DS الحالية في Manic EMU وقد يتسبب في مشكلات غير متوقعة. إذا كان لديك بيانات حفظ مهمة، فمن المستحسن عمل نسخة احتياطية من دليل Manic EMU - 3DS قبل المتابعة.";
+"ArticBaseDesc" = "يتيح Artic Base، الذي طوره فريق Azahar، نقل البيانات الفريدة لجهاز 3DS حقيقي إلى RetroBox. هذه البيانات مطلوبة لتمكين ميزات الشبكة.\n\nاتبع الخطوات أدناه لإكمال النقل:\n1. قم بتثبيت %@ على جهاز 3DS الخاص بك وابدأ الخدمة.\n2. تأكد من أن RetroBox وجهاز 3DS متصلان بنفس الشبكة.\n3. أدخل عنوان IP المعروض على شاشة 3DS أدناه.\n4. انقر على بدء النقل وأكمل تحديث النظام.\n\nبعد إكمال هذه الخطوات، سيظهر إدخال القائمة الرئيسية في مكتبتك.";
+"ArticBaseHeadsUp" = "سيؤدي استيراد البيانات من جهاز حقيقي إلى استبدال بيانات 3DS الحالية في RetroBox وقد يتسبب في مشكلات غير متوقعة. إذا كان لديك بيانات حفظ مهمة، فمن المستحسن عمل نسخة احتياطية من دليل RetroBox - 3DS قبل المتابعة.";
 "StartTransfer" = "بدء النقل";
-"PretendoNimbusDesc" = "Pretendo هو بديل مجاني ومفتوح المصدر لخدمات نينتندو 3DS عبر الإنترنت، مما يتيح اللعب عبر الإنترنت بشكل مستمر حتى بعد إغلاق الخوادم الرسمية.\n\nباستخدام أداة Nimbus، يمكنك بسهولة تبديل شبكتك إلى Pretendo. عندما يكون متاحًا، انقر على تثبيت Nimbus وسيقوم Manic EMU بتثبيته تلقائيًا في القائمة الرئيسية.";
+"PretendoNimbusDesc" = "Pretendo هو بديل مجاني ومفتوح المصدر لخدمات نينتندو 3DS عبر الإنترنت، مما يتيح اللعب عبر الإنترنت بشكل مستمر حتى بعد إغلاق الخوادم الرسمية.\n\nباستخدام أداة Nimbus، يمكنك بسهولة تبديل شبكتك إلى Pretendo. عندما يكون متاحًا، انقر على تثبيت Nimbus وسيقوم RetroBox بتثبيته تلقائيًا في القائمة الرئيسية.";
 "InstallNimbus" = "تثبيت Nimbus";
 "InstallNimbusSuccess" = "تم تثبيت Nimbus بنجاح!";
 "HomeMenuDesc" = "استخدم الزر أدناه لفتح القائمة الرئيسية. ثم انتقل إلى إعدادات Nimbus، وبدّل إلى شبكة Pretendo، وافتح الإعدادات لتحديد معرف شبكة نينتندو وقم بتسجيل الدخول باستخدام حساب Pretendo الخاص بك.\n\nبعد ذلك، ستستخدم أي لعبة يتم تشغيلها من القائمة الرئيسية أو تعمل بنواة Azahar شبكة Pretendo.\n\nإذا كان إدخال القائمة الرئيسية مفقودًا، فستحاول هذه الميزة إعادة إنشائه تلقائيًا.";
@@ -808,7 +808,7 @@
 "ThemeManufacturerOrderTitle" = "ترتيب الشركة المصنعة";
 "ArticBaseHomeMenuFailed" = "يبدو أن تحديث النظام لم يكتمل بنجاح. لا يمكن إنشاء إدخال القائمة الرئيسية. يرجى محاولة نقل البيانات مرة أخرى.";
 "ArticBaseHomeMenuSuccess" = "تم إنشاء إدخال القائمة الرئيسية بنجاح. يمكنك المتابعة بالخطوات التالية.";
-"NandImportHeadsUp" = "إذا كنت تحاول نقل البيانات من جهاز 3DS حقيقي إلى Manic EMU، فمن المستحسن استخدام ميزة Artic Base.";
+"NandImportHeadsUp" = "إذا كنت تحاول نقل البيانات من جهاز 3DS حقيقي إلى RetroBox، فمن المستحسن استخدام ميزة Artic Base.";
 "ContineFilesImport" = "متابعة الاستيراد";
 "OpenPage" = "فتح %@";
 "MappingKeyboardInput" = "تعيين إدخال لوحة المفاتيح";
@@ -830,7 +830,7 @@
 "CoreSettings" = "إعدادات النواة";
 "ShareSaveState" = "تصدير الحفظ الفوري";
 "ImportSaveState" = "استيراد الحفظ الفوري";
-"SaveStateDesc" = "الحفظ الفوري هو لقطة لذاكرة النظام على مستوى المحاكي. يعتمد نجاح التحميل على الجهاز وإصدار النواة المستخدمَين عند إنشائه. قد يفشل التحميل على جهاز أو محاكٍ مختلف أو يسبب مشاكل. استخدمه كنسخة احتياطية، واستورده في الإصدار نفسه من Manic EMU.";
+"SaveStateDesc" = "الحفظ الفوري هو لقطة لذاكرة النظام على مستوى المحاكي. يعتمد نجاح التحميل على الجهاز وإصدار النواة المستخدمَين عند إنشائه. قد يفشل التحميل على جهاز أو محاكٍ مختلف أو يسبب مشاكل. استخدمه كنسخة احتياطية، واستورده في الإصدار نفسه من RetroBox.";
 "SaveStateRemove" = "إزالة الحفظ الفوري";
 "FastForward" = "تسريع";
 "Haptics" = "الاهتزاز";
@@ -858,7 +858,7 @@
 "NotSupportCheatCodes" = "تنسيق كود الغش هذا غير مدعوم.";
 "AddBookMarkSuccess" = "تمت إضافة الإشارة المرجعية. سيتم فتح هذه الصفحة افتراضيًا في المرة القادمة.";
 "SearchCheatCodes" = "البحث عن أكواد غش";
-"JumpThirdPartAlert" = "أنت على وشك فتح مجتمع تابع لجهة خارجية. هذه المواقع لا تديرها Manic EMU. يُرجى الالتزام بشروط الخدمة عند استخدام مواردها.";
+"JumpThirdPartAlert" = "أنت على وشك فتح مجتمع تابع لجهة خارجية. هذه المواقع لا تديرها RetroBox. يُرجى الالتزام بشروط الخدمة عند استخدام مواردها.";
 "GlobalSettingAlert" = "أنت تعدّل الإعدادات العامة. سيؤدي ذلك إلى استبدال إعدادات اللعبة أو المنصة. هل تريد المتابعة؟";
 "GameOptionsSortDesc" = "جميع إجراءات القائمة المتاحة مُدرجة أدناه. المس مع الاستمرار لسحبها إلى مجموعات وإعادة ترتيبها. تتبع قائمة داخل اللعبة هذا التخطيط.";
 "GamePlayShortcut" = "اختصارات اللعبة";
@@ -879,10 +879,10 @@
 "DynamicBackground" = "خلفية ديناميكية";
 "CarouselStyle" = "نمط العرض الدائري";
 "AddDynamicBackground" = "إضافة خلفية ديناميكية";
-"DynamicBackgroundDesc" = "تستخدم الخلفيات الديناميكية في Manic EMU سكربتات ShaderToy بصيغة GLSL. أضف واحدًا بالزر أدناه، أو ضع ملف .glsl في مجلد Manic EMU - Assets.\nلأسباب تتعلق بالأداء، يتم دعم سكربتات Image الفردية فقط. يُرجى ملاحظة أن السكربتات المعقدة قد تسبب استنزاف البطارية أو ارتفاع حرارة الجهاز.";
+"DynamicBackgroundDesc" = "تستخدم الخلفيات الديناميكية في RetroBox سكربتات ShaderToy بصيغة GLSL. أضف واحدًا بالزر أدناه، أو ضع ملف .glsl في مجلد RetroBox - Assets.\nلأسباب تتعلق بالأداء، يتم دعم سكربتات Image الفردية فقط. يُرجى ملاحظة أن السكربتات المعقدة قد تسبب استنزاف البطارية أو ارتفاع حرارة الجهاز.";
 "All" = "الكل";
 "CheckMetadata" = "عرض البيانات الوصفية";
-"MetadataDesc" = "يتضمن Manic EMU بيانات وصفية مدمجة للألعاب. اعرضها أو عدّلها هنا. إذا لم يتطابق ROM الحالي، استخدم البحث في البيانات الوصفية للمطابقة التقريبية.";
+"MetadataDesc" = "يتضمن RetroBox بيانات وصفية مدمجة للألعاب. اعرضها أو عدّلها هنا. إذا لم يتطابق ROM الحالي، استخدم البحث في البيانات الوصفية للمطابقة التقريبية.";
 "Developer" = "المطوّر";
 "Publisher" = "الناشر";
 "ESRBRating" = "تصنيف ESRB";
@@ -895,7 +895,7 @@
 "HideGameRatingIcon" = "إخفاء أيقونة التصنيف";
 "Unknown" = "غير معروف";
 "BoxArt" = "الغلاف";
-"BoxArtDesc" = "صورة الغلاف هي صورة العبوة القياسية للعبة. يستخدمها Manic EMU في معظم العروض.";
+"BoxArtDesc" = "صورة الغلاف هي صورة العبوة القياسية للعبة. يستخدمها RetroBox في معظم العروض.";
 "Icon" = "الأيقونة";
 "IconDesc" = "تُعرض عندما تكون الصورة المربعة مطلوبة، مثل عند فرض نسبة مربعة.";
 "Banner" = "اللافتة";
@@ -984,7 +984,7 @@
 "WiiKeysBinDesc" = "يلزم keys.bin بتنسيق BootMii لتشغيل ألعاب Wii.";
 "WiimoteSideways" = "Wiimote أفقي";
 "DolphinCoreWraning" = "نظرًا لحدود أداء JITless الحالية لنواة dolphin، قد يسخن الجهاز ويتلعثم مع انخفاض الإطارات أثناء المحاكاة، لكن هناك الكثير من الأبطال يعملون بجد خلف الكواليس للتحسين. كل شيء سيتحسن تدريجيًا، أليس كذلك؟";
-"DolphinSaveTips" = "يُرجى استخدام تطبيق الملفات لفتح: Manic EMU - dolphin-emu - User لإدارة ملفات الحفظ بنفسك.";
+"DolphinSaveTips" = "يُرجى استخدام تطبيق الملفات لفتح: RetroBox - dolphin-emu - User لإدارة ملفات الحفظ بنفسك.";
 "AchievementsSubset" = "مجموعة الإنجازات";
 "AchievementsSelectSubset" = "اختيار مجموعة الإنجازات";
 "AchievementsBaseSet" = "المجموعة الأساسية";
@@ -992,13 +992,13 @@
 "AchievementsNoSubset" = "لا توجد مجموعات إنجازات إضافية لهذه اللعبة. يمكنك تفعيل المجموعات الفرعية لهذه اللعبة على retroachievements.org.\n\nتعرض الألعاب التي تم تفعيل Multiset فيها زر \"Subset Configuration\" بجانب منتقي المجموعة. استخدمه لتمكين أو تعطيل أي مجموعة للعبة.";
 "AchievementsMultiSetsGuide" = "هذا يبدّل فقط قائمة الإنجازات المعروضة. تغيير المجموعة المحددة لا يؤثر على كسب الإنجازات من أي مجموعة أثناء اللعب.";
 "GoToSettings" = "الانتقال إلى الإعدادات";
-"SymbianSaveTips" = "تطبيقات Symbian لا تشارك تنسيق حفظ مشتركًا. يُرجى استخدام تطبيق الملفات لفتح: Manic EMU - EKA2L1 لإدارة ملفات الحفظ بنفسك.";
-"DCSaveTips" = "يحفظ Dreamcast تقدم اللعبة على بطاقات ذاكرة VMU. يُرجى استخدام تطبيق الملفات لفتح: Manic EMU - Flycast - dc لإدارة ملفات الحفظ بنفسك.";
-"DoomSaveTips" = "يُرجى استخدام تطبيق الملفات لفتح: Manic EMU - PrBoom - doom لإدارة ملفات الحفظ بنفسك.";
+"SymbianSaveTips" = "تطبيقات Symbian لا تشارك تنسيق حفظ مشتركًا. يُرجى استخدام تطبيق الملفات لفتح: RetroBox - EKA2L1 لإدارة ملفات الحفظ بنفسك.";
+"DCSaveTips" = "يحفظ Dreamcast تقدم اللعبة على بطاقات ذاكرة VMU. يُرجى استخدام تطبيق الملفات لفتح: RetroBox - Flycast - dc لإدارة ملفات الحفظ بنفسك.";
+"DoomSaveTips" = "يُرجى استخدام تطبيق الملفات لفتح: RetroBox - PrBoom - doom لإدارة ملفات الحفظ بنفسك.";
 "ContinuedAlert" = "هل أنت متأكد أنك تريد %@؟ سيتم فقدان أي تقدم غير محفوظ في اللعبة!";
 "BackgroundMusic" = "موسيقى الخلفية";
 "SoundEffects" = "المؤثرات الصوتية";
-"BackgroundMusicDesc" = "أضف مقطعًا بالزر أدناه، أو ضع ملفات .m4a / .aac / .mp3 / .wav في مجلد Manic EMU - Assets.\nسمِّ الملفات كـ عنوان الأغنية(المؤلف).";
+"BackgroundMusicDesc" = "أضف مقطعًا بالزر أدناه، أو ضع ملفات .m4a / .aac / .mp3 / .wav في مجلد RetroBox - Assets.\nسمِّ الملفات كـ عنوان الأغنية(المؤلف).";
 "AddBackgroundMusic" = "إضافة موسيقى خلفية";
 "CoverScraping" = "جلب الأغلفة";
 "CoverScrapingDesc" = "جلب الأغلفة والأيقونات واللافتات تلقائيًا من SteamGridDB.";
@@ -1019,7 +1019,7 @@
 "CoverScrapingStat" = "%@: تم تحديث %d، تم تخطي %d، فشل %d";
 "FetchGamesFromARMSX2" = "استيراد الألعاب من ARMSX2";
 "CPUEmulationMethod" = "طريقة محاكاة CPU";
-"DolphinCPUDesc" = "عندما لا يتوفر JIT، تعمل النواة في وضع المفسّر.\nCached Interpreter: المفسّر الرسمي. وهو أكثر دقة، لكنه يتطلب أداءً أعلى.\nManic Interpreter: مفسّر Manic EMU. التحسينات الجريئة تجعله أسرع، لكنها قد تنتج المزيد من الأخطاء.";
+"DolphinCPUDesc" = "عندما لا يتوفر JIT، تعمل النواة في وضع المفسّر.\nCached Interpreter: المفسّر الرسمي. وهو أكثر دقة، لكنه يتطلب أداءً أعلى.\nManic Interpreter: مفسّر RetroBox. التحسينات الجريئة تجعله أسرع، لكنها قد تنتج المزيد من الأخطاء.";
 
 "EnableJITSuccess" = "تم تمكين JIT بنجاح";
 "JitMethod" = "طريقة JIT";
@@ -1028,7 +1028,7 @@
 "JitActiveDebugger" = "مصحح الأخطاء النشط";
 "JitDebuggerNotAttached" = "غير مرفق";
 "JitExternalDebuggerAttached" = "يوجد مصحح أخطاء خارجي مرفق بالفعل. أغلق مصحح الأخطاء الخارجي أولاً، ثم أعد محاولة المضمّن.";
-"JitMethodExternalInfo" = "يفتح StikDebug لإرفاقه بهذا التطبيق. بعد ذلك يعيد StikDebug تشغيل Manic EMU مع تمكين JIT.";
+"JitMethodExternalInfo" = "يفتح StikDebug لإرفاقه بهذا التطبيق. بعد ذلك يعيد StikDebug تشغيل RetroBox مع تمكين JIT.";
 "JitMethodBuiltInInfo" = "استخدام مصحح الأخطاء المضمّن:\n1. أنشئ ملف اقتران عن بُعد باستخدام idevice_pair (ملفات lockdown ستفشل) ثم استورده.\n2. (اختياري) على iOS 26.0 أو أحدث وعلى iPhone 12 (A14) أو أحدث، تحتاج أيضًا إلى LocalDevVPN لشبكة التصحيح. وصّل LocalDevVPN، ثم انضم إلى شبكة Wi-Fi قريبة، أو استخدم: خلوي → VPN → وضع الطيران.\n3. فعّل JIT.\n\nلإعادة تعيين الاتصال: أنشئ ملف اقتران عن بُعد جديدًا واستورده مرة أخرى. إذا استمر الفشل، أعد تشغيل الجهاز.";
 "JitPairingNotImported" = "غير مستورد";
 "JitImportPairingFile" = "استيراد ملف الاقتران";
@@ -1147,7 +1147,7 @@
 "LeaderboardSubmittedValue" = "نتيجتك: %@";
 "TVFeatureUnavailable" = "هذه الميزة غير متاحة على Apple TV.";
 "TVScanToOpen" = "امسح باستخدام iPhone أو iPad لفتح هذه الصفحة.";
-"TVModeSelectWelcome" = "مرحبًا بك في Manic EMU";
+"TVModeSelectWelcome" = "مرحبًا بك في RetroBox";
 "TVModeSelectTitle" = "اختر مكان المكتبة";
 "TVModeReselectHint" = "يمكنك تغيير هذا لاحقًا في الإعدادات.";
 "TVModeTransferTitle" = "iPhone / iPad";
@@ -1167,16 +1167,16 @@
 "TVRecoverPartialTitle" = "لا يمكن استعادة بعض الألعاب";
 "TVRecoverPartialDetail" = "هذه الألعاب ليس لها مصدر متاح وتحتاج إلى الاستيراد مرة أخرى:\n%@";
 "TVTransferPairTitle" = "الاتصال بـ iPhone أو iPad";
-"TVTransferPairGuide" = "على iPhone أو iPad، افتح Manic EMU › الإعدادات › Apple TV. اختر ذلك الجهاز أدناه، ثم أدخل الرمز الظاهر على iPhone أو iPad.";
+"TVTransferPairGuide" = "على iPhone أو iPad، افتح RetroBox › الإعدادات › Apple TV. اختر ذلك الجهاز أدناه، ثم أدخل الرمز الظاهر على iPhone أو iPad.";
 "TVTransferPairedHosts" = "الأجهزة المقترنة";
 "TVTransferNearbyHosts" = "الأجهزة القريبة";
 "TVTransferSearching" = "جارٍ البحث…";
 "TVTransferForgetHost" = "تجاهل";
 "TVTransferForgetConfirm" = "تجاهل هذا الجهاز؟ ستحتاج إلى الاقتران مرة أخرى برمز جديد.";
-"TVTransferCodeStepOpen" = "افتح Manic EMU على iPhone أو iPad";
+"TVTransferCodeStepOpen" = "افتح RetroBox على iPhone أو iPad";
 "TVTransferCodeStepSettings" = "انتقل إلى الإعدادات › Apple TV";
 "TVTransferCodeStepEnter" = "اختر Apple TV هذا وأدخل الرمز";
-"TVTransferErrorUnreachable" = "يتعذر الوصول إلى الجهاز. تأكد من أن Manic EMU مفتوح عليه وأنهما على الشبكة نفسها.";
+"TVTransferErrorUnreachable" = "يتعذر الوصول إلى الجهاز. تأكد من أن RetroBox مفتوح عليه وأنهما على الشبكة نفسها.";
 "TVTransferErrorVersion" = "عدم تطابق الإصدار (iPhone أو iPad %1$@، Apple TV %2$@). حدّث كلا التطبيقين إلى الإصدار نفسه.";
 "TVTransferErrorWrongCode" = "الرمز غير صحيح. تحقق من الرمز على iPhone أو iPad وحاول مرة أخرى.";
 "TVTransferErrorServer" = "تعذر على الجهاز إكمال الطلب. حاول مرة أخرى.";
@@ -1256,12 +1256,12 @@
 "ICloudSyncWaitingNetwork" = "في انتظار الشبكة";
 "ICloudSyncAccountUnavailable" = "حساب iCloud غير متاح";
 "ICloudSyncZoneDeletedTitle" = "حُذفت بيانات iCloud";
-"ICloudSyncZoneDeletedDetail" = "حُذفت بيانات Manic EMU في iCloud، ربما من إعدادات iCloud. توقفت المزامنة. ارفع ملفات هذا الجهاز إلى iCloud مرة أخرى، أو أوقف مزامنة iCloud.";
+"ICloudSyncZoneDeletedDetail" = "حُذفت بيانات RetroBox في iCloud، ربما من إعدادات iCloud. توقفت المزامنة. ارفع ملفات هذا الجهاز إلى iCloud مرة أخرى، أو أوقف مزامنة iCloud.";
 "ICloudSyncZoneDeletedReupload" = "رفع مرة أخرى";
 "ICloudSyncZoneDeletedTurnOff" = "إيقاف المزامنة";
-"ICloudSyncNeedsAppUpdate" = "بعض الملفات تحتاج إلى إصدار أحدث من Manic EMU";
+"ICloudSyncNeedsAppUpdate" = "بعض الملفات تحتاج إلى إصدار أحدث من RetroBox";
 "ICloudFileManager" = "ملفات iCloud";
-"iCloudDisableDetail" = "شغّل iCloud لتطبيق Manic EMU من الإعدادات > [اسمك] > iCloud.";
+"iCloudDisableDetail" = "شغّل iCloud لتطبيق RetroBox من الإعدادات > [اسمك] > iCloud.";
 "ICloudROMSyncDesc" = "مزامنة ROM قيد التشغيل افتراضيًا. إيقافها يوقف الرفع لاحقًا. يمكنك اختيار إزالة النسخ الموجودة من iCloud. تبقى الملفات المحلية على هذا الجهاز.";
 "ICloudROMRemoveDriveTitle" = "إزالة من iCloud؟";
 "ICloudROMRemoveDriveDetail" = "يحذف هذا نسخة iCloud فقط لتفريغ المساحة. يبقى ROM على هذا الجهاز. تحتفظ الأجهزة الأخرى التي نزلته بنسخها المحلية.";
@@ -1280,7 +1280,7 @@
 "PS2ViewNotReady" = "شاشة اللعبة غير جاهزة.";
 "Ps2CheatDownloadNotPnach" = "الملف الذي تم تنزيله ليس ملف .pnach.";
 "Ps2CheatEmptyDetail" = "استورد ملف .pnach. يصبح كل قسم بين قوسين كود غش واحدًا.";
-"PS2SaveTips" = "يُرجى استخدام تطبيق الملفات لفتح: Manic EMU - PCSX2 - memcards لإدارة ملفات الحفظ بنفسك.";
+"PS2SaveTips" = "يُرجى استخدام تطبيق الملفات لفتح: RetroBox - PCSX2 - memcards لإدارة ملفات الحفظ بنفسك.";
 "PSVEnterZRIF" = "إدخال zRIF";
 "PSVUploadLicense" = "استيراد work.bin أو .rif";
 "PSVEncryptionTitle" = "حزمة مشفرة";

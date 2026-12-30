@@ -1,4 +1,4 @@
-# Retrobox — Erledigte Bugs
+# RetroBox — Erledigte Bugs
 
 > **Inhalt:** Vollständige Einträge erledigter Bugs aus [`bugs.md`](./bugs.md), mit Fehlerbild, Ursache, Fix und Regressionstest. Wird nicht mehr inhaltlich gepflegt. Nicht Teil der Standardlektüre.
 

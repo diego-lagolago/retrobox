@@ -21613,7 +21613,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ManicEmuTV/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Manic EMU";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroBox";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
@@ -21651,7 +21651,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ManicEmuTV/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Manic EMU";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroBox";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
@@ -21689,7 +21689,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ManicEmuTV/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Manic EMU";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroBox";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
@@ -22487,7 +22487,7 @@
 					"$(inherited)",
 					"\"$(PROJECT_DIR)/ManicEmu Watch App/mgba.framework/Headers\"",
 				);
-				INFOPLIST_KEY_CFBundleDisplayName = "Manic EMU";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroBox";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.aoshuang.manicemu;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
@@ -22541,7 +22541,7 @@
 					"$(inherited)",
 					"\"$(PROJECT_DIR)/ManicEmu Watch App/mgba.framework/Headers\"",
 				);
-				INFOPLIST_KEY_CFBundleDisplayName = "Manic EMU";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroBox";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.aoshuang.manicemu;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
@@ -22594,7 +22594,7 @@
 					"$(inherited)",
 					"\"$(PROJECT_DIR)/ManicEmu Watch App/mgba.framework/Headers\"",
 				);
-				INFOPLIST_KEY_CFBundleDisplayName = "Manic EMU";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroBox";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.aoshuang.manicemu;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
@@ -22787,7 +22787,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ManicEmuTV/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Manic EMU";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroBox";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
@@ -22825,7 +22825,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ManicEmuTV/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Manic EMU";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroBox";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
@@ -22863,7 +22863,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ManicEmuTV/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Manic EMU";
+				INFOPLIST_KEY_CFBundleDisplayName = "RetroBox";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;

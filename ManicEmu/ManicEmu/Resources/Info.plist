@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Manic EMU</string>
+	<string>RetroBox</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -502,7 +502,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU Controller Skin</string>
+			<string>RetroBox Controller Skin</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -514,7 +514,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU Game Save</string>
+			<string>RetroBox Game Save</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -526,7 +526,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU Zip</string>
+			<string>RetroBox Zip</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -539,7 +539,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU BIOS</string>
+			<string>RetroBox BIOS</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -551,7 +551,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU Config</string>
+			<string>RetroBox Config</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -610,7 +610,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>Manic EMU</string>
+			<string>RetroBox</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>manicemu</string>
@@ -689,7 +689,7 @@
 		</dict>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Manic EMU requires the use of Bluetooth functionality to enable communication features for certain games.</string>
+	<string>RetroBox requires the use of Bluetooth functionality to enable communication features for certain games.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_manicemu._tcp</string>
@@ -697,15 +697,15 @@
 		<string>_ra_netplay._tcp</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Camera access required to capture photos for custom game covers in Manic EMU</string>
+	<string>Camera access required to capture photos for custom game covers in RetroBox</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Manic EMU uses your local network to connect your iPhone, iPad and Apple TV, reach network shares, and find other players for online games.</string>
+	<string>RetroBox uses your local network to connect your iPhone, iPad and Apple TV, reach network shares, and find other players for online games.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Microphone access required for full Nintendo DS game functionality in Manic EMU</string>
+	<string>Microphone access required for full Nintendo DS game functionality in RetroBox</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Manic EMU requires photo library access to save game screenshots and create custom game covers</string>
+	<string>RetroBox requires photo library access to save game screenshots and create custom game covers</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Manic EMU requires photo library access to save screenshots and select images for game covers</string>
+	<string>RetroBox requires photo library access to save screenshots and select images for game covers</string>
 	<key>NSUbiquitousContainers</key>
 	<dict>
 		<key>iCloud.com.aoshuang.manicemu</key>
@@ -713,7 +713,7 @@
 			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
 			<true/>
 			<key>NSUbiquitousContainerName</key>
-			<string>Manic EMU</string>
+			<string>RetroBox</string>
 			<key>NSUbiquitousContainerSupportedFolderLevels</key>
 			<string>Any</string>
 		</dict>
@@ -1810,7 +1810,7 @@
 				<string>public.content</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Manic EMU Controller Skin</string>
+			<string>RetroBox Controller Skin</string>
 			<key>UTTypeIconFiles</key>
 			<array>
 				<string>file_icon.png</string>
@@ -1835,7 +1835,7 @@
 				<string>public.content</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Manic EMU Game Save</string>
+			<string>RetroBox Game Save</string>
 			<key>UTTypeIconFiles</key>
 			<array>
 				<string>file_icon.png</string>
@@ -1866,7 +1866,7 @@
 				<string>public.archive</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Manic EMU Game Save</string>
+			<string>RetroBox Game Save</string>
 			<key>UTTypeIdentifier</key>
 			<string>public.aoshuang.zip</string>
 			<key>UTTypeTagSpecification</key>
@@ -1886,7 +1886,7 @@
 				<string>public.content</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Manic EMU BIN</string>
+			<string>RetroBox BIN</string>
 			<key>UTTypeIconFiles</key>
 			<array>
 				<string>file_icon.png</string>
@@ -1923,7 +1923,7 @@
 				<string>public.content</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Manic EMU Config</string>
+			<string>RetroBox Config</string>
 			<key>UTTypeIconFiles</key>
 			<array>
 				<string>file_icon.png</string>

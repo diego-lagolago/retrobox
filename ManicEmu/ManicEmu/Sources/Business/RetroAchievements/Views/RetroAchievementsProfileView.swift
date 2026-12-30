@@ -81,7 +81,7 @@ class RetroAchievementsProfileView: BaseView {
         
         private let usernameLabel: UILabel = {
             let view = UILabel()
-            view.text = "Manic EMU"
+            view.text = "RetroBox"
             view.font = R.Font.LargeTitle(emphasis: true)
             view.textColor = R.Color.LabelPrimary
             return view

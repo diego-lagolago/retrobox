@@ -1,4 +1,4 @@
-# Retrobox — Features
+# RetroBox — Features
 
 > **Inhalt:** Was die App heute kann. Offene Arbeit: [`roadmap.md`](./roadmap.md). Zusammenhänge im System: [`architecture.md`](./architecture.md). Bedienung für Anwender: [`documentation.md`](../documentation.md). Regeln: [`standards/`](./standards/).
 >
@@ -6,7 +6,7 @@
 
 ## Überblick
 
-Emulator für viele klassische Systeme auf iPhone, iPad und Apple TV, Fork von Manic EMU. Gegenüber dem Original gilt bei AirPlay ohne Vollbildmodus die Skin-Anordnung des Geräts, auch bei DS und 3DS.
+Emulator für viele klassische Systeme auf iPhone, iPad und Apple TV, Fork von Manic EMU. Die App heißt RetroBox. Gegenüber dem Original gilt bei AirPlay ohne Vollbildmodus die Skin-Anordnung des Geräts, auch bei DS und 3DS.
 
 ## Funktionen aus Manic EMU
 
@@ -29,6 +29,7 @@ Emulator für viele klassische Systeme auf iPhone, iPad und Apple TV, Fork von M
 ## Eigene Funktionen
 
 - **AirPlay ohne Vollbildmodus:** Der Fernseher spiegelt das Gerät einschließlich Skin und Tasten. Bei DS und 3DS sind beide Bildschirme auf beiden Geräten sichtbar.
+- **Name und Standard-Icon:** Die App heißt RetroBox. Das Standard-Icon, der Startbildschirm, die Wortmarke in der Navigation und die Dateisymbole zeigen eine Cartridge. Die wählbaren Alternativ-Icons des Originals bleiben.
 
 ## Bewusste Grenzen
 

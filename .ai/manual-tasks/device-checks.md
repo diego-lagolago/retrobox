@@ -28,3 +28,15 @@ Umgesetzt, am Gerät ungeprüft. Jeder Schritt: Bild am richtigen Ort, kein Bild
 6. Schalter „AirPlay-Vollbildmodus“ unter Einstellungen → Erweitert setzen, danach Spiel starten, AirPlay verbunden: einmal mit Schalter an, einmal aus. Jeweils richtiger Ort. Das Spiel verdeckt die Einstellungen; Umschalten bei laufendem Spiel ist in `ManicEmuDebug` über die Oberfläche nicht möglich. Den Observer prüft T-003 am Code. Erscheint die Mitgliedschafts-Nachfrage und setzt den Schalter auf an, folgt der Bildort.
 7. Spiel läuft, AirPlay verbunden, einmal mit Vollbildmodus an, einmal aus. App in den Hintergrund, zurück. Bild am richtigen Ort.
 8. Schritte 1 bis 4 und 6 mit dem System mit einem Bildschirm wiederholen.
+
+## 6.1 App heißt RetroBox und zeigt das Cartridge-Icon
+
+Umgesetzt, am Gerät ungeprüft. Schema `ManicEmuDebug`. Nach dem Bauen die App neu installieren, sonst bleibt der alte Homescreen-Name stehen.
+
+1. iPhone oder iPad: Homescreen und App-Umschalter zeigen RetroBox und das Cartridge-Icon.
+2. Einen Berechtigungsdialog auslösen, z. B. Fotos oder lokales Netzwerk: Der Text nennt RetroBox.
+3. Startbildschirm und die Wortmarke in Spiele und Import zeigen RetroBox und die Cartridge, nicht MANIC EMU.
+4. Einstellungen → Teilen bzw. ein Hinweis mit dem App-Namen: überall RetroBox, nicht Manic EMU. In der Dateien-App heißt der Ordner RetroBox. Eine zugehörige Datei zeigt das Cartridge-Symbol.
+5. Apple TV: Homescreen, Icon, Startbildschirm und Top Shelf zeigen RetroBox und die Cartridge.
+6. Apple Watch, falls gebaut: Name RetroBox und Cartridge-Icon.
+7. Einstellungen → Icon: Das Standard-Icon ist die Cartridge. Die übrigen wählbaren Icons dürfen noch das alte Motiv zeigen.

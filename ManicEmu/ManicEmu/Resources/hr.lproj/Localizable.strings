@@ -75,7 +75,7 @@
 "ImportServiceListPasteTitle" = "Čitanje međuspremnika";
 "ImportServiceListPasteDetail" = "Podržava kopiranje datoteka iz macOS-a i aplikacije Datoteke";
 "ImportTopHintTitle" = "Priča puna snova i avantura počinje ovdje!";
-"ImportDragAndDropTips" = "Povucite i ispustite datoteke na bilo koji Manic EMU ekran za prijenos";
+"ImportDragAndDropTips" = "Povucite i ispustite datoteke na bilo koji RetroBox ekran za prijenos";
 "ImportChannelTips" = "Za pomoć, pridružite se %@";
 "ToastConnectCloudDriveSuccess" = "Povezivanje s %@ uspješno";
 "AlertImportFilesSuccess" = "Uvoz resursa uspješan";
@@ -106,7 +106,7 @@
 "TimeDurationHourFormat" = "%d sati";
 "TimeDurationMinuteFormat" = "%d minuta";
 "FatalErrorTitle" = "Kritična greška";
-"FatalErrorDesc" = "Učitavanje sustavnih resursa nije uspjelo, Manic EMU može imati ozbiljne nedostatke u radu";
+"FatalErrorDesc" = "Učitavanje sustavnih resursa nije uspjelo, RetroBox može imati ozbiljne nedostatke u radu";
 "AirPlayDesc" = "Krenite u avanturu odmah!";
 "ToastSuccess" = "Spremanje uspješno";
 "ToastFailed" = "Spremanje nije uspjelo";
@@ -182,7 +182,7 @@
 "iCloudTitle" = "iCloud sinkronizacija";
 "QATitle" = "Često postavljana pitanja";
 "FeedbackTitle" = "Povratne informacije";
-"ShareAppTitle" = "Podijeli «Manic EMU» s prijateljima";
+"ShareAppTitle" = "Podijeli «RetroBox» s prijateljima";
 "JoinQQTitle" = "Pridruži se QQ kanalu";
 "JoinTelegramTitle" = "Pridruži se Telegramu";
 "ClearCacheTitle" = "Očisti predmemoriju";
@@ -202,7 +202,7 @@
 "SendEmailSuccess" = "Email uspješno poslan";
 "SendEmailFailed" = "Slanje emaila nije uspjelo %@";
 "iCloudTipsTitle" = "Uključivanje iCloud sinkronizacije";
-"iCloudTipsDetail" = "Omogućivanjem iCloud sinkronizacije možete sinkronizirati sve sadržaje Manic EMU-a na uređajima s istim Apple ID-om. Nakon uključivanja sinkronizacije, svi vaši podaci će biti učitani u iCloud, što će zauzeti prostor na vašem iCloud računu. Ako nemate dovoljno prostora, sinkronizacija neće uspjeti! Nakon sinkronizacije, vaši podaci će biti pohranjeni u oblaku, pa možda nećete moći igrati dok se podaci ne preuzmu!";
+"iCloudTipsDetail" = "Omogućivanjem iCloud sinkronizacije možete sinkronizirati sve sadržaje RetroBox-a na uređajima s istim Apple ID-om. Nakon uključivanja sinkronizacije, svi vaši podaci će biti učitani u iCloud, što će zauzeti prostor na vašem iCloud računu. Ako nemate dovoljno prostora, sinkronizacija neće uspjeti! Nakon sinkronizacije, vaši podaci će biti pohranjeni u oblaku, pa možda nećete moći igrati dok se podaci ne preuzmu!";
 "iCloudConfirm" = "Nastavi s uključivanjem";
 
 //Play
@@ -313,7 +313,7 @@
 "AnnualMemberTitle" = "Super godišnja članarina";
 "MonthlyMemberTitle" = "Mjesečna avantura";
 "ForeverMemberTitle" = "Trajna članarina";
-"PurchaseVerifiedFailed" = "Potvrda kupnje nije uspjela, provjerite mrežnu vezu i ponovno pokrenite Manic EMU";
+"PurchaseVerifiedFailed" = "Potvrda kupnje nije uspjela, provjerite mrežnu vezu i ponovno pokrenite RetroBox";
 "PurchaseCancel" = "Vaša kupnja je otkazana";
 "PurchasePending" = "Vaša kupnja je na čekanju";
 "PurchaseUnknown" = "Nepoznat status kupnje";
@@ -333,24 +333,24 @@
 "Hi" = "Bok,";
 
 //Permission
-"PrePermissionPhotoTitle" = "Dopustiti Manic EMU pristup vašem fotoalbumu?";
+"PrePermissionPhotoTitle" = "Dopustiti RetroBox pristup vašem fotoalbumu?";
 "PrePermissionPhotoMessage" = "Dozvola za pristup omogućuje spremanje snimki igre u fotoalbum i odabir slika iz albuma kao naslovnica igre";
 "PrePermissionPhotoCancel" = "Ne sada";
 "PrePermissionPhotoConfirm" = "Dopusti";
-"DeniedPermissionPhotoTitle" = "Manic EMU ne može pristupiti vašem fotoalbumu!";
-"DeniedPermissionPhotoMessage" = "Za spremanje snimki igre potrebno je dopustiti Manic EMU pristup fotoalbumu";
+"DeniedPermissionPhotoTitle" = "RetroBox ne može pristupiti vašem fotoalbumu!";
+"DeniedPermissionPhotoMessage" = "Za spremanje snimki igre potrebno je dopustiti RetroBox pristup fotoalbumu";
 "DeniedPermissionPhotoCancel" = "Ne";
 "DeniedPermissionPhotoConfirm" = "Idi na dopuštenja";
-"PrePermissionCameraTitle" = "Dopustiti Manic EMU pristup vašoj kameri?";
+"PrePermissionCameraTitle" = "Dopustiti RetroBox pristup vašoj kameri?";
 "PrePermissionCameraMessage" = "Dozvola za pristup omogućuje korištenje kamere za snimanje naslovnica igara";
 "PrePermissionCameraCancel" = "Ne sada";
 "PrePermissionCameraConfirm" = "Dopusti";
-"DeniedPermissionCameraTitle" = "Manic EMU ne može pristupiti vašoj kameri!";
-"DeniedPermissionCameraMessage" = "Potrebno je dopustiti Manic EMU pristup kameri za snimanje naslovnica igara!";
+"DeniedPermissionCameraTitle" = "RetroBox ne može pristupiti vašoj kameri!";
+"DeniedPermissionCameraMessage" = "Potrebno je dopustiti RetroBox pristup kameri za snimanje naslovnica igara!";
 "DeniedPermissionCameraCancel" = "Ne";
 "DeniedPermissionCameraConfirm" = "Idi na dopuštenja";
-"DeniedPermissionMicTitle" = "Manic EMU ne može koristiti vaš mikrofon";
-"DeniedPermissionMicMessage" = "Potrebno je dopustiti Manic EMU pristup mikrofonu, inače neke DS igre možda neće raditi ispravno!";
+"DeniedPermissionMicTitle" = "RetroBox ne može koristiti vaš mikrofon";
+"DeniedPermissionMicMessage" = "Potrebno je dopustiti RetroBox pristup mikrofonu, inače neke DS igre možda neće raditi ispravno!";
 "DeniedPermissionMicCancel" = "Ne";
 "DeniedPermissionMicConfirm" = "Idi na dopuštenja";
 
@@ -464,12 +464,12 @@
 "ReadConfigFileFailed" = "Ne mogu pročitati konfiguracijsku datoteku";
 "SwitchEmulationCore" = "Promijeni Jezgru";
 "SwitchEmulationCoreDetail" = "Promijeni jezgru emulacije za %@\nPromjena jezgre će učiniti pohrane iz prethodne jezgre nečitljivima. Za pristup vratite se izvornoj jezgri";
-"NewSkinDesc" = "Manic EMU podržava skinove u formatima .manicskin i .deltaskin .gammaskin. Napomena: Uvezeni skin mora odgovarati trenutnoj platformi, inače se neće pojaviti na popisu.\nTakođer pružamo pristup zajednicama skinova trećih strana. One nisu službeno povezane s Manic EMU. Prilikom preuzimanja strogo se pridržavajte uvjeta usluge svake web stranice";
+"NewSkinDesc" = "RetroBox podržava skinove u formatima .manicskin i .deltaskin .gammaskin. Napomena: Uvezeni skin mora odgovarati trenutnoj platformi, inače se neće pojaviti na popisu.\nTakođer pružamo pristup zajednicama skinova trećih strana. One nisu službeno povezane s RetroBox. Prilikom preuzimanja strogo se pridržavajte uvjeta usluge svake web stranice";
 "VisitSite" = "Posjeti %@";
 "OpenFile" = "Otvori Datoteku";
 "WebViewDownloadBegin" = "Preuzimanje je započelo";
 "RespectSilentMode" = "Poštuj Tihi Način";
-"RespectSilentModeDesc" = "Kada je uključeno, Manic EMU će reproducirati zvuk samo izvan tihog načina";
+"RespectSilentModeDesc" = "Kada je uključeno, RetroBox će reproducirati zvuk samo izvan tihog načina";
 "SimulateBlowingTitle" = "Simuliraj Puhanje";
 "PaletteTitle" = "Paleta";
 "SkinResetForAll" = "Resetiraj Sve Skinove Platforme";
@@ -583,8 +583,8 @@
 "Ascending" = "Uzlazno";
 "Descending" = "Silazno";
 "JumpTips" = "Otvara se stranica treće strane";
-"ThirdPartGameInfoTips" = "Informacije o igri pružaju treće strane. Koristi vlastitu prosudbu i slijedi pravila platforme. Ako Manic EMU ne pronađe igru, upotrijebi pretraživanje za ručno pronalaženje.";
-"NotSupportHardcore" = "Hardcore način je onemogućen za ovu igru. Možda Manic EMU nije ovlašten od strane RetroAchievements, ili igra jednostavno ne podržava hardcore način.";
+"ThirdPartGameInfoTips" = "Informacije o igri pružaju treće strane. Koristi vlastitu prosudbu i slijedi pravila platforme. Ako RetroBox ne pronađe igru, upotrijebi pretraživanje za ručno pronalaženje.";
+"NotSupportHardcore" = "Hardcore način je onemogućen za ovu igru. Možda RetroBox nije ovlašten od strane RetroAchievements, ili igra jednostavno ne podržava hardcore način.";
 "FilesImporterErrorBadCue" = "Uvoz %@ nije uspio. datoteka može biti nevažeća ili nije UTF-8 kodirana. Provjeri format.";
 "Leaderboard" = "Ljestvica";
 "LeaderboardStart" = "Početak ljestvice: ";
@@ -641,7 +641,7 @@
 "GameListBackgroundUpload" = "Učitaj";
 "GameplayManuals" = "Priručnici za igre";
 "GameplayManualsNoExists" = "Nema dostupnog priručnika za ovu igru.";
-"GameplayManualsDesc" = "Za dodavanje priručnika, postavite svoju PDF datoteku u aplikaciju Manic EMU. Za uklanjanje, idite na Datoteke > Manic EMU > Priručnici i izbrišite datoteku.";
+"GameplayManualsDesc" = "Za dodavanje priručnika, postavite svoju PDF datoteku u aplikaciju RetroBox. Za uklanjanje, idite na Datoteke > RetroBox > Priručnici i izbrišite datoteku.";
 "CleanUnsupportSkins" = "Očisti nepodržane skinove";
 "NotFoundUnsupportSkins" = "Nema pronađenih nepodržanih skinova.";
 "UnsupportSkinsDesc" = "Sljedeći skinovi nisu podržani na ovom uređaju:\n%@Napomena: Uklanjanje će također izbrisati ove skinove s drugih uređaja sinkroniziranih putem iClouda.";
@@ -720,7 +720,7 @@
 "Shaders" = "Shaderi";
 "DownloadRetroArchShaders" = "Želite li preuzeti shadere s RetroArcha? Po završetku, RetroArchova kategorija shadera će se automatski osvježiti. Ovaj proces možete prekinuti u bilo kojem trenutku u upravitelju preuzimanja.";
 "RetroArchShaderUnzipFailed" = "Nije moguće raspakirati %@. Datoteka je možda oštećena tijekom preuzimanja. Pokušajte je ponovno preuzeti.";
-"ImportShader" = "Stavite datoteke shadera u mapu ‘Manic EMU-Shaders’, zatim ponovno otvorite ovu stranicu da biste osvježili i učitali shadere.";
+"ImportShader" = "Stavite datoteke shadera u mapu ‘RetroBox-Shaders’, zatim ponovno otvorite ovu stranicu da biste osvježili i učitali shadere.";
 "CustomShaderDesc" = "Kreirajte prilagođene shadere uređivanjem postojećih.";
 "AppendShadersTitle" = "Dodaj shadere";
 "AppendShadersDetail" = "Dodajte shadere na početak ili kraj trenutnog sloga";
@@ -794,7 +794,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "Width" = "Širina";
 "Height" = "Visina";
 "ScreenSize" = "Veličina zaslona";
-"J2MESettingsTips" = "Zbog razlika u JAR standardima, Manic EMU možda neće uvijek otkriti ispravnu razlučivost ili orijentaciju zaslona. Za najbolje rezultate prikaza, možete ih konfigurirati ručno.";
+"J2MESettingsTips" = "Zbog razlika u JAR standardima, RetroBox možda neće uvijek otkriti ispravnu razlučivost ili orijentaciju zaslona. Za najbolje rezultate prikaza, možete ih konfigurirati ručno.";
 "J2MEScreenChange" = "Postavke J2ME zaslona su spremljene. Za trenutnu primjenu promjena, igra se mora resetirati. Svaki nespremljeni napredak može biti izgubljen. Resetirati sada?";
 "Later" = "Kasnije";
 "ResetImmediately" = "Resetiraj sada";
@@ -802,17 +802,17 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "ZipHandlerTitle" = "Rukovanje ZIP datotekama";
 "ZipHandlerDetail" = "Neke platforme (poput DOS-a i Arkade) mogu učitavati ROM izravno iz .zip datoteka. Za druge platforme, ROM unutar .zip-a mora se izdvojiti prije uvoza.\n\nOdabrane datoteke bit će izdvojene i uveze pojedinačno, dok će neodabrane datoteke biti uvezene kao jedna ZIP ROM.";
 "InsertDisc" = "Umetni disk";
-"InsertDiscAlert" = "Disk možete umetnuti odabirom druge igre s iste platforme u svojoj biblioteci ili odabirom datoteke diska iz Datoteka. Zbog ograničenja iOS datotečnog sustava, datoteke diska odabrane iz Datoteka bit će kopirane u predmemoriju Manic EMU-a.";
+"InsertDiscAlert" = "Disk možete umetnuti odabirom druge igre s iste platforme u svojoj biblioteci ili odabirom datoteke diska iz Datoteka. Zbog ograničenja iOS datotečnog sustava, datoteke diska odabrane iz Datoteka bit će kopirane u predmemoriju RetroBox-a.";
 "InsertDiscFailed" = "Umetanje diska nije uspjelo";
 "GenerateHomeMenu" = "Stvori početni izbornik";
 "SkinSoundEffects" = "Zvučni efekti kože";
 "Pretendo" = "Pretendo mreža";
 "BadIpAddress" = "Neispravna IP adresa. Pokušajte ponovno.";
 "ArticBaseSettings" = "Postavke Artic Basea";
-"ArticBaseDesc" = "Artic Base, koji je razvio tim Azahar, omogućuje prijenos podataka jedinstvenih za pravi 3DS uređaj u Manic EMU. Ovi podaci potrebni su za omogućavanje mrežnih značajki.\n\nSlijedite korake u nastavku za dovršetak prijenosa:\n1. Instalirajte %@ na svoj 3DS i pokrenite uslugu.\n2. Provjerite jesu li Manic EMU i vaš 3DS povezani na istu mrežu.\n3. Unesite IP adresu prikazanu na zaslonu vašeg 3DS-a ispod.\n4. Dodirnite \"Započni prijenos\" i dovršite ažuriranje sustava.\n\nNakon dovršetka ovih koraka, pojavit ć se unos Početnog izbornika u vašoj biblioteci.";
-"ArticBaseHeadsUp" = "Uvoz podataka sa stvarnog uređaja prepisat će postojeće 3DS podatke u Manic EMU-u i može uzrokovati neočekivane probleme. Ako imate važne spremljene podatke, preporučuje se sigurnosno kopiranje direktorija Manic EMU - 3DS prije nastavka.";
+"ArticBaseDesc" = "Artic Base, koji je razvio tim Azahar, omogućuje prijenos podataka jedinstvenih za pravi 3DS uređaj u RetroBox. Ovi podaci potrebni su za omogućavanje mrežnih značajki.\n\nSlijedite korake u nastavku za dovršetak prijenosa:\n1. Instalirajte %@ na svoj 3DS i pokrenite uslugu.\n2. Provjerite jesu li RetroBox i vaš 3DS povezani na istu mrežu.\n3. Unesite IP adresu prikazanu na zaslonu vašeg 3DS-a ispod.\n4. Dodirnite \"Započni prijenos\" i dovršite ažuriranje sustava.\n\nNakon dovršetka ovih koraka, pojavit ć se unos Početnog izbornika u vašoj biblioteci.";
+"ArticBaseHeadsUp" = "Uvoz podataka sa stvarnog uređaja prepisat će postojeće 3DS podatke u RetroBox-u i može uzrokovati neočekivane probleme. Ako imate važne spremljene podatke, preporučuje se sigurnosno kopiranje direktorija RetroBox - 3DS prije nastavka.";
 "StartTransfer" = "Započni prijenos";
-"PretendoNimbusDesc" = "Pretendo je besplatna zamjena otvorenog koda za online usluge Nintendo 3DS-a, koja omogućuje nastavak online igranja čak i nakon gašenja službenih poslužitelja.\n\nPomoću alata Nimbus možete jednostavno prebaciti svoju mrežu na Pretendo. Kada bude dostupno, dodirnite \"Instaliraj Nimbus\" i Manic EMU će ga automatski instalirati u Početni izbornik.";
+"PretendoNimbusDesc" = "Pretendo je besplatna zamjena otvorenog koda za online usluge Nintendo 3DS-a, koja omogućuje nastavak online igranja čak i nakon gašenja službenih poslužitelja.\n\nPomoću alata Nimbus možete jednostavno prebaciti svoju mrežu na Pretendo. Kada bude dostupno, dodirnite \"Instaliraj Nimbus\" i RetroBox će ga automatski instalirati u Početni izbornik.";
 "InstallNimbus" = "Instaliraj Nimbus";
 "InstallNimbusSuccess" = "Nimbus je uspješno instaliran!";
 "HomeMenuDesc" = "Upotrijebite gumb ispod za otvaranje Početnog izbornika. Zatim idite na Postavke Nimbusa, prebacite se na Pretendo mrežu i otvorite Postavke za odabir \"ID Nintendo Network\" i prijavite se sa svojim Pretendo računom.\n\nNakon toga, sve igre pokrenute iz Početnog izbornika ili koje se izvode s jezgrom Azahar koristit će Pretendo mrežu.\n\nAko nedostaje unos Početnog izbornika, ova značajka će ga pokušati automatski ponovno stvoriti.";
@@ -835,7 +835,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "ThemeManufacturerOrderTitle" = "Redoslijed proizvođača";
 "ArticBaseHomeMenuFailed" = "Čini se da ažuriranje sustava nije uspješno dovršeno. Unos Početnog izbornika nije moguće stvoriti. Pokušajte ponovno s prijenosom podataka.";
 "ArticBaseHomeMenuSuccess" = "Unos Početnog izbornika uspješno je stvoren. Možete nastaviti sa sljedećim koracima.";
-"NandImportHeadsUp" = "Ako pokušavate prenijeti podatke sa stvarnog 3DS uređaja na Manic EMU, preporučuje se korištenje značajke Artic Base.";
+"NandImportHeadsUp" = "Ako pokušavate prenijeti podatke sa stvarnog 3DS uređaja na RetroBox, preporučuje se korištenje značajke Artic Base.";
 "ContineFilesImport" = "Nastavi uvoz";
 "OpenPage" = "Otvori %@";
 "MappingKeyboardInput" = "Mapiranje unosa s tipkovnice";
@@ -857,7 +857,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "CoreSettings" = "Postavke jezgre";
 "ShareSaveState" = "Izvezi save state";
 "ImportSaveState" = "Uvezi save state";
-"SaveStateDesc" = "Save state je snimka memorije na razini emulatora koja točno bilježi stanje sustava. Uspješno učitavanje ovisi o uređaju i verziji jezgre korištenima pri stvaranju. Učitavanje na drugom uređaju ili emulatoru može ne uspjeti ili izazvati probleme. Koristite ga kao sigurnosnu kopiju i uvezite u istoj verziji Manic EMU.";
+"SaveStateDesc" = "Save state je snimka memorije na razini emulatora koja točno bilježi stanje sustava. Uspješno učitavanje ovisi o uređaju i verziji jezgre korištenima pri stvaranju. Učitavanje na drugom uređaju ili emulatoru može ne uspjeti ili izazvati probleme. Koristite ga kao sigurnosnu kopiju i uvezite u istoj verziji RetroBox.";
 "SaveStateRemove" = "Ukloni save state";
 "FastForward" = "Ubrzavanje";
 "Haptics" = "Vibracije";
@@ -885,7 +885,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "NotSupportCheatCodes" = "Ovaj format cheat koda nije podržan.";
 "AddBookMarkSuccess" = "Oznaka je dodana. Sljedeći put će se ova stranica otvoriti prema zadanim postavkama.";
 "SearchCheatCodes" = "Traži cheat kodove";
-"JumpThirdPartAlert" = "Upravo ćete otvoriti zajednicu treće strane. Tim stranicama ne upravlja Manic EMU. Prilikom korištenja njihovih resursa pridržavajte se njihovih uvjeta korištenja.";
+"JumpThirdPartAlert" = "Upravo ćete otvoriti zajednicu treće strane. Tim stranicama ne upravlja RetroBox. Prilikom korištenja njihovih resursa pridržavajte se njihovih uvjeta korištenja.";
 "GlobalSettingAlert" = "Uređujete globalne postavke. One će prebrisati postavke igre ili platforme. Nastaviti?";
 "GameOptionsSortDesc" = "Ispod su navedene sve dostupne radnje izbornika. Dodirnite i držite za povlačenje u grupe i mijenjanje redoslijeda. Izbornik u igri slijedi ovaj raspored.";
 "GamePlayShortcut" = "Prečaci igre";
@@ -906,10 +906,10 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "DynamicBackground" = "Dinamička pozadina";
 "CarouselStyle" = "Stil karusela";
 "AddDynamicBackground" = "Dodaj dinamičku pozadinu";
-"DynamicBackgroundDesc" = "Dinamičke pozadine Manic EMU koriste GLSL skripte ShaderToy. Dodajte skriptu gumbom ispod ili stavite datoteku .glsl u mapu Manic EMU - Assets.\nZbog performansi podržane su samo pojedinačne Image skripte. Složene skripte mogu brže trošiti bateriju i zagrijavati uređaj.";
+"DynamicBackgroundDesc" = "Dinamičke pozadine RetroBox koriste GLSL skripte ShaderToy. Dodajte skriptu gumbom ispod ili stavite datoteku .glsl u mapu RetroBox - Assets.\nZbog performansi podržane su samo pojedinačne Image skripte. Složene skripte mogu brže trošiti bateriju i zagrijavati uređaj.";
 "All" = "Sve";
 "CheckMetadata" = "Prikaži metapodatke";
-"MetadataDesc" = "Manic EMU uključuje ugrađene metapodatke igara. Ovdje ih možete pregledati ili urediti. Ako trenutačni ROM nije točno prepoznat, upotrijebite pretragu metapodataka za približno podudaranje.";
+"MetadataDesc" = "RetroBox uključuje ugrađene metapodatke igara. Ovdje ih možete pregledati ili urediti. Ako trenutačni ROM nije točno prepoznat, upotrijebite pretragu metapodataka za približno podudaranje.";
 "Developer" = "Razvijatelj";
 "Publisher" = "Izdavač";
 "ESRBRating" = "Ocjena ESRB";
@@ -922,7 +922,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "HideGameRatingIcon" = "Sakrij ikonu ocjene";
 "Unknown" = "Nepoznato";
 "BoxArt" = "Naslovnica";
-"BoxArtDesc" = "Naslovnica je standardna slika pakiranja igre. Manic EMU je koristi u većini prikaza.";
+"BoxArtDesc" = "Naslovnica je standardna slika pakiranja igre. RetroBox je koristi u većini prikaza.";
 "Icon" = "Ikona";
 "IconDesc" = "Prikazuje se kad je potrebna kvadratna grafika, npr. kad je uključen prisilni kvadratni omjer.";
 "Banner" = "Banner";
@@ -1011,7 +1011,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "WiiKeysBinDesc" = "Za igranje Wii igara potreban je keys.bin u formatu BootMii.";
 "WiimoteSideways" = "Wiimote vodoravno";
 "DolphinCoreWraning" = "Zbog trenutačnih ograničenja performansi jezgre dolphin bez JIT uređaj se može zagrijavati, a emulacija trzati uz padove sličica. Iza kulisa ipak mnogo heroja naporno optimizira. Sve će postupno biti bolje, zar ne?";
-"DolphinSaveTips" = "Otvorite aplikaciju Datoteke: Manic EMU - dolphin-emu - User i sami upravljajte datotekama spremanja.";
+"DolphinSaveTips" = "Otvorite aplikaciju Datoteke: RetroBox - dolphin-emu - User i sami upravljajte datotekama spremanja.";
 "AchievementsSubset" = "Skup achievementa";
 "AchievementsSelectSubset" = "Odaberi skup achievementa";
 "AchievementsBaseSet" = "Osnovni skup";
@@ -1019,13 +1019,13 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "AchievementsNoSubset" = "Ova igra nema dodatnih skupova achievementa. Podskupove možete omogućiti na retroachievements.org.\n\nIgre s uključenim Multisetom prikazuju gumb „Subset Configuration” pokraj birača skupa. Njime omogućite ili onemogućite bilo koji skup za igru.";
 "AchievementsMultiSetsGuide" = "Ovdje se mijenja samo prikazani popis achievementa. Promjena odabranog skupa ne utječe na stjecanje achievementa iz bilo kojeg skupa dok igrate.";
 "GoToSettings" = "Idi u postavke";
-"SymbianSaveTips" = "Symbian aplikacije nemaju zajednički format spremanja. Otvorite aplikaciju Datoteke: Manic EMU - EKA2L1 i sami upravljajte datotekama spremanja.";
-"DCSaveTips" = "Dreamcast sprema napredak na VMU memorijskim karticama. Otvorite aplikaciju Datoteke: Manic EMU - Flycast - dc i sami upravljajte datotekama spremanja.";
-"DoomSaveTips" = "Otvorite aplikaciju Datoteke: Manic EMU - PrBoom - doom i sami upravljajte datotekama spremanja.";
+"SymbianSaveTips" = "Symbian aplikacije nemaju zajednički format spremanja. Otvorite aplikaciju Datoteke: RetroBox - EKA2L1 i sami upravljajte datotekama spremanja.";
+"DCSaveTips" = "Dreamcast sprema napredak na VMU memorijskim karticama. Otvorite aplikaciju Datoteke: RetroBox - Flycast - dc i sami upravljajte datotekama spremanja.";
+"DoomSaveTips" = "Otvorite aplikaciju Datoteke: RetroBox - PrBoom - doom i sami upravljajte datotekama spremanja.";
 "ContinuedAlert" = "Jeste li sigurni da želite %@? Nespremljeni napredak u igri bit će izgubljen!";
 "BackgroundMusic" = "Pozadinska glazba";
 "SoundEffects" = "Zvučni efekti";
-"BackgroundMusicDesc" = "Dodajte skladbu gumbom ispod ili stavite datoteke .m4a / .aac / .mp3 / .wav u mapu Manic EMU - Assets.\nDatoteke nazovite kao Naslov pjesme(Autor).";
+"BackgroundMusicDesc" = "Dodajte skladbu gumbom ispod ili stavite datoteke .m4a / .aac / .mp3 / .wav u mapu RetroBox - Assets.\nDatoteke nazovite kao Naslov pjesme(Autor).";
 "AddBackgroundMusic" = "Dodaj pozadinsku glazbu";
 "CoverScraping" = "Preuzimanje naslovnica";
 "CoverScrapingDesc" = "Automatski dohvati naslovnice, ikone i bannere sa SteamGridDB.";
@@ -1046,7 +1046,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "CoverScrapingStat" = "%@: ažurirano %d, preskočeno %d, neuspješno %d";
 "FetchGamesFromARMSX2" = "Uvezi igre iz ARMSX2";
 "CPUEmulationMethod" = "Metoda emulacije CPU-a";
-"DolphinCPUDesc" = "Kad JIT nije dostupan, jezgra radi u načinu interpretera.\nCached Interpreter: službeni interpreter. Precizniji je, ali zahtjevniji za performanse.\nManic Interpreter: interpreter Manic EMU. Agresivne optimizacije čine ga bržim, ali može i proizvesti više pogrešaka.";
+"DolphinCPUDesc" = "Kad JIT nije dostupan, jezgra radi u načinu interpretera.\nCached Interpreter: službeni interpreter. Precizniji je, ali zahtjevniji za performanse.\nManic Interpreter: interpreter RetroBox. Agresivne optimizacije čine ga bržim, ali može i proizvesti više pogrešaka.";
 
 "EnableJITSuccess" = "JIT je uspješno omogućen";
 "JitMethod" = "Metoda JIT";
@@ -1055,7 +1055,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "JitActiveDebugger" = "Aktivni debugger";
 "JitDebuggerNotAttached" = "Nije spojen";
 "JitExternalDebuggerAttached" = "Vanjski debugger je već spojen. Prvo zatvorite vanjski debugger, zatim ponovno pokušajte s ugrađenim.";
-"JitMethodExternalInfo" = "Otvara StikDebug da se spoji na ovu aplikaciju. StikDebug zatim ponovno pokreće Manic EMU s omogućenim JIT-om.";
+"JitMethodExternalInfo" = "Otvara StikDebug da se spoji na ovu aplikaciju. StikDebug zatim ponovno pokreće RetroBox s omogućenim JIT-om.";
 "JitMethodBuiltInInfo" = "Korištenje ugrađenog debuggera:\n1. Generirajte datoteku udaljenog uparivanja pomoću idevice_pair (lockdown datoteke neće uspjeti) i uvezite je.\n2. (Neobavezno) Na iOS 26.0 ili novijem i iPhone 12 (A14) ili novijem trebate i LocalDevVPN za mrežu za otklanjanje pogrešaka. Povežite LocalDevVPN, zatim se pridružite obližnjem Wi-Fi-ju ili upotrijebite: Mobilni podaci → VPN → Način rada u zrakoplovu.\n3. Omogućite JIT.\n\nZa resetiranje veze: izradite novu datoteku udaljenog uparivanja i ponovno je uvezite. Ako i dalje ne uspije, ponovno pokrenite uređaj.";
 "JitPairingNotImported" = "Nije uvezeno";
 "JitImportPairingFile" = "Uvezi datoteku uparivanja";
@@ -1174,7 +1174,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "LeaderboardSubmittedValue" = "Vaš rezultat: %@";
 "TVFeatureUnavailable" = "Ova značajka nije dostupna na Apple TV.";
 "TVScanToOpen" = "Skenirajte iPhoneom ili iPadom da biste otvorili ovu stranicu.";
-"TVModeSelectWelcome" = "Dobrodošli u Manic EMU";
+"TVModeSelectWelcome" = "Dobrodošli u RetroBox";
 "TVModeSelectTitle" = "Gdje će biti biblioteka";
 "TVModeReselectHint" = "To kasnije možete promijeniti u Postavkama.";
 "TVModeTransferTitle" = "iPhone / iPad";
@@ -1194,16 +1194,16 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "TVRecoverPartialTitle" = "Neke igre nije moguće vratiti";
 "TVRecoverPartialDetail" = "Ove igre nemaju dostupan izvor i treba ih ponovno uvesti:\n%@";
 "TVTransferPairTitle" = "Poveži se s iPhoneom ili iPadom";
-"TVTransferPairGuide" = "Na iPhoneu ili iPadu otvorite Manic EMU › Postavke › Apple TV. Ispod odaberite taj uređaj i unesite kod prikazan na iPhoneu ili iPadu.";
+"TVTransferPairGuide" = "Na iPhoneu ili iPadu otvorite RetroBox › Postavke › Apple TV. Ispod odaberite taj uređaj i unesite kod prikazan na iPhoneu ili iPadu.";
 "TVTransferPairedHosts" = "Upareni uređaji";
 "TVTransferNearbyHosts" = "Uređaji u blizini";
 "TVTransferSearching" = "Traženje…";
 "TVTransferForgetHost" = "Zaboravi";
 "TVTransferForgetConfirm" = "Zaboraviti ovaj uređaj? Trebat će ga ponovno upariti novim kodom.";
-"TVTransferCodeStepOpen" = "Otvorite Manic EMU na iPhoneu ili iPadu";
+"TVTransferCodeStepOpen" = "Otvorite RetroBox na iPhoneu ili iPadu";
 "TVTransferCodeStepSettings" = "Idite na Postavke › Apple TV";
 "TVTransferCodeStepEnter" = "Odaberite ovaj Apple TV i unesite kod";
-"TVTransferErrorUnreachable" = "Uređaj nije dostupan. Provjerite je li na njemu otvoren Manic EMU i jesu li oba na istoj mreži.";
+"TVTransferErrorUnreachable" = "Uređaj nije dostupan. Provjerite je li na njemu otvoren RetroBox i jesu li oba na istoj mreži.";
 "TVTransferErrorVersion" = "Verzije se ne podudaraju (iPhone ili iPad %1$@, Apple TV %2$@). Ažurirajte obje aplikacije na istu verziju.";
 "TVTransferErrorWrongCode" = "Netočan kod. Provjerite kod na iPhoneu ili iPadu i pokušajte ponovno.";
 "TVTransferErrorServer" = "Uređaj nije mogao dovršiti zahtjev. Pokušajte ponovno.";
@@ -1283,12 +1283,12 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "ICloudSyncWaitingNetwork" = "Čekanje na mrežu";
 "ICloudSyncAccountUnavailable" = "Račun iCloud nije dostupan";
 "ICloudSyncZoneDeletedTitle" = "Podaci iCloud su izbrisani";
-"ICloudSyncZoneDeletedDetail" = "Podaci Manic EMU u iCloud su izbrisani, možda u postavkama iCloud. Sinkronizacija je stala. Pošaljite datoteke ovog uređaja u iCloud ponovno ili isključite sinkronizaciju iCloud.";
+"ICloudSyncZoneDeletedDetail" = "Podaci RetroBox u iCloud su izbrisani, možda u postavkama iCloud. Sinkronizacija je stala. Pošaljite datoteke ovog uređaja u iCloud ponovno ili isključite sinkronizaciju iCloud.";
 "ICloudSyncZoneDeletedReupload" = "Pošalji ponovno";
 "ICloudSyncZoneDeletedTurnOff" = "Isključi sinkronizaciju";
-"ICloudSyncNeedsAppUpdate" = "Nekim datotekama treba novija verzija Manic EMU";
+"ICloudSyncNeedsAppUpdate" = "Nekim datotekama treba novija verzija RetroBox";
 "ICloudFileManager" = "Datoteke iCloud";
-"iCloudDisableDetail" = "Uključite iCloud za Manic EMU: Postavke > [Vaše ime] > iCloud.";
+"iCloudDisableDetail" = "Uključite iCloud za RetroBox: Postavke > [Vaše ime] > iCloud.";
 "ICloudROMSyncDesc" = "Sinkronizacija ROM-a je uključena prema zadanim postavkama. Isključivanje zaustavlja daljnje slanje. Možete odabrati hoće li se ukloniti postojeće kopije iz iCloud. Lokalne datoteke ostaju na ovom uređaju.";
 "ICloudROMRemoveDriveTitle" = "Ukloniti iz iCloud?";
 "ICloudROMRemoveDriveDetail" = "Briše se samo kopija u iCloud da se oslobodi prostor. ROM ostaje na ovom uređaju. Drugi uređaji koji su ga već preuzeli zadržavaju svoje lokalne kopije.";
@@ -1307,7 +1307,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "PS2ViewNotReady" = "Zaslon igre još nije spreman.";
 "Ps2CheatDownloadNotPnach" = "Preuzeta datoteka nije datoteka .pnach.";
 "Ps2CheatEmptyDetail" = "Uvezite datoteku .pnach. Svaki odjeljak u zagradama postaje jedan cheat.";
-"PS2SaveTips" = "U aplikaciji Datoteke otvorite: Manic EMU - PCSX2 - memcards i sami upravljajte spremanjima igre.";
+"PS2SaveTips" = "U aplikaciji Datoteke otvorite: RetroBox - PCSX2 - memcards i sami upravljajte spremanjima igre.";
 "PSVEnterZRIF" = "Unesi zRIF";
 "PSVUploadLicense" = "Uvezi work.bin ili .rif";
 "PSVEncryptionTitle" = "Šifrirani paket";

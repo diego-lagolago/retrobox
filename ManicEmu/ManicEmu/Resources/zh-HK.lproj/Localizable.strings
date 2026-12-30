@@ -76,7 +76,7 @@
 "ImportServiceListPasteTitle" = "讀取剪貼簿";
 "ImportServiceListPasteDetail" = "支援從macOS及檔案應用程式拷貝檔案";
 "ImportTopHintTitle" = "一個充滿夢想與冒險的故事將從這裡開始！";
-"ImportDragAndDropTips" = "將檔案拖到Manic EMU的任意界面實現傳輸";
+"ImportDragAndDropTips" = "將檔案拖到RetroBox的任意界面實現傳輸";
 "ImportChannelTips" = "如有疑問，加入%@獲取幫助";
 "ToastConnectCloudDriveSuccess" = "連接%@成功";
 "AlertImportFilesSuccess" = "導入資源成功";
@@ -107,7 +107,7 @@
 "TimeDurationHourFormat" = "%d小時";
 "TimeDurationMinuteFormat" = "%d分鐘";
 "FatalErrorTitle" = "致命錯誤";
-"FatalErrorDesc" = "系統資源載入失敗，Manic EMU運行中可能會有重大缺陷";
+"FatalErrorDesc" = "系統資源載入失敗，RetroBox運行中可能會有重大缺陷";
 "AirPlayDesc" = "馬上開始冒險吧！";
 "ToastSuccess" = "儲存成功";
 "ToastFailed" = "儲存失敗";
@@ -183,7 +183,7 @@
 "iCloudTitle" = "iCloud同步";
 "QATitle" = "常見問題";
 "FeedbackTitle" = "意見回饋";
-"ShareAppTitle" = "分享「Manic EMU」給好友";
+"ShareAppTitle" = "分享「RetroBox」給好友";
 "JoinQQTitle" = "加入QQ頻道";
 "JoinTelegramTitle" = "加入Telegram";
 "ClearCacheTitle" = "清除緩存";
@@ -203,7 +203,7 @@
 "SendEmailSuccess" = "發送電郵成功";
 "SendEmailFailed" = "發送電郵失敗%@";
 "iCloudTipsTitle" = "開啟iCloud同步";
-"iCloudTipsDetail" = "啟用iCloud同步，可以在登入了相同Apple ID的客戶端上同步Manic EMU上的一切，開啟同步之後你的所有數據都會上傳到iCloud中，這將會佔用你的iCloud儲存空間，若空間不足，則會導致同步失敗！同步後你的數據會儲存在雲端，若數據尚未下載可能你將無法正常遊戲！";
+"iCloudTipsDetail" = "啟用iCloud同步，可以在登入了相同Apple ID的客戶端上同步RetroBox上的一切，開啟同步之後你的所有數據都會上傳到iCloud中，這將會佔用你的iCloud儲存空間，若空間不足，則會導致同步失敗！同步後你的數據會儲存在雲端，若數據尚未下載可能你將無法正常遊戲！";
 "iCloudConfirm" = "繼續開啟";
 
 //遊玩
@@ -316,7 +316,7 @@
 "AnnualMemberTitle" = "超級年會員";
 "MonthlyMemberTitle" = "月度冒險家";
 "ForeverMemberTitle" = "永久會員";
-"PurchaseVerifiedFailed" = "支付憑證無法通過校驗，請保證網路暢通，重新啟動Manic EMU以重新校驗";
+"PurchaseVerifiedFailed" = "支付憑證無法通過校驗，請保證網路暢通，重新啟動RetroBox以重新校驗";
 "PurchaseCancel" = "很遺憾你的支付被取消了，錯失了解鎖進階特性的機會";
 "PurchasePending" = "你的支付暫時被掛起，完成後續支付後，將為你開通會員";
 "PurchaseUnknown" = "支付狀態未知";
@@ -336,24 +336,24 @@
 "Hi" = "嗨，";
 
 //權限
-"PrePermissionPhotoTitle" = "是否允許 Manic EMU 存取你的相簿？";
+"PrePermissionPhotoTitle" = "是否允許 RetroBox 存取你的相簿？";
 "PrePermissionPhotoMessage" = "允許存取權限可以將遊戲截圖儲存到相簿以及選擇相簿圖片作為遊戲封面";
 "PrePermissionPhotoCancel" = "暫不";
 "PrePermissionPhotoConfirm" = "允許";
-"DeniedPermissionPhotoTitle" = "Manic EMU 無法存取你的相簿!";
-"DeniedPermissionPhotoMessage" = "為了順利儲存遊戲截圖，需要你相簿權限授權給 Manic EMU";
+"DeniedPermissionPhotoTitle" = "RetroBox 無法存取你的相簿!";
+"DeniedPermissionPhotoMessage" = "為了順利儲存遊戲截圖，需要你相簿權限授權給 RetroBox";
 "DeniedPermissionPhotoCancel" = "否";
 "DeniedPermissionPhotoConfirm" = "去授權";
-"PrePermissionCameraTitle" = "是否允許 Manic EMU 存取你的相機？";
+"PrePermissionCameraTitle" = "是否允許 RetroBox 存取你的相機？";
 "PrePermissionCameraMessage" = "允許存取權限可以使用相機拍攝圖片作為遊戲封面";
 "PrePermissionCameraCancel" = "暫不";
 "PrePermissionCameraConfirm" = "允許";
-"DeniedPermissionCameraTitle" = "Manic EMU 無法存取你的相機!";
-"DeniedPermissionCameraMessage" = "需要你相簿權限授權給 Manic EMU 才能進行遊戲封面拍攝!";
+"DeniedPermissionCameraTitle" = "RetroBox 無法存取你的相機!";
+"DeniedPermissionCameraMessage" = "需要你相簿權限授權給 RetroBox 才能進行遊戲封面拍攝!";
 "DeniedPermissionCameraCancel" = "否";
 "DeniedPermissionCameraConfirm" = "去授權";
-"DeniedPermissionMicTitle" = "Manic EMU 無法使用你的麥克風";
-"DeniedPermissionMicMessage" = "需要你將麥克風權限授權給 Manic EMU，否則部分DS遊戲可能功能受限!";
+"DeniedPermissionMicTitle" = "RetroBox 無法使用你的麥克風";
+"DeniedPermissionMicMessage" = "需要你將麥克風權限授權給 RetroBox，否則部分DS遊戲可能功能受限!";
 "DeniedPermissionMicCancel" = "否";
 "DeniedPermissionMicConfirm" = "去授權";
 
@@ -435,7 +435,7 @@
 "RenderRightEyeDesc" = "停用右眼渲染可提升部分遊戲運行效率，但可能導致畫面閃爍等問題";
 "DisableTitle" = "停用";
 "EnableTitle" = "啟用";
-"AICoverSearchDesc" = "偵測到非英文搜尋，升級高級會員後Manic EMU將使用最新AI技術實現多語言搜尋";
+"AICoverSearchDesc" = "偵測到非英文搜尋，升級高級會員後RetroBox將使用最新AI技術實現多語言搜尋";
 "MaxTextSizeAllowDesc" = "此選項最多支援%@個字符";
 
 "PlatformSelectionTitle" = "執行平台選擇";
@@ -469,12 +469,12 @@
 "ReadConfigFileFailed" = "無法讀取設定檔案";
 "SwitchEmulationCore" = "切換核心";
 "SwitchEmulationCoreDetail" = "切換 %@ 的模擬核心\n切換核心會令之前核心產生的存檔無法讀取。要存取存檔，請切換回原有核心";
-"NewSkinDesc" = "Manic EMU 支援 .manicskin 同 .deltaskin .gammaskin 格式嘅皮膚。請注意：導入皮膚嘅規格需同目前平台匹配，否則唔會顯示喺皮膚列表。\n另外，我哋提供第三方皮膚社群入口。呢啲社群唔係 Manic EMU 官方營運，下載皮膚時請嚴格遵守各網站服務條款";
+"NewSkinDesc" = "RetroBox 支援 .manicskin 同 .deltaskin .gammaskin 格式嘅皮膚。請注意：導入皮膚嘅規格需同目前平台匹配，否則唔會顯示喺皮膚列表。\n另外，我哋提供第三方皮膚社群入口。呢啲社群唔係 RetroBox 官方營運，下載皮膚時請嚴格遵守各網站服務條款";
 "VisitSite" = "訪問 %@";
 "OpenFile" = "開啟檔案";
 "WebViewDownloadBegin" = "下載已開始";
 "RespectSilentMode" = "遵循靜音模式";
-"RespectSilentModeDesc" = "啟用後，Manic EMU 只會喺非靜音模式播放音訊";
+"RespectSilentModeDesc" = "啟用後，RetroBox 只會喺非靜音模式播放音訊";
 "SimulateBlowingTitle" = "模擬吹氣";
 "PaletteTitle" = "調色板";
 "SkinResetForAll" = "重置所有平台皮膚";
@@ -588,8 +588,8 @@
 "Ascending" = "升序";
 "Descending" = "降序";
 "JumpTips" = "正在開啟第三方頁面";
-"ThirdPartGameInfoTips" = "遊戲資訊由第三方提供。請自行判斷並遵循平台規則。如果 Manic EMU 無法匹配遊戲，請使用搜尋功能手動尋找。";
-"NotSupportHardcore" = "此遊戲已停用硬核模式。可能 Manic EMU 未獲 RetroAchievements 授權，或此遊戲不支援硬核模式。";
+"ThirdPartGameInfoTips" = "遊戲資訊由第三方提供。請自行判斷並遵循平台規則。如果 RetroBox 無法匹配遊戲，請使用搜尋功能手動尋找。";
+"NotSupportHardcore" = "此遊戲已停用硬核模式。可能 RetroBox 未獲 RetroAchievements 授權，或此遊戲不支援硬核模式。";
 "FilesImporterErrorBadCue" = "導入「%@」失敗。檔案可能無效或非 UTF-8 編碼。請檢查格式。";
 "Leaderboard" = "排行榜";
 "LeaderboardStart" = "排行榜開始: ";
@@ -647,7 +647,7 @@
 "GameListBackgroundUpload" = "上傳";
 "GameplayManuals" = "遊戲說明書";
 "GameplayManualsNoExists" = "此遊戲沒有可用的說明書。";
-"GameplayManualsDesc" = "要添加說明書，請將PDF檔案放入Manic EMU應用程式。要刪除它，請前往檔案 > Manic EMU > Manuals 並刪除該檔案。";
+"GameplayManualsDesc" = "要添加說明書，請將PDF檔案放入RetroBox應用程式。要刪除它，請前往檔案 > RetroBox > Manuals 並刪除該檔案。";
 "CleanUnsupportSkins" = "清理不支援的皮膚";
 "NotFoundUnsupportSkins" = "找不到不支援的皮膚。";
 "UnsupportSkinsDesc" = "以下皮膚在此裝置上不受支援：\n%@注意：移除它們也會從透過iCloud同步的其他裝置中刪除這些皮膚。";
@@ -726,7 +726,7 @@
 "Shaders" = "畫面着色器";
 "DownloadRetroArchShaders" = "是否從 RetroArch 下載畫面着色器？下載完成後，RetroArch 的着色器分類將自動更新。你可以隨時在「下載管理員」中取消此操作。";
 "RetroArchShaderUnzipFailed" = "無法解壓縮 %@。檔案在下載過程中可能已損壞，請重新下載後再試。";
-"ImportShader" = "請將畫面着色器檔案放入「Manic EMU-Shaders」資料夾，然後重新開啟此頁面以重新整理並載入着色器。";
+"ImportShader" = "請將畫面着色器檔案放入「RetroBox-Shaders」資料夾，然後重新開啟此頁面以重新整理並載入着色器。";
 "CustomShaderDesc" = "透過編輯現有畫面着色器來創建自訂着色器。";
 "AppendShadersTitle" = "追加畫面着色器";
 "AppendShadersDetail" = "可在當前着色器序列前或後追加着色器";
@@ -801,7 +801,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "Width" = "闊度";
 "Height" = "高度";
 "ScreenSize" = "螢幕尺寸";
-"J2MESettingsTips" = "由於 JAR 標準存在差異，Manic EMU 有時無法自動偵測到正確嘅解像度或螢幕方向。為咗獲得更好嘅顯示效果，你可以手動進行設定。";
+"J2MESettingsTips" = "由於 JAR 標準存在差異，RetroBox 有時無法自動偵測到正確嘅解像度或螢幕方向。為咗獲得更好嘅顯示效果，你可以手動進行設定。";
 "J2MEScreenChange" = "J2ME 螢幕設定已經儲存。如果要即刻生效，需要重置遊戲，未儲存嘅遊戲進度可能會遺失。係咪而家重置？";
 "Later" = "稍後";
 "ResetImmediately" = "立即重置";
@@ -809,17 +809,17 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "ZipHandlerTitle" = "ZIP 檔案處理";
 "ZipHandlerDetail" = "部分平台（如 DOS、Arcade）支援直接載入 .zip 格式嘅 ROM。對於其他平台，.zip 入面嘅 ROM 需要解壓縮後先可以匯入。\n\n已勾選嘅檔案將會被解壓縮並分別匯入，未勾選嘅檔案將作為完整嘅 ZIP ROM 匯入。";
 "InsertDisc" = "插入光碟";
-"InsertDiscAlert" = "你可以喺遊戲庫入面選擇同一平台嘅遊戲光碟進行插入，或者從「檔案」App 揀一個光碟檔案。由於 iOS 檔案系統嘅限制，從檔案揀嘅光碟檔案會被複製到 Manic EMU 嘅快取中。";
+"InsertDiscAlert" = "你可以喺遊戲庫入面選擇同一平台嘅遊戲光碟進行插入，或者從「檔案」App 揀一個光碟檔案。由於 iOS 檔案系統嘅限制，從檔案揀嘅光碟檔案會被複製到 RetroBox 嘅快取中。";
 "InsertDiscFailed" = "插入光碟失敗";
 "GenerateHomeMenu" = "建立 Home Menu";
 "SkinSoundEffects" = "皮膚音效";
 "Pretendo" = "Pretendo網絡";
 "BadIpAddress" = "無效嘅IP地址，請再試一次。";
 "ArticBaseSettings" = "Artic Base設定";
-"ArticBaseDesc" = "Artic Base由Azahar團隊開發，可以將真實3DS裝置嘅專有數據傳輸到Manic EMU。呢啲數據係啟用網絡功能所必需嘅。\n\n請跟住以下步驟完成傳輸：\n1. 喺你嘅3DS上安裝%@並啟動服務。\n2. 確保Manic EMU同你嘅3DS連接到同一個網絡。\n3. 喺下面輸入你3DS畫面上顯示嘅IP地址。\n4. 點擊「開始傳輸」，然後完成系統更新。\n\n完成呢啲步驟之後，你嘅遊戲庫中就會出現一個Home Menu入口。";
-"ArticBaseHeadsUp" = "從真實裝置導入數據將會覆蓋Manic EMU入面現有嘅3DS數據，可能會引起預期之外嘅問題。如果你有重要嘅存檔，建議喺繼續之前備份Manic EMU - 3DS目錄。";
+"ArticBaseDesc" = "Artic Base由Azahar團隊開發，可以將真實3DS裝置嘅專有數據傳輸到RetroBox。呢啲數據係啟用網絡功能所必需嘅。\n\n請跟住以下步驟完成傳輸：\n1. 喺你嘅3DS上安裝%@並啟動服務。\n2. 確保RetroBox同你嘅3DS連接到同一個網絡。\n3. 喺下面輸入你3DS畫面上顯示嘅IP地址。\n4. 點擊「開始傳輸」，然後完成系統更新。\n\n完成呢啲步驟之後，你嘅遊戲庫中就會出現一個Home Menu入口。";
+"ArticBaseHeadsUp" = "從真實裝置導入數據將會覆蓋RetroBox入面現有嘅3DS數據，可能會引起預期之外嘅問題。如果你有重要嘅存檔，建議喺繼續之前備份RetroBox - 3DS目錄。";
 "StartTransfer" = "開始傳輸";
-"PretendoNimbusDesc" = "Pretendo係一個免費開源嘅任天堂3DS線上服務替代方案，就算官方伺服器停止運作，都可以繼續進行連線對戰。\n\n透過Nimbus工具，你可以輕鬆切換到Pretendo網絡。當按鈕可用時，點擊「安裝Nimbus」，Manic EMU會自動將佢安裝到Home Menu。";
+"PretendoNimbusDesc" = "Pretendo係一個免費開源嘅任天堂3DS線上服務替代方案，就算官方伺服器停止運作，都可以繼續進行連線對戰。\n\n透過Nimbus工具，你可以輕鬆切換到Pretendo網絡。當按鈕可用時，點擊「安裝Nimbus」，RetroBox會自動將佢安裝到Home Menu。";
 "InstallNimbus" = "安裝Nimbus";
 "InstallNimbusSuccess" = "Nimbus安裝成功！";
 "HomeMenuDesc" = "用下面嘅按鈕打開Home Menu，然後進入Nimbus設定，切換到Pretendo網絡；接著打開「設定」，選擇「任天堂網絡ID」，並用你嘅Pretendo帳號登入。\n\n完成後，從Home Menu啟動嘅遊戲，或者用Azahar核心執行嘅遊戲，都會連接到Pretendo網絡。\n\n如果Home Menu入口唔見咗，呢個功能會嘗試自動重新生成。";
@@ -842,7 +842,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "ThemeManufacturerOrderTitle" = "廠商排序";
 "ArticBaseHomeMenuFailed" = "系統更新似乎未成功完成，無法建立Home Menu入口。請重新進行數據傳輸。";
 "ArticBaseHomeMenuSuccess" = "Home Menu入口已成功建立，你可以繼續執行後續步驟。";
-"NandImportHeadsUp" = "如果你正嘗試將真實3DS裝置中嘅數據傳輸到Manic EMU，建議使用Artic Base功能。";
+"NandImportHeadsUp" = "如果你正嘗試將真實3DS裝置中嘅數據傳輸到RetroBox，建議使用Artic Base功能。";
 "ContineFilesImport" = "繼續導入";
 "OpenPage" = "打開%@";
 "MappingKeyboardInput" = "對應鍵盤輸入";
@@ -863,7 +863,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "CoreSettings" = "核心設定";
 "ShareSaveState" = "導出即時存檔";
 "ImportSaveState" = "導入即時存檔";
-"SaveStateDesc" = "即時存檔是模擬器層級的記憶體快照，會完整記錄主機當時的運行狀態。能否成功載入取決於建立時的裝置環境和核心版本。在不同裝置或模擬器間載入可能失敗或出現異常。建議僅作為備份，並在相同版本的 Manic EMU 中導入。";
+"SaveStateDesc" = "即時存檔是模擬器層級的記憶體快照，會完整記錄主機當時的運行狀態。能否成功載入取決於建立時的裝置環境和核心版本。在不同裝置或模擬器間載入可能失敗或出現異常。建議僅作為備份，並在相同版本的 RetroBox 中導入。";
 "SaveStateRemove" = "移除即時存檔";
 "FastForward" = "加速";
 "Haptics" = "觸覺回饋";
@@ -891,7 +891,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "NotSupportCheatCodes" = "無法添加不支援的作弊碼格式";
 "AddBookMarkSuccess" = "書籤添加成功，下次將預設打開此頁面";
 "SearchCheatCodes" = "搜尋作弊碼";
-"JumpThirdPartAlert" = "你即將跳轉至第三方社群。這些網站並非由 Manic EMU 營運，使用其資源時請遵守其服務條款。";
+"JumpThirdPartAlert" = "你即將跳轉至第三方社群。這些網站並非由 RetroBox 營運，使用其資源時請遵守其服務條款。";
 "GlobalSettingAlert" = "你正在修改全局設定，將會覆蓋遊戲或平台的設定，是否繼續？";
 "GameOptionsSortDesc" = "下方列出所有可用的操作選單。你可以長按並拖動進行分組和排序；遊戲內選單會按此配置展示。";
 "GamePlayShortcut" = "遊戲快捷選單";
@@ -912,10 +912,10 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "DynamicBackground" = "動態背景";
 "CarouselStyle" = "輪播樣式";
 "AddDynamicBackground" = "添加動態背景";
-"DynamicBackgroundDesc" = "Manic EMU 的動態背景支援 GLSL 格式的 ShaderToy 腳本。點擊下方按鈕添加，或將 .glsl 檔案放入 Manic EMU - Assets 資料夾。\n出於效能考慮，僅支援單一 Image 腳本。請注意複雜腳本可能導致裝置耗電或發熱。";
+"DynamicBackgroundDesc" = "RetroBox 的動態背景支援 GLSL 格式的 ShaderToy 腳本。點擊下方按鈕添加，或將 .glsl 檔案放入 RetroBox - Assets 資料夾。\n出於效能考慮，僅支援單一 Image 腳本。請注意複雜腳本可能導致裝置耗電或發熱。";
 "All" = "全部";
 "CheckMetadata" = "查看元數據";
-"MetadataDesc" = "Manic EMU 內置遊戲元數據，可在此查看或修改。若當前 ROM 未能正確匹配，可通過搜尋元數據進行模糊匹配。";
+"MetadataDesc" = "RetroBox 內置遊戲元數據，可在此查看或修改。若當前 ROM 未能正確匹配，可通過搜尋元數據進行模糊匹配。";
 "Developer" = "開發者";
 "Publisher" = "發行商";
 "ESRBRating" = "ESRB 分級";
@@ -928,7 +928,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "HideGameRatingIcon" = "隱藏評級圖標";
 "Unknown" = "未知";
 "BoxArt" = "封面";
-"BoxArtDesc" = "封面是遊戲卡帶包裝的標準尺寸圖片，Manic EMU 多數情況下會用它來展示遊戲。";
+"BoxArtDesc" = "封面是遊戲卡帶包裝的標準尺寸圖片，RetroBox 多數情況下會用它來展示遊戲。";
 "Icon" = "圖標";
 "IconDesc" = "在強制方形比例或需要方形展示的位置使用。";
 "Banner" = "橫幅";
@@ -1017,7 +1017,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "WiiKeysBinDesc" = "運行 Wii 遊戲需要 BootMii 格式的 keys.bin。";
 "WiimoteSideways" = "Wiimote 橫握";
 "DolphinCoreWraning" = "受限於現階段 dolphin 核心的 JITless 效能限制，遊戲模擬中裝置會發熱並卡頓掉幀，但是背後還有眾多英雄們在努力優化中，一切都會慢慢變好的，對吧！";
-"DolphinSaveTips" = "請使用「檔案」App 打開：Manic EMU - dolphin-emu - User，自行管理存檔檔案。";
+"DolphinSaveTips" = "請使用「檔案」App 打開：RetroBox - dolphin-emu - User，自行管理存檔檔案。";
 "AchievementsSubset" = "成就集";
 "AchievementsSelectSubset" = "選擇成就集";
 "AchievementsBaseSet" = "基礎集";
@@ -1025,13 +1025,13 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "AchievementsNoSubset" = "該遊戲暫無額外成就集。你可以在 retroachievements.org 為本遊戲啟用子集。\n\n已啟用 Multiset 的遊戲會在集合選擇控件旁顯示「Subset Configuration」按鈕，用於啟用或禁用該遊戲的任意成就集。";
 "AchievementsMultiSetsGuide" = "此處僅用於切換成就列表的顯示。切換成就集不會影響遊戲運行中對所有成就集的收集。";
 "GoToSettings" = "前往設定";
-"SymbianSaveTips" = "Symbian 應用沒有統一的存檔規範。請使用「檔案」App 打開：Manic EMU - EKA2L1，自行管理存檔檔案。";
-"DCSaveTips" = "Dreamcast 使用 VMU 記憶卡保存遊戲進度。請使用「檔案」App 打開：Manic EMU - Flycast - dc，自行管理存檔檔案。";
-"DoomSaveTips" = "請使用「檔案」App 打開：Manic EMU - PrBoom - doom，自行管理存檔檔案。";
+"SymbianSaveTips" = "Symbian 應用沒有統一的存檔規範。請使用「檔案」App 打開：RetroBox - EKA2L1，自行管理存檔檔案。";
+"DCSaveTips" = "Dreamcast 使用 VMU 記憶卡保存遊戲進度。請使用「檔案」App 打開：RetroBox - Flycast - dc，自行管理存檔檔案。";
+"DoomSaveTips" = "請使用「檔案」App 打開：RetroBox - PrBoom - doom，自行管理存檔檔案。";
 "ContinuedAlert" = "是否確認執行 %@ ，未保存的遊戲進度將會失去！";
 "BackgroundMusic" = "背景音樂";
 "SoundEffects" = "音效";
-"BackgroundMusicDesc" = "點擊下方按鈕添加曲目，或將 .m4a / .aac / .mp3 / .wav 檔案放入 Manic EMU - Assets 資料夾。\n檔案請按 歌曲名(作者) 命名。";
+"BackgroundMusicDesc" = "點擊下方按鈕添加曲目，或將 .m4a / .aac / .mp3 / .wav 檔案放入 RetroBox - Assets 資料夾。\n檔案請按 歌曲名(作者) 命名。";
 "AddBackgroundMusic" = "添加背景音樂";
 "CoverScraping" = "封面抓取";
 "CoverScrapingDesc" = "從 SteamGridDB 自動獲取封面、圖標和橫幅。";
@@ -1052,7 +1052,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "CoverScrapingStat" = "%@: 已更新 %d，已跳過 %d，失敗 %d";
 "FetchGamesFromARMSX2" = "從 ARMSX2 導入遊戲";
 "CPUEmulationMethod" = "CPU 模擬方法";
-"DolphinCPUDesc" = "在無 JIT 的環境中，核心以解釋器模式運行。\nCached Interpreter：官方解釋器，精確度更高，但對效能要求也更高。\nManic Interpreter：Manic EMU 的解釋器，採用更激進的優化，效率更高，但出錯也可能更多。";
+"DolphinCPUDesc" = "在無 JIT 的環境中，核心以解釋器模式運行。\nCached Interpreter：官方解釋器，精確度更高，但對效能要求也更高。\nManic Interpreter：RetroBox 的解釋器，採用更激進的優化，效率更高，但出錯也可能更多。";
 
 "EnableJITSuccess" = "JIT 開啟成功";
 "JitMethod" = "JIT 方式";
@@ -1061,7 +1061,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "JitActiveDebugger" = "目前除錯器";
 "JitDebuggerNotAttached" = "未附加";
 "JitExternalDebuggerAttached" = "已有外部除錯器附加。請先退出外部除錯器，然後再嘗試內置除錯器。";
-"JitMethodExternalInfo" = "打開 StikDebug 並附加到本應用程式。隨後 StikDebug 會重新啟動 Manic EMU 並開啟 JIT。";
+"JitMethodExternalInfo" = "打開 StikDebug 並附加到本應用程式。隨後 StikDebug 會重新啟動 RetroBox 並開啟 JIT。";
 "JitMethodBuiltInInfo" = "使用內置除錯器：\n1. 使用 idevice_pair 生成遠端配對檔（lockdown 檔會失敗）並導入。\n2. （可選）若系統為 iOS 26.0 或更高版本，且裝置為 iPhone 12（A14）或更新機型，還需使用 LocalDevVPN 提供除錯網絡。連接 LocalDevVPN，然後連接附近的 Wi-Fi，或使用：流動網絡 → VPN → 飛行模式。\n3. 開啟 JIT。\n\n連接重設：重新生成遠端配對檔並再次導入。若仍然失敗，請重啟裝置。";
 "JitPairingNotImported" = "未導入";
 "JitImportPairingFile" = "導入配對檔";
@@ -1180,7 +1180,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "LeaderboardSubmittedValue" = "你的成績：%@";
 "TVFeatureUnavailable" = "Apple TV 上無法使用此功能。";
 "TVScanToOpen" = "用 iPhone 或 iPad 掃描以打開此頁面。";
-"TVModeSelectWelcome" = "歡迎使用 Manic EMU";
+"TVModeSelectWelcome" = "歡迎使用 RetroBox";
 "TVModeSelectTitle" = "選擇遊戲庫的存放位置";
 "TVModeReselectHint" = "之後可在「設定」中重新選擇。";
 "TVModeTransferTitle" = "iPhone / iPad";
@@ -1200,16 +1200,16 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "TVRecoverPartialTitle" = "部分遊戲無法恢復";
 "TVRecoverPartialDetail" = "這些遊戲沒有可用的來源，需要重新導入：\n%@";
 "TVTransferPairTitle" = "連接到 iPhone 或 iPad";
-"TVTransferPairGuide" = "在 iPhone 或 iPad 上打開 Manic EMU › 設定 › Apple TV。在下方選擇該裝置，然後輸入 iPhone 或 iPad 上顯示的配對碼。";
+"TVTransferPairGuide" = "在 iPhone 或 iPad 上打開 RetroBox › 設定 › Apple TV。在下方選擇該裝置，然後輸入 iPhone 或 iPad 上顯示的配對碼。";
 "TVTransferPairedHosts" = "已配對的裝置";
 "TVTransferNearbyHosts" = "附近的裝置";
 "TVTransferSearching" = "正在搜尋…";
 "TVTransferForgetHost" = "忽略";
 "TVTransferForgetConfirm" = "要忽略此裝置嗎？之後需要用新的配對碼重新配對。";
-"TVTransferCodeStepOpen" = "在 iPhone 或 iPad 上打開 Manic EMU";
+"TVTransferCodeStepOpen" = "在 iPhone 或 iPad 上打開 RetroBox";
 "TVTransferCodeStepSettings" = "前往設定 › Apple TV";
 "TVTransferCodeStepEnter" = "選擇這台 Apple TV 並輸入配對碼";
-"TVTransferErrorUnreachable" = "無法連接該裝置。請確認該裝置已打開 Manic EMU，且兩者在同一區域網絡。";
+"TVTransferErrorUnreachable" = "無法連接該裝置。請確認該裝置已打開 RetroBox，且兩者在同一區域網絡。";
 "TVTransferErrorVersion" = "版本不一致（iPhone 或 iPad %1$@，Apple TV %2$@）。請將兩個 App 更新到同一版本。";
 "TVTransferErrorWrongCode" = "配對碼不正確。請核對 iPhone 或 iPad 上的配對碼後重試。";
 "TVTransferErrorServer" = "該裝置無法完成請求，請重試。";
@@ -1289,12 +1289,12 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "ICloudSyncWaitingNetwork" = "等待網絡";
 "ICloudSyncAccountUnavailable" = "iCloud 帳戶無法使用";
 "ICloudSyncZoneDeletedTitle" = "iCloud 數據已刪除";
-"ICloudSyncZoneDeletedDetail" = "Manic EMU 在 iCloud 中的數據已被刪除，可能是在 iCloud 設定中刪除的。同步已停止。可以重新上傳此裝置上的檔案，或關閉 iCloud 同步。";
+"ICloudSyncZoneDeletedDetail" = "RetroBox 在 iCloud 中的數據已被刪除，可能是在 iCloud 設定中刪除的。同步已停止。可以重新上傳此裝置上的檔案，或關閉 iCloud 同步。";
 "ICloudSyncZoneDeletedReupload" = "重新上傳";
 "ICloudSyncZoneDeletedTurnOff" = "關閉同步";
-"ICloudSyncNeedsAppUpdate" = "部分檔案需要較新版本的 Manic EMU";
+"ICloudSyncNeedsAppUpdate" = "部分檔案需要較新版本的 RetroBox";
 "ICloudFileManager" = "iCloud 檔案";
-"iCloudDisableDetail" = "請在「設定」>［你的名稱］> iCloud 中，為 Manic EMU 打開 iCloud。";
+"iCloudDisableDetail" = "請在「設定」>［你的名稱］> iCloud 中，為 RetroBox 打開 iCloud。";
 "ICloudROMSyncDesc" = "ROM 同步預設開啟。關閉後會停止後續上傳。你可以選擇是否移除 iCloud 中的現有副本。本機檔案會保留在此裝置上。";
 "ICloudROMRemoveDriveTitle" = "從 iCloud 移除？";
 "ICloudROMRemoveDriveDetail" = "這只會刪除 iCloud 副本以釋放空間。ROM 會保留在此裝置上。其他已下載該 ROM 的裝置也會保留各自的本機副本。";
@@ -1313,7 +1313,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "PS2ViewNotReady" = "遊戲畫面尚未就緒。";
 "Ps2CheatDownloadNotPnach" = "下載的檔案不是 .pnach 檔案。";
 "Ps2CheatEmptyDetail" = "導入 .pnach 檔案。每個方括號分組會成為一條作弊碼。";
-"PS2SaveTips" = "請使用「檔案」App 打開 Manic EMU - PCSX2 - memcards，自行管理存檔檔案。";
+"PS2SaveTips" = "請使用「檔案」App 打開 RetroBox - PCSX2 - memcards，自行管理存檔檔案。";
 "PSVEnterZRIF" = "輸入 zRIF";
 "PSVUploadLicense" = "導入 work.bin 或 .rif";
 "PSVEncryptionTitle" = "加密安裝包";

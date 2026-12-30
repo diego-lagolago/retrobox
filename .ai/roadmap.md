@@ -1,11 +1,12 @@
-# Retrobox — Roadmap
+# RetroBox — Roadmap
 
-> **Inhalt:** Was als Nächstes umgesetzt wird und in welchem Prozessschritt jede Aufgabe steht: AirPlay, Synchronisierung, Spielmenü, dazu offene Entscheidungen. Erledigt: [`roadmap-done.md`](./roadmap-done.md). Ideen: [`backlog.md`](./backlog.md). Ist-Stand: [`features.md`](./features.md). Regeln und Spalten: [`task-tracking.md`](./standards/task-tracking.md) → Roadmap.
+> **Inhalt:** Was als Nächstes umgesetzt wird und in welchem Prozessschritt jede Aufgabe steht: AirPlay, Synchronisierung, Spielmenü, Rebranding, dazu offene Entscheidungen. Erledigt: [`roadmap-done.md`](./roadmap-done.md). Ideen: [`backlog.md`](./backlog.md). Ist-Stand: [`features.md`](./features.md). Regeln und Spalten: [`task-tracking.md`](./standards/task-tracking.md) → Roadmap.
 
 ## Fällige manuelle Prüfungen
 
 - [ ] 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 1.2 Bild wechselt zuverlässig — [Anleitung](./manual-tasks/device-checks.md)
+- [ ] 6.1 App heißt RetroBox und zeigt das Cartridge-Icon — [Anleitung](./manual-tasks/device-checks.md)
 
 Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [`features.md`](./features.md) und dem Code. Befunde stammen aus dem Lesen des Codes und sind nicht am Gerät geprüft, außer es steht dabei. Pfade relativ zu `ManicEmu/ManicEmu/Sources/`.
 
@@ -105,7 +106,7 @@ _Keine._
   - Libretro liest Bildfrequenz und Pixeldichte vom Bildschirm des iPads statt vom Fernseher. Ein iPad mit 120 Hz und ein Fernseher mit 60 Hz passen nicht zusammen.
   - Die App stellt für Libretro einen Tonpuffer von 200 ms ein und koppelt das Tempo an den Ton. Das verzögert mindestens den Ton.
   - Ein Teil der Verzögerung entsteht durch die Funkübertragung selbst und lässt sich in der App nicht beheben.
-- **Vorgehen:** Der Agent baut die Messanzeige, der Benutzer misst am Gerät: dasselbe Spiel ohne AirPlay, gespiegelt und im Vollbildmodus, jeweils in Retrobox und Delta, einmal mit GBA und einmal mit DS, mit Controller.
+- **Vorgehen:** Der Agent baut die Messanzeige, der Benutzer misst am Gerät: dasselbe Spiel ohne AirPlay, gespiegelt und im Vollbildmodus, jeweils in RetroBox und Delta, einmal mit GBA und einmal mit DS, mit Controller.
 - **Abnahme:** Messwerte und belegte Ursache stehen in [`architecture.md`](./architecture.md) → AirPlay. Die Aufgaben zur Behebung sind hier als 3.2 und folgende eingetragen, mit Angabe, ob ein Fork von Libretro nötig ist.
 
 ## 4. Synchronisierung von ROMs und Spielständen
@@ -152,6 +153,24 @@ _Keine._
   - Änderungen am Bild sind bei offenem Menü im sichtbaren Teil des Spiels und auf dem Fernseher zu sehen.
   - Nach dem Schließen läuft das Spiel weiter, auch bei Aufruf über ein Kürzel.
   - `documentation.md` entspricht dem neuen Verhalten.
+
+## 6. Rebranding
+
+| Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
+|---|---|---|---|---|---|---|---|---|---|
+| 6.1 | App heißt RetroBox und zeigt das Cartridge-Icon | M | – | – | 2026-12-30 |  |  |  |  |
+
+### 6.1 App heißt RetroBox und zeigt das Cartridge-Icon
+
+- **Entschieden (2026-12-30):** Sichtbarer Name ist RetroBox. Das Standard-Icon ist eine Cartridge (siehe [`architecture.md`](./architecture.md) → E-8).
+- **Soll:** Auf iPhone, iPad, Apple TV und Apple Watch erscheint der Name RetroBox und das neue Standard-Icon. Deutsche und englische Texte nennen die App RetroBox.
+- **Abnahme:**
+  - Homescreen und App-Umschalter zeigen RetroBox und das Cartridge-Icon.
+  - Startbildschirm und die Wortmarke in der Navigation zeigen RetroBox und die Cartridge.
+  - Berechtigungsdialoge und sichtbare Texte auf Deutsch und Englisch nennen RetroBox, nicht Manic EMU.
+  - Apple TV zeigt RetroBox, das Cartridge-Icon und das Top-Shelf-Bild mit Cartridge und Namen.
+  - Die Apple Watch zeigt RetroBox und das Cartridge-Icon.
+  - `documentation.md` entspricht dem neuen Namen.
 
 ## Referenzen
 

@@ -1,4 +1,4 @@
-# Retrobox — Backlog
+# RetroBox — Backlog
 
 > **Inhalt:** Ideen, die noch nicht eingeplant sind. Kein Arbeitsauftrag. Regeln und Größen: [`task-tracking.md`](./standards/task-tracking.md) → Backlog.
 
@@ -9,6 +9,10 @@
 - **(S)** Cloud-Schlüssel aus einer von Git ignorierten Datei laden statt aus `Cipher.swift` — die Datei ist versioniert und das Repository öffentlich, eigene Schlüssel könnten sonst versehentlich veröffentlicht werden.
 - **(M)** Token und Passwörter der Import-Dienste im Schlüsselbund ablegen — sie liegen als normale Felder in der Datenbank und wandern beim iCloud-Sync mit.
 
+## Oberfläche
+
+- **(M)** Die wählbaren Alternativ-Icons auf das Cartridge-Motiv umstellen — sie zeigen noch das Manic-EMU-Zeichen.
+
 ## Doku
 
-- **(S)** `README.md` neu schreiben — sie beschreibt das Original. Dabei Retrobox als geänderte Fassung von Manic EMU kennzeichnen (siehe [`architecture.md`](./architecture.md) → Lizenz).
+- **(S)** `README.md` neu schreiben — sie beschreibt das Original. Dabei RetroBox als geänderte Fassung von Manic EMU kennzeichnen (siehe [`architecture.md`](./architecture.md) → Lizenz).

@@ -76,7 +76,7 @@
 "ImportServiceListPasteTitle" = "클립보드 읽기";
 "ImportServiceListPasteDetail" = "macOS 및 파일 앱에서 복사한 파일 지원";
 "ImportTopHintTitle" = "꿈과 모험이 가득한 이야기가 여기서 시작됩니다!";
-"ImportDragAndDropTips" = "파일을 Manic EMU의 아무 화면에 드래그하여 전송하세요";
+"ImportDragAndDropTips" = "파일을 RetroBox의 아무 화면에 드래그하여 전송하세요";
 "ImportChannelTips" = "궁금한 점이 있다면 %@에 참여하여 도움을 받으세요";
 "ToastConnectCloudDriveSuccess" = "%@ 연결 성공";
 "AlertImportFilesSuccess" = "리소스 가져오기 성공";
@@ -107,7 +107,7 @@
 "TimeDurationHourFormat" = "%d시간";
 "TimeDurationMinuteFormat" = "%d분";
 "FatalErrorTitle" = "치명적 오류";
-"FatalErrorDesc" = "시스템 리소스 로드 실패, Manic EMU 실행 중 중대한 결함이 발생할 수 있습니다";
+"FatalErrorDesc" = "시스템 리소스 로드 실패, RetroBox 실행 중 중대한 결함이 발생할 수 있습니다";
 "AirPlayDesc" = "지금 바로 모험을 시작하세요!";
 "ToastSuccess" = "저장 성공";
 "ToastFailed" = "저장 실패";
@@ -183,7 +183,7 @@
 "iCloudTitle" = "iCloud 동기화";
 "QATitle" = "자주 묻는 질문";
 "FeedbackTitle" = "피드백";
-"ShareAppTitle" = "「Manic EMU」를 친구에게 공유하기";
+"ShareAppTitle" = "「RetroBox」를 친구에게 공유하기";
 "JoinQQTitle" = "QQ 채널 가입";
 "JoinTelegramTitle" = "Telegram 가입";
 "ClearCacheTitle" = "캐시 지우기";
@@ -203,7 +203,7 @@
 "SendEmailSuccess" = "이메일 전송 성공";
 "SendEmailFailed" = "이메일 전송 실패%@";
 "iCloudTipsTitle" = "iCloud 동기화 활성화";
-"iCloudTipsDetail" = "iCloud 동기화를 사용하면 동일한 Apple ID로 로그인한 모든 기기에서 Manic EMU 데이터를 동기화할 수 있습니다. 동기화 활성화 후 모든 데이터는 iCloud에 업로드되며, iCloud 저장 공간을 사용하게 됩니다. 저장 공간이 부족할 경우 동기화가 실패할 수 있습니다! 데이터가 클라우드에 저장된 후 다운로드 완료 전까지는 정상적인 게임 진행이 불가능할 수 있습니다!";
+"iCloudTipsDetail" = "iCloud 동기화를 사용하면 동일한 Apple ID로 로그인한 모든 기기에서 RetroBox 데이터를 동기화할 수 있습니다. 동기화 활성화 후 모든 데이터는 iCloud에 업로드되며, iCloud 저장 공간을 사용하게 됩니다. 저장 공간이 부족할 경우 동기화가 실패할 수 있습니다! 데이터가 클라우드에 저장된 후 다운로드 완료 전까지는 정상적인 게임 진행이 불가능할 수 있습니다!";
 "iCloudConfirm" = "계속 활성화";
 
 //Play
@@ -316,7 +316,7 @@
 "AnnualMemberTitle" = "연간 프리미엄";
 "MonthlyMemberTitle" = "월간 멤버";
 "ForeverMemberTitle" = "영구 멤버";
-"PurchaseVerifiedFailed" = "결제 확인에 실패했습니다. 네트워크 연결 확인 후 Manic EMU를 재시작하여 다시 확인해 주세요";
+"PurchaseVerifiedFailed" = "결제 확인에 실패했습니다. 네트워크 연결 확인 후 RetroBox를 재시작하여 다시 확인해 주세요";
 "PurchaseCancel" = "결제가 취소되었습니다. 고급 기능 해제 기회를 놓치셨네요";
 "PurchasePending" = "결제가 보류 중입니다. 결제 완료 시 멤버십이 활성화됩니다";
 "PurchaseUnknown" = "알 수 없는 결제 상태";
@@ -336,24 +336,24 @@
 "Hi" = "안녕，";
 
 //권한
-"PrePermissionPhotoTitle" = "Manic EMU이(가) 사진 라이브러리에 접근하도록 허용하시겠습니까?";
+"PrePermissionPhotoTitle" = "RetroBox이(가) 사진 라이브러리에 접근하도록 허용하시겠습니까?";
 "PrePermissionPhotoMessage" = "접근 권한 허용 시 게임 스크린샷을 앨범에 저장하고 앨범 이미지를 게임 커버로 선택할 수 있습니다";
 "PrePermissionPhotoCancel" = "나중에";
 "PrePermissionPhotoConfirm" = "허용";
-"DeniedPermissionPhotoTitle" = "Manic EMU이(가) 사진 라이브러리에 접근할 수 없습니다!";
-"DeniedPermissionPhotoMessage" = "게임 스크린샷 저장을 위해 Manic EMU에 사진 라이브러리 접근 권한이 필요합니다";
+"DeniedPermissionPhotoTitle" = "RetroBox이(가) 사진 라이브러리에 접근할 수 없습니다!";
+"DeniedPermissionPhotoMessage" = "게임 스크린샷 저장을 위해 RetroBox에 사진 라이브러리 접근 권한이 필요합니다";
 "DeniedPermissionPhotoCancel" = "아니오";
 "DeniedPermissionPhotoConfirm" = "설정으로 이동";
-"PrePermissionCameraTitle" = "Manic EMU이(가) 카메라에 접근하도록 허용하시겠습니까?";
+"PrePermissionCameraTitle" = "RetroBox이(가) 카메라에 접근하도록 허용하시겠습니까?";
 "PrePermissionCameraMessage" = "접근 권한 허용 시 카메라로 촬영한 사진을 게임 커버로 사용할 수 있습니다";
 "PrePermissionCameraCancel" = "나중에";
 "PrePermissionCameraConfirm" = "허용";
-"DeniedPermissionCameraTitle" = "Manic EMU이(가) 카메라에 접근할 수 없습니다!";
-"DeniedPermissionCameraMessage" = "게임 커버 촬영을 위해 Manic EMU에 카메라 접근 권한이 필요합니다!";
+"DeniedPermissionCameraTitle" = "RetroBox이(가) 카메라에 접근할 수 없습니다!";
+"DeniedPermissionCameraMessage" = "게임 커버 촬영을 위해 RetroBox에 카메라 접근 권한이 필요합니다!";
 "DeniedPermissionCameraCancel" = "아니오";
 "DeniedPermissionCameraConfirm" = "설정으로 이동";
-"DeniedPermissionMicTitle" = "Manic EMU이(가) 마이크를 사용할 수 없습니다";
-"DeniedPermissionMicMessage" = "일부 DS 게임 기능 제한을 방지하려면 Manic EMU에 마이크 접근 권한이 필요합니다!";
+"DeniedPermissionMicTitle" = "RetroBox이(가) 마이크를 사용할 수 없습니다";
+"DeniedPermissionMicMessage" = "일부 DS 게임 기능 제한을 방지하려면 RetroBox에 마이크 접근 권한이 필요합니다!";
 "DeniedPermissionMicCancel" = "아니오";
 "DeniedPermissionMicConfirm" = "설정으로 이동";
 
@@ -434,7 +434,7 @@
 "RenderRightEyeDesc" = "오른쪽 눈 렌더링 비활성화 시 일부 게임 성능이 향상되지만 화면 깜빡임 문제가 발생할 수 있음";
 "DisableTitle" = "비활성화";
 "EnableTitle" = "활성화";
-"AICoverSearchDesc" = "비영어 검색 감지. 프리미엄 업그레이드 시 Manic EMU의 AI 기술로 다국어 검색 지원";
+"AICoverSearchDesc" = "비영어 검색 감지. 프리미엄 업그레이드 시 RetroBox의 AI 기술로 다국어 검색 지원";
 "MaxTextSizeAllowDesc" = "최대 %@자까지 지원";
 
 "PlatformSelectionTitle" = "실행 플랫폼 선택";
@@ -468,12 +468,12 @@
 "ReadConfigFileFailed" = "설정 파일을 읽을 수 없음";
 "SwitchEmulationCore" = "코어 전환";
 "SwitchEmulationCoreDetail" = "%@ 에뮬레이션 코어 전환\n코어 전환 시 이전 코어에서 생성된 세이브 파일을 읽을 수 없게 됩니다. 접근하려면 원래 코어로 전환하세요";
-"NewSkinDesc" = "Manic EMU는 .manicskin 및 .deltaskin .gammaskin 형식의 스킨을 지원합니다. 참고: 가져온 스킨은 현재 플랫폼과 호환되어야 하며, 그렇지 않으면 스킨 목록에 표시되지 않습니다.\n또한 타사 스킨 커뮤니티 접근을 제공합니다. 이들은 Manic EMU와 공식적으로 연관되지 않았습니다. 스킨 다운로드 시 각 사이트의 서비스 약관을 준수하세요";
+"NewSkinDesc" = "RetroBox는 .manicskin 및 .deltaskin .gammaskin 형식의 스킨을 지원합니다. 참고: 가져온 스킨은 현재 플랫폼과 호환되어야 하며, 그렇지 않으면 스킨 목록에 표시되지 않습니다.\n또한 타사 스킨 커뮤니티 접근을 제공합니다. 이들은 RetroBox와 공식적으로 연관되지 않았습니다. 스킨 다운로드 시 각 사이트의 서비스 약관을 준수하세요";
 "VisitSite" = "%@ 방문";
 "OpenFile" = "파일 열기";
 "WebViewDownloadBegin" = "다운로드 시작됨";
 "RespectSilentMode" = "무음 모드 준수";
-"RespectSilentModeDesc" = "활성화 시, Manic EMU는 무음 모드가 아닐 때만 오디오를 재생합니다";
+"RespectSilentModeDesc" = "활성화 시, RetroBox는 무음 모드가 아닐 때만 오디오를 재생합니다";
 "SimulateBlowingTitle" = "불기 시뮬레이션";
 "PaletteTitle" = "팔레트";
 "SkinResetForAll" = "모든 플랫폼 스킨 초기화";
@@ -587,8 +587,8 @@
 "Ascending" = "오름차순";
 "Descending" = "내림차순";
 "JumpTips" = "제3자 페이지 열기";
-"ThirdPartGameInfoTips" = "게임 정보는 제3자가 제공합니다.自身의判断で利用し、プラットフォームのルールに従ってください。Manic EMU가 게임을 자동으로 인식하지 않으면 검색하여 수동으로 찾으세요.";
-"NotSupportHardcore" = "이 게임에서는 하드코어 모드가 비활성화되어 있습니다. Manic EMU가 RetroAchievements에서 인증받지 않았거나 이 게임이 하드코어 모드를 지원하지 않을 수 있습니다.";
+"ThirdPartGameInfoTips" = "게임 정보는 제3자가 제공합니다.自身의判断で利用し、プラットフォームのルールに従ってください。RetroBox가 게임을 자동으로 인식하지 않으면 검색하여 수동으로 찾으세요.";
+"NotSupportHardcore" = "이 게임에서는 하드코어 모드가 비활성화되어 있습니다. RetroBox가 RetroAchievements에서 인증받지 않았거나 이 게임이 하드코어 모드를 지원하지 않을 수 있습니다.";
 "FilesImporterErrorBadCue" = "%@ 가져오기 실패. 파일이 잘못되었거나 UTF-8로 인코딩되지 않았을 수 있습니다. 형식을 확인하세요.";
 "Leaderboard" = "리더보드";
 "LeaderboardStart" = "리더보드 시작: ";
@@ -645,7 +645,7 @@
 "GameListBackgroundUpload" = "업로드";
 "GameplayManuals" = "게임 설명서";
 "GameplayManualsNoExists" = "이 게임에 사용 가능한 설명서가 없습니다.";
-"GameplayManualsDesc" = "설명서를 추가하려면 PDF 파일을 Manic EMU 앱에 넣으세요. 삭제하려면 파일 > Manic EMU > Manuals로 이동하여 파일을 삭제하세요.";
+"GameplayManualsDesc" = "설명서를 추가하려면 PDF 파일을 RetroBox 앱에 넣으세요. 삭제하려면 파일 > RetroBox > Manuals로 이동하여 파일을 삭제하세요.";
 "CleanUnsupportSkins" = "지원되지 않는 스킨 정리";
 "NotFoundUnsupportSkins" = "지원되지 않는 스킨을 찾을 수 없습니다.";
 "UnsupportSkinsDesc" = "다음 스킨은 이 기기에서 지원되지 않습니다:\n%@참고: 제거하면 iCloud로 동기화된 다른 기기에서도 이러한 스킨이 삭제됩니다.";
@@ -724,7 +724,7 @@
 "Shaders" = "셰이더";
 "DownloadRetroArchShaders" = "RetroArch에서 셰이더를 다운로드하시겠습니까? 완료되면 RetroArch 셰이더 카테고리가 자동으로 새로고침됩니다. 다운로드 관리자에서 언제든지 이 작업을 취소할 수 있습니다.";
 "RetroArchShaderUnzipFailed" = "%@의 압축을 풀 수 없습니다. 다운로드 중 파일이 손상되었을 수 있습니다. 다시 다운로드해 보세요.";
-"ImportShader" = "셰이더 파일을 ‘Manic EMU-Shaders’ 폴더에 넣고, 이 페이지를 다시 열어 셰이더를 새로고침하고 로드하세요.";
+"ImportShader" = "셰이더 파일을 ‘RetroBox-Shaders’ 폴더에 넣고, 이 페이지를 다시 열어 셰이더를 새로고침하고 로드하세요.";
 "CustomShaderDesc" = "기존 셰이더를 편집하여 사용자 지정 셰이더를 만듭니다.";
 "AppendShadersTitle" = "셰이더 추가";
 "AppendShadersDetail" = "현재 셰이더 스택의 앞이나 뒤에 셰이더를 추가할 수 있습니다";
@@ -798,7 +798,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "Width" = "너비";
 "Height" = "높이";
 "ScreenSize" = "화면 크기";
-"J2MESettingsTips" = "JAR 표준의 차이로 인해 Manic EMU가 올바른 화면 해상도나 방향을 항상 감지하지 못할 수 있습니다. 최상의 디스플레이 결과를 얻으려면 수동으로 구성할 수 있습니다.";
+"J2MESettingsTips" = "JAR 표준의 차이로 인해 RetroBox가 올바른 화면 해상도나 방향을 항상 감지하지 못할 수 있습니다. 최상의 디스플레이 결과를 얻으려면 수동으로 구성할 수 있습니다.";
 "J2MEScreenChange" = "J2ME 화면 설정이 저장되었습니다. 변경 사항을 즉시 적용하려면 게임을 재설정해야 합니다. 저장되지 않은 진행 상황은 손실될 수 있습니다. 지금 재설정하시겠습니까?";
 "Later" = "나중에";
 "ResetImmediately" = "지금 재설정";
@@ -806,17 +806,17 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "ZipHandlerTitle" = "ZIP 파일 처리";
 "ZipHandlerDetail" = "일부 플랫폼(DOS, Arcade 등)은 .zip 파일에서 직접 ROM을 로드할 수 있습니다. 다른 플랫폼의 경우 .zip 안의 ROM은 가져오기 전에 추출해야 합니다.\n\n선택된 파일은 추출되어 개별적으로 가져오며, 선택되지 않은 파일은 단일 ZIP ROM으로 가져옵니다.";
 "InsertDisc" = "디스크 넣기";
-"InsertDiscAlert" = "라이브러리에서 동일한 플랫폼의 다른 게임을 선택하거나 파일 앱에서 디스크 파일을 선택하여 디스크를 넣을 수 있습니다. iOS 파일 시스템 제한으로 인해 파일 앱에서 선택한 디스크 파일은 Manic EMU의 캐시로 복사됩니다.";
+"InsertDiscAlert" = "라이브러리에서 동일한 플랫폼의 다른 게임을 선택하거나 파일 앱에서 디스크 파일을 선택하여 디스크를 넣을 수 있습니다. iOS 파일 시스템 제한으로 인해 파일 앱에서 선택한 디스크 파일은 RetroBox의 캐시로 복사됩니다.";
 "InsertDiscFailed" = "디스크 넣기 실패";
 "GenerateHomeMenu" = "홈 메뉴 생성";
 "SkinSoundEffects" = "스킨 사운드 효과";
 "Pretendo" = "Pretendo 네트워크";
 "BadIpAddress" = "잘못된 IP 주소입니다. 다시 시도하세요.";
 "ArticBaseSettings" = "Artic Base 설정";
-"ArticBaseDesc" = "Artic Base는 Azahar 팀이 개발했으며, 실제 3DS 기기에 고유한 데이터를 Manic EMU로 전송할 수 있게 해줍니다. 이 데이터는 네트워크 기능을 활성화하는 데 필요합니다.\n\n아래 단계에 따라 전송을 완료하세요:\n1. 3DS에 %@을(를) 설치하고 서비스를 시작하세요.\n2. Manic EMU와 3DS가 동일한 네트워크에 연결되어 있는지 확인하세요.\n3. 3DS 화면에 표시된 IP 주소를 아래에 입력하세요.\n4. \"전송 시작\"을 탭하고 시스템 업데이트를 완료하세요.\n\n이 단계를 완료하면 라이브러리에 Home Menu 항목이 나타납니다.";
-"ArticBaseHeadsUp" = "실제 기기에서 데이터를 가져오면 Manic EMU의 기존 3DS 데이터를 덮어쓰고 예기치 않은 문제가 발생할 수 있습니다. 중요한 저장 데이터가 있다면 계속하기 전에 Manic EMU - 3DS 디렉터리를 백업하는 것이 좋습니다.";
+"ArticBaseDesc" = "Artic Base는 Azahar 팀이 개발했으며, 실제 3DS 기기에 고유한 데이터를 RetroBox로 전송할 수 있게 해줍니다. 이 데이터는 네트워크 기능을 활성화하는 데 필요합니다.\n\n아래 단계에 따라 전송을 완료하세요:\n1. 3DS에 %@을(를) 설치하고 서비스를 시작하세요.\n2. RetroBox와 3DS가 동일한 네트워크에 연결되어 있는지 확인하세요.\n3. 3DS 화면에 표시된 IP 주소를 아래에 입력하세요.\n4. \"전송 시작\"을 탭하고 시스템 업데이트를 완료하세요.\n\n이 단계를 완료하면 라이브러리에 Home Menu 항목이 나타납니다.";
+"ArticBaseHeadsUp" = "실제 기기에서 데이터를 가져오면 RetroBox의 기존 3DS 데이터를 덮어쓰고 예기치 않은 문제가 발생할 수 있습니다. 중요한 저장 데이터가 있다면 계속하기 전에 RetroBox - 3DS 디렉터리를 백업하는 것이 좋습니다.";
 "StartTransfer" = "전송 시작";
-"PretendoNimbusDesc" = "Pretendo는 무료 오픈 소스 Nintendo 3DS 온라인 서비스 대체품으로, 공식 서버가 종료된 후에도 계속 온라인 플레이를 할 수 있게 해줍니다.\n\nNimbus 도구를 사용하면 네트워크를 쉽게 Pretendo로 전환할 수 있습니다. 사용 가능할 때 \"Nimbus 설치\"를 탭하면 Manic EMU가 자동으로 Home Menu에 설치합니다.";
+"PretendoNimbusDesc" = "Pretendo는 무료 오픈 소스 Nintendo 3DS 온라인 서비스 대체품으로, 공식 서버가 종료된 후에도 계속 온라인 플레이를 할 수 있게 해줍니다.\n\nNimbus 도구를 사용하면 네트워크를 쉽게 Pretendo로 전환할 수 있습니다. 사용 가능할 때 \"Nimbus 설치\"를 탭하면 RetroBox가 자동으로 Home Menu에 설치합니다.";
 "InstallNimbus" = "Nimbus 설치";
 "InstallNimbusSuccess" = "Nimbus가 성공적으로 설치되었습니다!";
 "HomeMenuDesc" = "아래 버튼을 사용하여 Home Menu를 엽니다. 그런 다음 Nimbus 설정으로 이동하여 Pretendo 네트워크로 전환하고, 설정을 열어 \"Nintendo Network ID\"를 선택하고 Pretendo 계정으로 로그인하세요.\n\n그러면 Home Menu에서 실행하거나 Azahar 코어로 실행하는 모든 게임이 Pretendo 네트워크를 사용합니다.\n\nHome Menu 항목이 누락된 경우 이 기능이 자동으로 다시 생성하려고 시도합니다.";
@@ -839,7 +839,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "ThemeManufacturerOrderTitle" = "제조사 순서";
 "ArticBaseHomeMenuFailed" = "시스템 업데이트가 성공적으로 완료되지 않은 것 같습니다. Home Menu 항목을 생성할 수 없었습니다. 데이터 전송을 다시 시도하세요.";
 "ArticBaseHomeMenuSuccess" = "Home Menu 항목이 성공적으로 생성되었습니다. 다음 단계를 진행하세요.";
-"NandImportHeadsUp" = "실제 3DS 기기에서 Manic EMU로 데이터를 전송하려는 경우 Artic Base 기능을 사용하는 것이 좋습니다.";
+"NandImportHeadsUp" = "실제 3DS 기기에서 RetroBox로 데이터를 전송하려는 경우 Artic Base 기능을 사용하는 것이 좋습니다.";
 "ContineFilesImport" = "가져오기 계속";
 "OpenPage" = "%@ 열기";
 "MappingKeyboardInput" = "키보드 입력 매핑";
@@ -861,7 +861,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "CoreSettings" = "코어 설정";
 "ShareSaveState" = "세이브 스테이트 내보내기";
 "ImportSaveState" = "세이브 스테이트 가져오기";
-"SaveStateDesc" = "세이브 스테이트는 시스템의 정확한 메모리를 에뮬레이터 수준에서 기록한 스냅샷이에요. 불러오기가 성공하는지는 만들 때 사용한 기기와 코어 버전에 따라 달라요. 다른 기기나 에뮬레이터에서 불러오면 실패하거나 문제가 생길 수 있어요. 백업으로 사용하고, 같은 버전의 Manic EMU에서 가져오세요.";
+"SaveStateDesc" = "세이브 스테이트는 시스템의 정확한 메모리를 에뮬레이터 수준에서 기록한 스냅샷이에요. 불러오기가 성공하는지는 만들 때 사용한 기기와 코어 버전에 따라 달라요. 다른 기기나 에뮬레이터에서 불러오면 실패하거나 문제가 생길 수 있어요. 백업으로 사용하고, 같은 버전의 RetroBox에서 가져오세요.";
 "SaveStateRemove" = "세이브 스테이트 삭제";
 "FastForward" = "배속";
 "Haptics" = "햅틱";
@@ -889,7 +889,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "NotSupportCheatCodes" = "이 치트 코드 형식은 지원하지 않아요.";
 "AddBookMarkSuccess" = "북마크를 추가했어요. 다음에는 이 페이지가 기본으로 열려요.";
 "SearchCheatCodes" = "치트 코드 검색";
-"JumpThirdPartAlert" = "타사 커뮤니티를 열려고 해요. 이 사이트들은 Manic EMU가 운영하지 않아요. 자료를 사용할 때는 해당 서비스 약관을 지켜 주세요.";
+"JumpThirdPartAlert" = "타사 커뮤니티를 열려고 해요. 이 사이트들은 RetroBox가 운영하지 않아요. 자료를 사용할 때는 해당 서비스 약관을 지켜 주세요.";
 "GlobalSettingAlert" = "전역 설정을 편집하고 있어요. 게임 또는 플랫폼 설정을 덮어쓰게 돼요. 계속할까요?";
 "GameOptionsSortDesc" = "사용 가능한 메뉴 동작이 아래에 모두 표시돼요. 길게 눌러 그룹으로 나누고 순서를 바꿀 수 있어요. 게임 내 메뉴는 이 배치를 따라요.";
 "GamePlayShortcut" = "게임 바로가기";
@@ -910,10 +910,10 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "DynamicBackground" = "동적 배경";
 "CarouselStyle" = "캐러셀 스타일";
 "AddDynamicBackground" = "동적 배경 추가";
-"DynamicBackgroundDesc" = "Manic EMU의 동적 배경은 GLSL ShaderToy 스크립트를 사용해요. 아래 버튼으로 추가하거나, .glsl 파일을 Manic EMU - Assets 폴더에 넣으세요.\n성능상의 이유로 단일 Image 스크립트만 지원해요. 복잡한 스크립트는 기기 배터리 소모나 발열을 일으킬 수 있으니 주의하세요.";
+"DynamicBackgroundDesc" = "RetroBox의 동적 배경은 GLSL ShaderToy 스크립트를 사용해요. 아래 버튼으로 추가하거나, .glsl 파일을 RetroBox - Assets 폴더에 넣으세요.\n성능상의 이유로 단일 Image 스크립트만 지원해요. 복잡한 스크립트는 기기 배터리 소모나 발열을 일으킬 수 있으니 주의하세요.";
 "All" = "전체";
 "CheckMetadata" = "메타데이터 보기";
-"MetadataDesc" = "Manic EMU에는 게임 메타데이터가 내장되어 있어요. 여기에서 보거나 편집할 수 있어요. 현재 ROM이 맞지 않으면 메타데이터 검색으로 유사 검색을 해 보세요.";
+"MetadataDesc" = "RetroBox에는 게임 메타데이터가 내장되어 있어요. 여기에서 보거나 편집할 수 있어요. 현재 ROM이 맞지 않으면 메타데이터 검색으로 유사 검색을 해 보세요.";
 "Developer" = "개발사";
 "Publisher" = "퍼블리셔";
 "ESRBRating" = "ESRB 등급";
@@ -926,7 +926,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "HideGameRatingIcon" = "등급 아이콘 숨기기";
 "Unknown" = "알 수 없음";
 "BoxArt" = "커버";
-"BoxArtDesc" = "커버 아트는 게임 패키지의 표준 이미지예요. Manic EMU는 대부분의 화면에서 이를 사용해요.";
+"BoxArtDesc" = "커버 아트는 게임 패키지의 표준 이미지예요. RetroBox는 대부분의 화면에서 이를 사용해요.";
 "Icon" = "아이콘";
 "IconDesc" = "강제 정사각 비율처럼 정사각형 아트가 필요할 때 표시돼요.";
 "Banner" = "배너";
@@ -1015,7 +1015,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "WiiKeysBinDesc" = "Wii 게임을 플레이하려면 BootMii 형식의 keys.bin이 필요해요.";
 "WiimoteSideways" = "Wiimote 가로 잡기";
 "DolphinCoreWraning" = "현재 dolphin 코어의 JITless 성능 한계로 인해, 게임 에뮬레이션 중 기기가 뜨거워지고 끊김이나 프레임 드롭이 발생할 수 있어요. 그래도 뒤에서 많은 영웅들이 열심히 최적화하고 있으니, 조금씩 나아지겠죠?";
-"DolphinSaveTips" = "파일 앱에서 Manic EMU - dolphin-emu - User를 열어 세이브 파일을 직접 관리해 주세요.";
+"DolphinSaveTips" = "파일 앱에서 RetroBox - dolphin-emu - User를 열어 세이브 파일을 직접 관리해 주세요.";
 "AchievementsSubset" = "업적 세트";
 "AchievementsSelectSubset" = "업적 세트 선택";
 "AchievementsBaseSet" = "기본 세트";
@@ -1023,13 +1023,13 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "AchievementsNoSubset" = "이 게임에는 추가 업적 세트가 없어요. retroachievements.org에서 이 게임의 서브세트를 켤 수 있어요.\n\nMultiset이 켜진 게임은 세트 선택 옆에 「Subset Configuration」 버튼이 표시돼요. 이 버튼으로 게임의 세트를 켜거나 끌 수 있어요.";
 "AchievementsMultiSetsGuide" = "여기에서는 표시할 업적 목록만 바꿔요. 선택한 세트를 바꿔도 플레이 중 모든 세트에서 업적을 획득하는 데는 영향이 없어요.";
 "GoToSettings" = "설정으로 이동";
-"SymbianSaveTips" = "Symbian 앱은 공통 세이브 형식이 없어요. 파일 앱에서 Manic EMU - EKA2L1을 열어 세이브 파일을 직접 관리해 주세요.";
-"DCSaveTips" = "Dreamcast는 VMU 메모리 카드에 게임 진행을 저장해요. 파일 앱에서 Manic EMU - Flycast - dc를 열어 세이브 파일을 직접 관리해 주세요.";
-"DoomSaveTips" = "파일 앱에서 Manic EMU - PrBoom - doom을 열어 세이브 파일을 직접 관리해 주세요.";
+"SymbianSaveTips" = "Symbian 앱은 공통 세이브 형식이 없어요. 파일 앱에서 RetroBox - EKA2L1을 열어 세이브 파일을 직접 관리해 주세요.";
+"DCSaveTips" = "Dreamcast는 VMU 메모리 카드에 게임 진행을 저장해요. 파일 앱에서 RetroBox - Flycast - dc를 열어 세이브 파일을 직접 관리해 주세요.";
+"DoomSaveTips" = "파일 앱에서 RetroBox - PrBoom - doom을 열어 세이브 파일을 직접 관리해 주세요.";
 "ContinuedAlert" = "정말 %@할까요? 저장하지 않은 게임 진행은 사라져요!";
 "BackgroundMusic" = "배경 음악";
 "SoundEffects" = "효과음";
-"BackgroundMusicDesc" = "아래 버튼으로 곡을 추가하거나, .m4a / .aac / .mp3 / .wav 파일을 Manic EMU - Assets 폴더에 넣으세요.\n파일 이름은 곡 제목(작곡가) 형식으로 지정하세요.";
+"BackgroundMusicDesc" = "아래 버튼으로 곡을 추가하거나, .m4a / .aac / .mp3 / .wav 파일을 RetroBox - Assets 폴더에 넣으세요.\n파일 이름은 곡 제목(작곡가) 형식으로 지정하세요.";
 "AddBackgroundMusic" = "배경 음악 추가";
 "CoverScraping" = "커버 수집";
 "CoverScrapingDesc" = "SteamGridDB에서 커버, 아이콘, 배너를 자동으로 가져와요.";
@@ -1050,7 +1050,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "CoverScrapingStat" = "%@: %d개 업데이트, %d개 건너뜀, %d개 실패";
 "FetchGamesFromARMSX2" = "ARMSX2에서 게임 가져오기";
 "CPUEmulationMethod" = "CPU 에뮬레이션 방식";
-"DolphinCPUDesc" = "JIT를 사용할 수 없을 때 코어는 인터프리터 모드로 동작해요.\nCached Interpreter: 공식 인터프리터예요. 더 정확하지만 성능 부담도 더 커요.\nManic Interpreter: Manic EMU의 인터프리터예요. 공격적인 최적화로 더 빠르지만 오류도 더 생길 수 있어요.";
+"DolphinCPUDesc" = "JIT를 사용할 수 없을 때 코어는 인터프리터 모드로 동작해요.\nCached Interpreter: 공식 인터프리터예요. 더 정확하지만 성능 부담도 더 커요.\nManic Interpreter: RetroBox의 인터프리터예요. 공격적인 최적화로 더 빠르지만 오류도 더 생길 수 있어요.";
 
 "EnableJITSuccess" = "JIT를 성공적으로 켰습니다";
 "JitMethod" = "JIT 방식";
@@ -1059,7 +1059,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "JitActiveDebugger" = "활성 디버거";
 "JitDebuggerNotAttached" = "연결되지 않음";
 "JitExternalDebuggerAttached" = "외부 디버거가 이미 연결되어 있습니다. 먼저 외부 디버거를 종료한 뒤 내장 디버거를 다시 시도하세요.";
-"JitMethodExternalInfo" = "StikDebug를 열어 이 앱에 연결합니다. 이후 StikDebug가 Manic EMU를 JIT가 켜진 상태로 다시 실행합니다.";
+"JitMethodExternalInfo" = "StikDebug를 열어 이 앱에 연결합니다. 이후 StikDebug가 RetroBox를 JIT가 켜진 상태로 다시 실행합니다.";
 "JitMethodBuiltInInfo" = "내장 디버거 사용 방법:\n1. idevice_pair로 원격 페어링 파일을 생성(lockdown 파일은 실패합니다)한 뒤 가져오세요.\n2. (선택) iOS 26.0 이상이며 iPhone 12(A14) 이후 기종에서는 디버그 네트워크용 LocalDevVPN도 필요합니다. LocalDevVPN에 연결한 다음 근처 Wi-Fi에 연결하거나, 셀룰러 → VPN → 에어플레인 모드를 사용하세요.\n3. JIT를 켜세요.\n\n연결을 재설정하려면 새 원격 페어링 파일을 만들어 다시 가져오세요. 그래도 실패하면 기기를 재시동하세요.";
 "JitPairingNotImported" = "가져오지 않음";
 "JitImportPairingFile" = "페어링 파일 가져오기";
@@ -1178,7 +1178,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "LeaderboardSubmittedValue" = "기록: %@";
 "TVFeatureUnavailable" = "이 기능은 Apple TV에서 사용할 수 없습니다.";
 "TVScanToOpen" = "iPhone 또는 iPad로 스캔하여 이 페이지를 엽니다.";
-"TVModeSelectWelcome" = "Manic EMU에 오신 것을 환영합니다";
+"TVModeSelectWelcome" = "RetroBox에 오신 것을 환영합니다";
 "TVModeSelectTitle" = "라이브러리를 저장할 위치 선택";
 "TVModeReselectHint" = "나중에 ‘설정’에서 다시 선택할 수 있습니다.";
 "TVModeTransferTitle" = "iPhone / iPad";
@@ -1198,16 +1198,16 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "TVRecoverPartialTitle" = "복원할 수 없는 게임이 있습니다";
 "TVRecoverPartialDetail" = "이 게임은 사용할 수 있는 출처가 없어 다시 가져와야 합니다.\n%@";
 "TVTransferPairTitle" = "iPhone 또는 iPad에 연결";
-"TVTransferPairGuide" = "iPhone 또는 iPad에서 Manic EMU › 설정 › Apple TV를 엽니다. 아래에서 해당 기기를 선택한 다음, iPhone 또는 iPad에 표시된 코드를 입력하세요.";
+"TVTransferPairGuide" = "iPhone 또는 iPad에서 RetroBox › 설정 › Apple TV를 엽니다. 아래에서 해당 기기를 선택한 다음, iPhone 또는 iPad에 표시된 코드를 입력하세요.";
 "TVTransferPairedHosts" = "페어링된 기기";
 "TVTransferNearbyHosts" = "주변 기기";
 "TVTransferSearching" = "검색 중…";
 "TVTransferForgetHost" = "지우기";
 "TVTransferForgetConfirm" = "이 기기를 지울까요? 새 코드로 다시 페어링해야 합니다.";
-"TVTransferCodeStepOpen" = "iPhone 또는 iPad에서 Manic EMU 열기";
+"TVTransferCodeStepOpen" = "iPhone 또는 iPad에서 RetroBox 열기";
 "TVTransferCodeStepSettings" = "설정 › Apple TV로 이동";
 "TVTransferCodeStepEnter" = "이 Apple TV를 선택하고 코드 입력";
-"TVTransferErrorUnreachable" = "기기에 연결할 수 없습니다. 해당 기기에서 Manic EMU가 열려 있고, 둘 다 같은 네트워크에 있는지 확인해 주세요.";
+"TVTransferErrorUnreachable" = "기기에 연결할 수 없습니다. 해당 기기에서 RetroBox가 열려 있고, 둘 다 같은 네트워크에 있는지 확인해 주세요.";
 "TVTransferErrorVersion" = "버전이 일치하지 않습니다(iPhone 또는 iPad %1$@, Apple TV %2$@). 두 앱을 같은 버전으로 업데이트하세요.";
 "TVTransferErrorWrongCode" = "코드가 올바르지 않습니다. iPhone 또는 iPad의 코드를 확인한 뒤 다시 시도하세요.";
 "TVTransferErrorServer" = "기기에서 요청을 완료할 수 없습니다. 다시 시도해 주세요.";
@@ -1287,12 +1287,12 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "ICloudSyncWaitingNetwork" = "네트워크 대기 중";
 "ICloudSyncAccountUnavailable" = "iCloud 계정을 사용할 수 없음";
 "ICloudSyncZoneDeletedTitle" = "iCloud 데이터가 삭제됨";
-"ICloudSyncZoneDeletedDetail" = "iCloud에 있던 Manic EMU 데이터가 삭제되었습니다. iCloud 설정에서 삭제되었을 수 있습니다. 동기화가 중지되었습니다. 이 기기의 파일을 iCloud에 다시 업로드하거나 iCloud 동기화를 끄세요.";
+"ICloudSyncZoneDeletedDetail" = "iCloud에 있던 RetroBox 데이터가 삭제되었습니다. iCloud 설정에서 삭제되었을 수 있습니다. 동기화가 중지되었습니다. 이 기기의 파일을 iCloud에 다시 업로드하거나 iCloud 동기화를 끄세요.";
 "ICloudSyncZoneDeletedReupload" = "다시 업로드";
 "ICloudSyncZoneDeletedTurnOff" = "동기화 끄기";
-"ICloudSyncNeedsAppUpdate" = "일부 파일은 더 새로운 버전의 Manic EMU가 필요합니다";
+"ICloudSyncNeedsAppUpdate" = "일부 파일은 더 새로운 버전의 RetroBox가 필요합니다";
 "ICloudFileManager" = "iCloud 파일";
-"iCloudDisableDetail" = "설정 > [사용자 이름] > iCloud에서 Manic EMU의 iCloud를 켜세요.";
+"iCloudDisableDetail" = "설정 > [사용자 이름] > iCloud에서 RetroBox의 iCloud를 켜세요.";
 "ICloudROMSyncDesc" = "ROM 동기화는 기본적으로 켜져 있습니다. 끄면 이후 업로드가 중지됩니다. iCloud에 있는 기존 복사본을 삭제할지 선택할 수 있습니다. 로컬 파일은 이 기기에 남습니다.";
 "ICloudROMRemoveDriveTitle" = "iCloud에서 삭제할까요?";
 "ICloudROMRemoveDriveDetail" = "공간을 확보하기 위해 iCloud 복사본만 삭제합니다. ROM은 이 기기에 남습니다. 이미 다운로드한 다른 기기도 각자의 로컬 복사본을 유지합니다.";
@@ -1311,7 +1311,7 @@ PlayCase는 액세서리 및 스킨 호환성을 고려하여 제작된 고품�
 "PS2ViewNotReady" = "게임 화면이 아직 준비되지 않았습니다.";
 "Ps2CheatDownloadNotPnach" = "다운로드한 파일은 .pnach 파일이 아닙니다.";
 "Ps2CheatEmptyDetail" = ".pnach 파일을 가져옵니다. 대괄호로 묶인 각 구역이 치트 코드 하나가 됩니다.";
-"PS2SaveTips" = "파일 앱에서 Manic EMU - PCSX2 - memcards를 열어 세이브 파일을 직접 관리하세요.";
+"PS2SaveTips" = "파일 앱에서 RetroBox - PCSX2 - memcards를 열어 세이브 파일을 직접 관리하세요.";
 "PSVEnterZRIF" = "zRIF 입력";
 "PSVUploadLicense" = "work.bin 또는 .rif 가져오기";
 "PSVEncryptionTitle" = "암호화된 패키지";

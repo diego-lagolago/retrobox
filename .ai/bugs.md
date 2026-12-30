@@ -1,4 +1,4 @@
-# Retrobox — Bugs
+# RetroBox — Bugs
 
 > **Inhalt:** Offene Fehler. Erledigte Bugs stehen vollständig in [`bugs-done.md`](./bugs-done.md), hier bleibt nur eine Referenzzeile. Ablauf: [`task-tracking.md`](./standards/task-tracking.md).
 

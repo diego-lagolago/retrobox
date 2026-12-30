@@ -6,12 +6,12 @@
   Copyright © 2024 Manic EMU. All rights reserved.
 */
 
-"CFBundleDisplayName" = "Manic EMU";
+"CFBundleDisplayName" = "RetroBox";
 
 // Permission
 "NSPhotoLibraryAddUsageDescription" = "Sta toegang toe om gamescreenshots op te slaan in je fotobibliotheek en afbeeldingen te selecteren als gamecover";
 "NSPhotoLibraryUsageDescription" = "Sta toegang toe om gamescreenshots op te slaan in je fotobibliotheek en afbeeldingen te selecteren als gamecover";
-"NSMicrophoneUsageDescription" = "Manic EMU heeft toegang tot je microfoon nodig, anders kunnen sommige DS-gamefuncties beperkt worden!";
-"NSCameraUsageDescription" = "Manic EMU heeft toegang tot je camera nodig om gamecovers te kunnen maken!";
+"NSMicrophoneUsageDescription" = "RetroBox heeft toegang tot je microfoon nodig, anders kunnen sommige DS-gamefuncties beperkt worden!";
+"NSCameraUsageDescription" = "RetroBox heeft toegang tot je camera nodig om gamecovers te kunnen maken!";
 
-"NSLocalNetworkUsageDescription" = "Manic EMU gebruikt uw lokale netwerk om uw iPhone, iPad en Apple TV te verbinden, gedeelde netwerkmappen te openen en andere spelers te vinden voor online games.";
+"NSLocalNetworkUsageDescription" = "RetroBox gebruikt uw lokale netwerk om uw iPhone, iPad en Apple TV te verbinden, gedeelde netwerkmappen te openen en andere spelers te vinden voor online games.";

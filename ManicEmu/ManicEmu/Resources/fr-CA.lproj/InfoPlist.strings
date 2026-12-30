@@ -5,11 +5,11 @@
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 Manic EMU. All rights reserved.
 */
-"CFBundleDisplayName" = "Manic EMU";
+"CFBundleDisplayName" = "RetroBox";
 //Permission
 "NSPhotoLibraryAddUsageDescription" = "Autoriser l'accès permet d'enregistrer des captures d'écran de jeu dans l'album photo et de sélectionner des images comme couvertures de jeu";
 "NSPhotoLibraryUsageDescription" = "Autoriser l'accès permet d'enregistrer des captures d'écran de jeu dans l'album photo et de sélectionner des images comme couvertures de jeu";
-"NSMicrophoneUsageDescription" = "Vous devez autoriser Manic EMU à accéder au microphone, sinon certaines fonctionnalités des jeux DS pourraient être limitées !";
-"NSCameraUsageDescription" = "L'autorisation d'accès à l'album photo est requise pour Manic EMU afin de pouvoir photographier des couvertures de jeu !";
+"NSMicrophoneUsageDescription" = "Vous devez autoriser RetroBox à accéder au microphone, sinon certaines fonctionnalités des jeux DS pourraient être limitées !";
+"NSCameraUsageDescription" = "L'autorisation d'accès à l'album photo est requise pour RetroBox afin de pouvoir photographier des couvertures de jeu !";
 
-"NSLocalNetworkUsageDescription" = "Manic EMU utilise votre réseau local pour relier votre iPhone, votre iPad et votre Apple TV, accéder aux partages de réseau et trouver d'autres joueurs pour les jeux en ligne.";
+"NSLocalNetworkUsageDescription" = "RetroBox utilise votre réseau local pour relier votre iPhone, votre iPad et votre Apple TV, accéder aux partages de réseau et trouver d'autres joueurs pour les jeux en ligne.";

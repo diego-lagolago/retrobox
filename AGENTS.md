@@ -4,7 +4,7 @@ Dünner Index für alle Agenten. Hier stehen nur Projekt-Kommandos, Leseleitfade
 
 ## Projekt
 
-Retrobox ist ein Fork von Manic EMU (`Manic-EMU/ManicEMU`), einem Emulator für iPhone, iPad und Apple TV. Ziel: Fehler beheben, vor allem bei AirPlay, und fehlende Funktionen ergänzen. Nutzung privat, das Repository ist öffentlich.
+RetroBox ist ein Fork von Manic EMU (`Manic-EMU/ManicEMU`), einem Emulator für iPhone, iPad und Apple TV. Ziel: Fehler beheben, vor allem bei AirPlay, und fehlende Funktionen ergänzen. Nutzung privat, das Repository ist öffentlich.
 
 **Stack:** Swift und UIKit, Realm, Swift Package Manager, Emulator-Kerne als fertige Frameworks, Abhängigkeiten als Git-Submodule. Versionsnummer: `APP_VERSION` in `ManicEmu/ManicEmu/Resources/Config-Base.xcconfig`.
 

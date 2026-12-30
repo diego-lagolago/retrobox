@@ -1,4 +1,4 @@
-# Retrobox — Architektur
+# RetroBox — Architektur
 
 > **Inhalt:** Wie das System aufgebaut ist und wo man ansetzt, um es zu erweitern: Module, neue Dateien, AirPlay, Submodule ändern, Updates aus dem Original, lokaler Build, Cloud-Schlüssel, Daten, Lizenz, Entscheidungen. Was die App kann: [`features.md`](./features.md). Verbindliche Regeln: [`standards/`](./standards/).
 >
@@ -7,7 +7,7 @@
 ## Überblick
 
 ```text
-Retrobox (App, dieses Repository)
+RetroBox (App, dieses Repository)
   ├─ DeltaCore (Submodul, Fork): Skins, Controller, Emulator-Rahmen, Ton-Sitzung
   ├─ Libretro (Submodul, Fork von RetroArch): lädt die meisten Kerne, zeichnet Bild, gibt Ton aus
   │    └─ Cores/*.libretro.framework: Kerne als fertige Binärdateien (Git LFS)
@@ -136,7 +136,7 @@ Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadat
 ## Lizenz
 
 - **Manic EMU steht unter AGPLv3** (`LICENSE`). Private Nutzung und private Änderungen sind ohne Auflagen erlaubt.
-- **Das Repository ist öffentlich, der Code wird damit weitergegeben.** Deshalb: AGPLv3 und Urheberhinweise bleiben, Retrobox ist als geänderte Fassung erkennbar, der eigene Code steht ebenfalls unter AGPLv3. Wer eine gebaute App weitergibt, muss den zugehörigen Quellcode anbieten.
+- **Das Repository ist öffentlich, der Code wird damit weitergegeben.** Deshalb: AGPLv3 und Urheberhinweise bleiben, RetroBox ist als geänderte Fassung erkennbar, der eigene Code steht ebenfalls unter AGPLv3. Wer eine gebaute App weitergibt, muss den zugehörigen Quellcode anbieten.
 - **Einzelne Kerne haben eigene Lizenzen**, siehe `THIRD_PARTY_NOTICES.md`. PicoDrive erlaubt keine kommerzielle Nutzung.
 - **Delta** (`rileytestut/Delta`) steht ebenfalls unter AGPLv3. Code darf übernommen werden, mit Herkunftsvermerk (Repository, Commit, Datei) und erhaltenen Urheberhinweisen.
 
@@ -178,3 +178,8 @@ Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadat
 
 - **Entscheidung:** Das iPad zeigt in jedem AirPlay-Modus das vollständige Spielbild und bleibt per Finger und Stift bedienbar. Spiele mit Touchscreen sind sonst nicht spielbar.
 - **Verworfen:** Das Spielbild wie im Original vom iPad auf den Fernseher verschieben.
+
+### E-8 Sichtbarer Name RetroBox (2026-12-30)
+
+- **Entscheidung:** Der sichtbare App-Name ist RetroBox, mit großem B. Das gilt für Homescreen, Berechtigungen, deutsche und englische Texte sowie die übrigen Sprachen, soweit dort nur der Markenname steht. Standard-Icon, Startbildschirm, Wortmarke und Dateisymbol sind die Cartridge. Interne Namen wie `ManicEmu`, URL-Schemas, Bonjour-Typen und Dateiendungen bleiben.
+- **Verworfen:** Die Schreibweise Retrobox. Ebenfalls verworfen: interne Projekt- und Bundle-Namen mit umbenennen.

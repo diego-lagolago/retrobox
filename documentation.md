@@ -1,8 +1,8 @@
-# Retrobox — Anleitung
+# RetroBox — Anleitung
 
-> **Inhalt:** Anleitung für Anwender zu den Funktionen, die Retrobox gegenüber Manic EMU ergänzt oder ändert, gegliedert nach dem Navigationsbaum der App. Funktionen des Originals, die unverändert sind, stehen hier nicht.
+> **Inhalt:** Anleitung für Anwender zu den Funktionen, die RetroBox gegenüber Manic EMU ergänzt oder ändert, gegliedert nach dem Navigationsbaum der App. Funktionen des Originals, die unverändert sind, stehen hier nicht.
 
-Retrobox spielt klassische Spiele auf iPhone, iPad und Apple TV.
+RetroBox spielt klassische Spiele auf iPhone, iPad und Apple TV. Auf dem Homescreen und in der App heißt sie RetroBox und zeigt ein Cartridge-Icon.
 
 ## Spiele
 

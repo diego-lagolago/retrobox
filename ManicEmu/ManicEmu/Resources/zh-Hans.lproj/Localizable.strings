@@ -74,7 +74,7 @@
 "ImportServiceListPasteTitle" = "读取粘贴板";
 "ImportServiceListPasteDetail" = "支持从macOS及文件应用拷贝文件";
 "ImportTopHintTitle" = "一个充满梦想与冒险的故事将从这里开始！";
-"ImportDragAndDropTips" = "将文件拖到Manic EMU的任意界面实现传输";
+"ImportDragAndDropTips" = "将文件拖到RetroBox的任意界面实现传输";
 "ImportChannelTips" = "如有疑问，加入%@获取帮助";
 "ToastConnectCloudDriveSuccess" = "连接%@成功";
 "AlertImportFilesSuccess" = "导入资源成功";
@@ -106,7 +106,7 @@
 "TimeDurationHourFormat" = "%d小时";
 "TimeDurationMinuteFormat" = "%d分钟";
 "FatalErrorTitle" = "致命错误";
-"FatalErrorDesc" = "系统资源加载失败，Manic EMU运行中可能会有重大缺陷";
+"FatalErrorDesc" = "系统资源加载失败，RetroBox运行中可能会有重大缺陷";
 "AirPlayDesc" = "马上开始冒险吧！";
 "ToastSuccess" = "保存成功";
 "ToastFailed" = "保存失败";
@@ -183,7 +183,7 @@
 "iCloudTitle" = "iCloud同步";
 "QATitle" = "常见问题";
 "FeedbackTitle" = "意见反馈";
-"ShareAppTitle" = "分享「Manic EMU」给好友";
+"ShareAppTitle" = "分享「RetroBox」给好友";
 "JoinQQTitle" = "加入QQ频道";
 "JoinTelegramTitle" = "加入Telegram";
 "ClearCacheTitle" = "清除缓存";
@@ -203,7 +203,7 @@
 "SendEmailSuccess" = "发送邮件成功";
 "SendEmailFailed" = "发送邮件失败%@";
 "iCloudTipsTitle" = "开启iCloud同步";
-"iCloudTipsDetail" = "启用iCloud同步，可以在登录了相同Apple ID的客户端上同步Manic EMU上的一切，开启同步之后你的所有数据都会上传到iCloud中，这将会占用你的iCloud存储空间，若空间不足，则会导致同步失败！同步后你的数据会存储在云端，若数据尚未下载可能你将无法正常游戏！";
+"iCloudTipsDetail" = "启用iCloud同步，可以在登录了相同Apple ID的客户端上同步RetroBox上的一切，开启同步之后你的所有数据都会上传到iCloud中，这将会占用你的iCloud存储空间，若空间不足，则会导致同步失败！同步后你的数据会存储在云端，若数据尚未下载可能你将无法正常游戏！";
 "iCloudConfirm" = "继续开启";
 
 //Play
@@ -316,7 +316,7 @@
 "AnnualMemberTitle" = "超级年会员";
 "MonthlyMemberTitle" = "月度冒险家";
 "ForeverMemberTitle" = "永久会员";
-"PurchaseVerifiedFailed" = "支付凭证无法通过校验，请保证网络通畅，重新启动Manic EMU以重新校验";
+"PurchaseVerifiedFailed" = "支付凭证无法通过校验，请保证网络通畅，重新启动RetroBox以重新校验";
 "PurchaseCancel" = "很遗憾你的支付被取消了，错失了解锁高级特性的机会";
 "PurchasePending" = "你的支付暂时被挂起，完成后续支付后，将为你开通会员";
 "PurchaseUnknown" = "支付状态未知";
@@ -336,24 +336,24 @@
 "Hi" = "嗨，";
 
 //Permission
-"PrePermissionPhotoTitle" = "是否允许 Manic EMU 访问你的相册？";
+"PrePermissionPhotoTitle" = "是否允许 RetroBox 访问你的相册？";
 "PrePermissionPhotoMessage" = "允许访问权限可以将游戏截图保存到相册以及选择相册图片作为游戏封面";
 "PrePermissionPhotoCancel" = "暂不";
 "PrePermissionPhotoConfirm" = "允许";
-"DeniedPermissionPhotoTitle" = "Manic EMU 无法访问你的相册!";
-"DeniedPermissionPhotoMessage" = "为了顺利保存游戏截图，需要你相册权限授权给 Manic EMU";
+"DeniedPermissionPhotoTitle" = "RetroBox 无法访问你的相册!";
+"DeniedPermissionPhotoMessage" = "为了顺利保存游戏截图，需要你相册权限授权给 RetroBox";
 "DeniedPermissionPhotoCancel" = "否";
 "DeniedPermissionPhotoConfirm" = "去授权";
-"PrePermissionCameraTitle" = "是否允许 Manic EMU 访问你的相机？";
+"PrePermissionCameraTitle" = "是否允许 RetroBox 访问你的相机？";
 "PrePermissionCameraMessage" = "允许访问权限可以使用相机拍摄图片作为游戏封面";
 "PrePermissionCameraCancel" = "暂不";
 "PrePermissionCameraConfirm" = "允许";
-"DeniedPermissionCameraTitle" = "Manic EMU 无法访问你的相机!";
-"DeniedPermissionCameraMessage" = "需要你相册权限授权给 Manic EMU 才能进行游戏封面拍摄!";
+"DeniedPermissionCameraTitle" = "RetroBox 无法访问你的相机!";
+"DeniedPermissionCameraMessage" = "需要你相册权限授权给 RetroBox 才能进行游戏封面拍摄!";
 "DeniedPermissionCameraCancel" = "否";
 "DeniedPermissionCameraConfirm" = "去授权";
-"DeniedPermissionMicTitle" = "Manic EMU 无法使用你的麦克风";
-"DeniedPermissionMicMessage" = "需要你将麦克风权限授权给 Manic EMU，否则部分DS游戏可能功能受限!";
+"DeniedPermissionMicTitle" = "RetroBox 无法使用你的麦克风";
+"DeniedPermissionMicMessage" = "需要你将麦克风权限授权给 RetroBox，否则部分DS游戏可能功能受限!";
 "DeniedPermissionMicCancel" = "否";
 "DeniedPermissionMicConfirm" = "去授权";
 
@@ -437,7 +437,7 @@
 "RenderRightEyeDesc" = "禁用右眼渲染可提升部分游戏的运行效率，但也可能带来游戏画面闪烁等问题";
 "DisableTitle" = "禁用";
 "EnableTitle" = "启用";
-"AICoverSearchDesc" = "检测到您尝试使用非英文进行搜索，升级高级会员后Manic EMU会使用最新的AI技术帮您实现多国语言的搜索任务";
+"AICoverSearchDesc" = "检测到您尝试使用非英文进行搜索，升级高级会员后RetroBox会使用最新的AI技术帮您实现多国语言的搜索任务";
 "MaxTextSizeAllowDesc" = "该选项最多支持%@个字符";
 
 "PlatformSelectionTitle" = "运行平台选择";
@@ -471,12 +471,12 @@
 "ReadConfigFileFailed" = "无法读取配置文件";
 "SwitchEmulationCore" = "切换核心";
 "SwitchEmulationCoreDetail" = "切换 %@ 的模拟核心\n核心切换将导致之前核心生成的存档无法读取。要访问存档，请切换回原核心";
-"NewSkinDesc" = "Manic EMU 支持 .manicskin 和 .deltaskin .gammaskin 格式的皮肤。请注意：导入皮肤的规格需与当前平台匹配，否则不会显示在皮肤列表中。\n此外，我们提供第三方皮肤社区入口。这些社区非 Manic EMU 官方运营，下载皮肤时请严格遵守其网站服务条款";
+"NewSkinDesc" = "RetroBox 支持 .manicskin 和 .deltaskin .gammaskin 格式的皮肤。请注意：导入皮肤的规格需与当前平台匹配，否则不会显示在皮肤列表中。\n此外，我们提供第三方皮肤社区入口。这些社区非 RetroBox 官方运营，下载皮肤时请严格遵守其网站服务条款";
 "VisitSite" = "访问 %@";
 "OpenFile" = "打开文件";
 "WebViewDownloadBegin" = "下载已开始";
 "RespectSilentMode" = "遵循静音模式";
-"RespectSilentModeDesc" = "启用后，Manic EMU 仅在非静音模式下播放音频";
+"RespectSilentModeDesc" = "启用后，RetroBox 仅在非静音模式下播放音频";
 "SimulateBlowingTitle" = "模拟吹气";
 "PaletteTitle" = "调色板";
 "SkinResetForAll" = "重置所有平台皮肤";
@@ -590,8 +590,8 @@
 "Ascending" = "升序";
 "Descending" = "降序";
 "JumpTips" = "正在打开第三方页面";
-"ThirdPartGameInfoTips" = "游戏信息由第三方提供，请自行甄别并遵守平台规则。若 Manic EMU 匹配失败，可手动搜索游戏。";
-"NotSupportHardcore" = "本游戏已禁用硬核模式，可能是Manic EMU未获得RetroAchievements认证或游戏不支持。";
+"ThirdPartGameInfoTips" = "游戏信息由第三方提供，请自行甄别并遵守平台规则。若 RetroBox 匹配失败，可手动搜索游戏。";
+"NotSupportHardcore" = "本游戏已禁用硬核模式，可能是RetroBox未获得RetroAchievements认证或游戏不支持。";
 "FilesImporterErrorBadCue" = "导入失败：\"%@\"。该文件可能格式错误或未使用 UTF-8 编码，请检查文件。";
 "Leaderboard" = "排行榜";
 "LeaderboardStart" = "排行榜开始：";
@@ -651,7 +651,7 @@
 "GameListBackgroundUpload" = "上传";
 "GameplayManuals" = "游戏手册";
 "GameplayManualsNoExists" = "当前游戏暂无手册。";
-"GameplayManualsDesc" = "要添加游戏手册，请将PDF文件放入Manic EMU应用中。若需移除，请前往“文件”App > Manic EMU > Manuals目录删除对应文件。";
+"GameplayManualsDesc" = "要添加游戏手册，请将PDF文件放入RetroBox应用中。若需移除，请前往“文件”App > RetroBox > Manuals目录删除对应文件。";
 "CleanUnsupportSkins" = "清理不受支持的皮肤";
 "NotFoundUnsupportSkins" = "未发现不受支持的皮肤。";
 "UnsupportSkinsDesc" = "检测到以下皮肤在当前设备上不受支持：\n%@注意：如果选择移除，这些皮肤也会从通过iCloud同步的其他设备中一并删除。";
@@ -732,7 +732,7 @@
 "Shaders" = "着色器";
 "DownloadRetroArchShaders" = "是否从 RetroArch 下载着色器？下载完成后，RetroArch 的着色器分类将自动刷新。你可以随时在下载管理器中取消该操作。";
 "RetroArchShaderUnzipFailed" = "无法解压 %@。文件在下载过程中可能已损坏，请重新下载后再试。";
-"ImportShader" = "请将着色器文件放入 Manic EMU-Shaders 文件夹，然后重新打开此页面以刷新并加载着色器。";
+"ImportShader" = "请将着色器文件放入 RetroBox-Shaders 文件夹，然后重新打开此页面以刷新并加载着色器。";
 "CustomShaderDesc" = "通过编辑现有着色器来创建自定义着色器。";
 "AppendShadersTitle" = "追加着色器";
 "AppendShadersDetail" = "可在当前着色器序列前或后追加着色器";
@@ -805,7 +805,7 @@
 "Width" = "宽度";
 "Height" = "高度";
 "ScreenSize" = "屏幕尺寸";
-"J2MESettingsTips" = "由于 JAR 标准存在差异，Manic EMU 有时无法自动获取正确的分辨率或屏幕方向。为了获得更好的显示效果，您可以手动进行配置。";
+"J2MESettingsTips" = "由于 JAR 标准存在差异，RetroBox 有时无法自动获取正确的分辨率或屏幕方向。为了获得更好的显示效果，您可以手动进行配置。";
 "J2MEScreenChange" = "J2ME 屏幕设置已保存。若要立即生效，需要重置游戏，未保存的游戏进度可能会丢失。是否立即重置？";
 "Later" = "稍后";
 "ResetImmediately" = "立即重置";
@@ -813,7 +813,7 @@
 "ZipHandlerTitle" = "ZIP 文件处理";
 "ZipHandlerDetail" = "部分平台（如 DOS、Arcade）支持直接加载 .zip 格式的 ROM。对于其他平台，.zip 内的 ROM 需要解压后才能导入。\n\n已勾选的文件将会被解压并分别导入，未勾选的文件将作为完整的 ZIP ROM 导入。";
 "InsertDisc" = "插入光盘";
-"InsertDiscAlert" = "您可以在游戏库中选择同一平台的游戏光盘进行插入，或从“文件”App 中选择一个光盘文件。由于 iOS 文件系统的限制，从文件中选择的光盘文件会被复制到 Manic EMU 的缓存中。";
+"InsertDiscAlert" = "您可以在游戏库中选择同一平台的游戏光盘进行插入，或从“文件”App 中选择一个光盘文件。由于 iOS 文件系统的限制，从文件中选择的光盘文件会被复制到 RetroBox 的缓存中。";
 "InsertDiscFailed" = "插入光盘失败";
 "GenerateHomeMenu" = "创建 Home Menu";
 "SkinSoundEffects" = "皮肤音效";
@@ -821,10 +821,10 @@
 "Pretendo" = "Pretendo 网络";
 "BadIpAddress" = "IP 地址无效，请重新输入。";
 "ArticBaseSettings" = "Artic Base 设置";
-"ArticBaseDesc" = "Artic Base 由 Azahar 团队开发，可将真实 3DS 掌机中的专有数据传输至 Manic EMU。这些数据是实现网络功能所必需的。\n\n请按照以下步骤完成数据传输：\n1. 在你的 3DS 上安装 %@ 并启动服务。\n2. 确保 Manic EMU 与 3DS 连接至同一网络。\n3. 在下方输入 3DS 屏幕上显示的 IP 地址。\n4. 点击“开始传输”，并完成系统更新。\n\n完成后，游戏库中将生成一个 Home Menu 入口。";
-"ArticBaseHeadsUp" = "从真实设备导入数据将覆盖 Manic EMU 当前的 3DS 数据，可能会导致不可预知的问题。如有重要存档，建议先备份 Manic EMU - 3DS 目录后再继续操作。";
+"ArticBaseDesc" = "Artic Base 由 Azahar 团队开发，可将真实 3DS 掌机中的专有数据传输至 RetroBox。这些数据是实现网络功能所必需的。\n\n请按照以下步骤完成数据传输：\n1. 在你的 3DS 上安装 %@ 并启动服务。\n2. 确保 RetroBox 与 3DS 连接至同一网络。\n3. 在下方输入 3DS 屏幕上显示的 IP 地址。\n4. 点击“开始传输”，并完成系统更新。\n\n完成后，游戏库中将生成一个 Home Menu 入口。";
+"ArticBaseHeadsUp" = "从真实设备导入数据将覆盖 RetroBox 当前的 3DS 数据，可能会导致不可预知的问题。如有重要存档，建议先备份 RetroBox - 3DS 目录后再继续操作。";
 "StartTransfer" = "开始传输";
-"PretendoNimbusDesc" = "Pretendo 是一个免费开源的任天堂 3DS 在线服务替代方案，即使官方服务器停止运行，也可以继续进行联机。\n\n通过 Nimbus 工具，你可以轻松切换至 Pretendo 网络。当下方按钮可用时，点击“安装 Nimbus”，Manic EMU 会自动将其安装到Home Menu中。";
+"PretendoNimbusDesc" = "Pretendo 是一个免费开源的任天堂 3DS 在线服务替代方案，即使官方服务器停止运行，也可以继续进行联机。\n\n通过 Nimbus 工具，你可以轻松切换至 Pretendo 网络。当下方按钮可用时，点击“安装 Nimbus”，RetroBox 会自动将其安装到Home Menu中。";
 "InstallNimbus" = "安装 Nimbus";
 "InstallNimbusSuccess" = "Nimbus 安装成功!";
 "HomeMenuDesc" = "通过下方按钮打开 Home Menu，然后进入 Nimbus 设置，切换至 Pretendo 网络；接着打开“设置”，选择“任天堂网络 ID”，并使用 Pretendo 账号登录。\n\n完成后，从 Home Menu 启动的游戏，或使用 Azahar 核心运行的游戏，均将连接至 Pretendo 网络。\n\n如果 Home Menu 入口缺失，此功能会尝试自动重新生成。";
@@ -847,7 +847,7 @@
 "ThemeManufacturerOrderTitle" = "厂商排序";
 "ArticBaseHomeMenuFailed" = "系统更新似乎未成功完成，无法创建 Home Menu 入口。请重新进行数据传输。";
 "ArticBaseHomeMenuSuccess" = "Home Menu 入口已成功创建，你可以继续执行后续步骤。";
-"NandImportHeadsUp" = "如果你正尝试将真实 3DS 设备中的数据传输至 Manic EMU，建议使用 Artic Base 功能。";
+"NandImportHeadsUp" = "如果你正尝试将真实 3DS 设备中的数据传输至 RetroBox，建议使用 Artic Base 功能。";
 "ContineFilesImport" = "继续导入";
 "OpenPage" = "打开 %@";
 "MappingKeyboardInput" = "映射键盘输入";
@@ -869,7 +869,7 @@
 "CoreSettings" = "核心设置";
 "ShareSaveState" = "导出即时存档";
 "ImportSaveState" = "导入即时存档";
-"SaveStateDesc" = "即时存档是模拟器层级的内存快照，会完整记录主机当时的运行状态。能否成功加载取决于创建时的设备环境和核心版本。在不同设备或模拟器间加载可能失败或出现异常。建议仅作为备份，并在相同版本的 Manic EMU 中导入。";
+"SaveStateDesc" = "即时存档是模拟器层级的内存快照，会完整记录主机当时的运行状态。能否成功加载取决于创建时的设备环境和核心版本。在不同设备或模拟器间加载可能失败或出现异常。建议仅作为备份，并在相同版本的 RetroBox 中导入。";
 "SaveStateRemove" = "移除即时存档";
 "FastForward" = "加速";
 "Haptics" = "震感";
@@ -897,7 +897,7 @@
 "NotSupportCheatCodes" = "无法添加不支持的作弊码格式";
 "AddBookMarkSuccess" = "书签添加成功，下次将默认打开此页面";
 "SearchCheatCodes" = "搜索作弊码";
-"JumpThirdPartAlert" = "你即将跳转至第三方社区。这些社区并非由 Manic EMU 官方运营，使用其资源时请遵守其服务条款。";
+"JumpThirdPartAlert" = "你即将跳转至第三方社区。这些社区并非由 RetroBox 官方运营，使用其资源时请遵守其服务条款。";
 "GlobalSettingAlert" = "你正在修改全局配置，将会覆盖游戏或平台的配置，是否继续？";
 "GameOptionsSortDesc" = "下方列出了所有可用的操作菜单。你可以长按并拖动进行分组和排序；在相应场景中会按此配置展示。";
 "GamePlayShortcut" = "游戏快捷菜单";
@@ -918,10 +918,10 @@
 "DynamicBackground" = "动态背景";
 "CarouselStyle" = "轮播样式";
 "AddDynamicBackground" = "添加动态背景";
-"DynamicBackgroundDesc" = "Manic EMU 的动态背景支持 GLSL 格式的 ShaderToy 脚本。点按下方按钮添加，或将 .glsl 文件放入 Manic EMU - Assets 目录。\n出于性能考虑，仅支持单Image脚本。请注意复杂脚本可能导致设备耗能或发烫";
+"DynamicBackgroundDesc" = "RetroBox 的动态背景支持 GLSL 格式的 ShaderToy 脚本。点按下方按钮添加，或将 .glsl 文件放入 RetroBox - Assets 目录。\n出于性能考虑，仅支持单Image脚本。请注意复杂脚本可能导致设备耗能或发烫";
 "All" = "全部";
 "CheckMetadata" = "查看元数据";
-"MetadataDesc" = "Manic EMU 内置游戏元数据，可在此查看或修改。若当前 ROM 未能正确匹配，可通过搜索元数据进行模糊匹配。";
+"MetadataDesc" = "RetroBox 内置游戏元数据，可在此查看或修改。若当前 ROM 未能正确匹配，可通过搜索元数据进行模糊匹配。";
 "Developer" = "开发者";
 "Publisher" = "发行商";
 "ESRBRating" = "ESRB 分级";
@@ -934,7 +934,7 @@
 "HideGameRatingIcon" = "隐藏评级图标";
 "Unknown" = "未知";
 "BoxArt" = "封面";
-"BoxArtDesc" = "封面是游戏卡带包装的标准尺寸图片，Manic EMU 多数情况下会用它来展示游戏。";
+"BoxArtDesc" = "封面是游戏卡带包装的标准尺寸图片，RetroBox 多数情况下会用它来展示游戏。";
 "Icon" = "图标";
 "IconDesc" = "在强制方形比例或需要方形展示的位置使用。";
 "Banner" = "横幅";
@@ -1025,7 +1025,7 @@
 "WiiKeysBinDesc" = "运行 Wii 游戏需要 BootMii 格式的 keys.bin。";
 "WiimoteSideways" = "Wiimote 横握";
 "DolphinCoreWraning" = "受限于现阶段 dolphin 核心的 JITless 性能限制，游戏模拟中设备会发烫并卡顿掉帧，但是背后还有众多英雄们在努力优化中，一切都会慢慢变好的，对吧!";
-"DolphinSaveTips" = "请使用 文件 App， 打开目录： Manic EMU - dolphin-emu - User 自行进行管理存档文件";
+"DolphinSaveTips" = "请使用 文件 App， 打开目录： RetroBox - dolphin-emu - User 自行进行管理存档文件";
 
 "AchievementsSubset" = "成就集";
 "AchievementsSelectSubset" = "选择成就集";
@@ -1035,16 +1035,16 @@
 "AchievementsMultiSetsGuide" = "此处仅用于切换成就列表的显示。切换成就集不会影响游戏运行中对所有成就集的收集。";
 "GoToSettings" = "去设置";
 
-"SymbianSaveTips" = "Symbian 应用没有统一的存档规范。请使用“文件”App 打开：Manic EMU - EKA2L1，自行管理存档文件。";
+"SymbianSaveTips" = "Symbian 应用没有统一的存档规范。请使用“文件”App 打开：RetroBox - EKA2L1，自行管理存档文件。";
 
-"DCSaveTips" = "Dreamcast 使用 VMU 存储卡保存游戏进度。请使用“文件”App 打开：Manic EMU - Flycast - dc，自行管理存档文件。";
-"DoomSaveTips" = "请使用“文件”App 打开：Manic EMU - PrBoom - doom，自行管理存档文件。";
+"DCSaveTips" = "Dreamcast 使用 VMU 存储卡保存游戏进度。请使用“文件”App 打开：RetroBox - Flycast - dc，自行管理存档文件。";
+"DoomSaveTips" = "请使用“文件”App 打开：RetroBox - PrBoom - doom，自行管理存档文件。";
 
 "ContinuedAlert" = "是否确认执行 %@ ，未保存的游戏进度将会失去!";
 
 "BackgroundMusic" = "背景音乐";
 "SoundEffects" = "音效";
-"BackgroundMusicDesc" = "点按下方按钮添加曲目，或将 .m4a / .aac / .mp3 / .wav 文件放入 Manic EMU - Assets 目录。\n文件请按 歌曲名(作者) 命名。";
+"BackgroundMusicDesc" = "点按下方按钮添加曲目，或将 .m4a / .aac / .mp3 / .wav 文件放入 RetroBox - Assets 目录。\n文件请按 歌曲名(作者) 命名。";
 "AddBackgroundMusic" = "添加背景音乐";
 "CoverScraping" = "封面抓取";
 "CoverScrapingDesc" = "从 SteamGridDB 自动获取封面、图标和横幅。";
@@ -1066,7 +1066,7 @@
 "FetchGamesFromARMSX2" = "从 ARMSX2 导入游戏";
 
 "CPUEmulationMethod" = "CPU 仿真方法";
-"DolphinCPUDesc" = "在无 JIT 的环境中，核心以解释器模式运行。\nCached Interpreter：官方解释器，准确度更高，但对性能要求也更高。\nManic Interpreter：Manic EMU 的解释器，采用更激进的优化，效率更高，但出错也可能更多。";
+"DolphinCPUDesc" = "在无 JIT 的环境中，核心以解释器模式运行。\nCached Interpreter：官方解释器，准确度更高，但对性能要求也更高。\nManic Interpreter：RetroBox 的解释器，采用更激进的优化，效率更高，但出错也可能更多。";
 
 "EnableJITSuccess" = "JIT 开启成功";
 "JitMethod" = "JIT 方式";
@@ -1075,7 +1075,7 @@
 "JitActiveDebugger" = "当前调试器";
 "JitDebuggerNotAttached" = "未附加";
 "JitExternalDebuggerAttached" = "已有外部调试器附加。请先退出外部调试器，然后再尝试内置调试器。";
-"JitMethodExternalInfo" = "打开 StikDebug 并附加到本应用。随后 StikDebug 会重新启动 Manic EMU 并开启 JIT。";
+"JitMethodExternalInfo" = "打开 StikDebug 并附加到本应用。随后 StikDebug 会重新启动 RetroBox 并开启 JIT。";
 "JitMethodBuiltInInfo" = "使用内置调试器：\n1. 使用 idevice_pair 生成远程配对文件（lockdown 文件会失败）并导入。\n2. （可选）若系统为 iOS 26.0 或更高版本，且设备为 iPhone 12（A14）或更新机型，还需使用 LocalDevVPN 提供调试网络。连接 LocalDevVPN，然后连接附近的 Wi-Fi，或使用：蜂窝网络 → VPN → 飞行模式。\n3. 开启 JIT。\n\n连接重置：重新生成远程配对文件并再次导入。若仍然失败，请重启设备。";
 "JitPairingNotImported" = "未导入";
 "JitImportPairingFile" = "导入配对文件";
@@ -1220,13 +1220,13 @@
 "TVRecoverPartialTitle" = "部分游戏无法恢复";
 "TVRecoverPartialDetail" = "这些游戏没有可用的来源，需要重新导入：\n%@";
 "TVTransferPairTitle" = "连接到 iPhone 或 iPad";
-"TVTransferPairGuide" = "在 iPhone 或 iPad 上打开 Manic EMU › 设置 › Apple TV。在下方选择该设备，然后输入 iPhone 或 iPad 上显示的配对码。";
+"TVTransferPairGuide" = "在 iPhone 或 iPad 上打开 RetroBox › 设置 › Apple TV。在下方选择该设备，然后输入 iPhone 或 iPad 上显示的配对码。";
 "TVTransferPairedHosts" = "已配对的设备";
 "TVTransferNearbyHosts" = "附近的设备";
 "TVTransferSearching" = "正在搜索…";
 "TVTransferForgetHost" = "忽略";
 "TVTransferForgetConfirm" = "要忽略此设备吗？之后需要用新的配对码重新配对。";
-"TVTransferErrorUnreachable" = "无法连接该设备。请确认该设备已打开 Manic EMU，且两者在同一局域网。";
+"TVTransferErrorUnreachable" = "无法连接该设备。请确认该设备已打开 RetroBox，且两者在同一局域网。";
 "TVTransferErrorVersion" = "版本不一致（iPhone 或 iPad %1$@，Apple TV %2$@）。请将两个应用更新到同一版本。";
 "TVTransferErrorWrongCode" = "配对码不正确。请核对 iPhone 或 iPad 上的配对码后重试。";
 "TVTransferErrorServer" = "该设备无法完成请求，请重试。";
@@ -1285,10 +1285,10 @@
 "TvLayout" = "TV 布局";
 "TvLayoutDetail" = "排列两块屏幕。仅在开启「隐藏皮肤」时生效。";
 
-"TVModeSelectWelcome" = "欢迎使用 Manic EMU";
+"TVModeSelectWelcome" = "欢迎使用 RetroBox";
 "TVModeReselectHint" = "之后可在「设置」中重新选择。";
 "TVModeTransferDetail" = "通过局域网游玩 iPhone 或 iPad 上的游戏库。\n存档会发回该设备。";
-"TVTransferCodeStepOpen" = "在 iPhone 或 iPad 上打开 Manic EMU";
+"TVTransferCodeStepOpen" = "在 iPhone 或 iPad 上打开 RetroBox";
 "TVTransferCodeStepSettings" = "前往设置 › Apple TV";
 "TVTransferCodeStepEnter" = "选择这台 Apple TV 并输入配对码";
 "TVTransferPairingExpired" = "配对码已更改。请输入 iPhone 或 iPad 上显示的新配对码。";
@@ -1316,12 +1316,12 @@
 "ICloudSyncWaitingNetwork" = "等待网络";
 "ICloudSyncAccountUnavailable" = "iCloud 账户不可用";
 "ICloudSyncZoneDeletedTitle" = "iCloud 数据已删除";
-"ICloudSyncZoneDeletedDetail" = "Manic EMU 在 iCloud 中的数据已被删除，可能是在 iCloud 设置中删除的。同步已停止。可以重新上传此设备上的文件，或关闭 iCloud 同步。";
+"ICloudSyncZoneDeletedDetail" = "RetroBox 在 iCloud 中的数据已被删除，可能是在 iCloud 设置中删除的。同步已停止。可以重新上传此设备上的文件，或关闭 iCloud 同步。";
 "ICloudSyncZoneDeletedReupload" = "重新上传";
 "ICloudSyncZoneDeletedTurnOff" = "关闭同步";
-"ICloudSyncNeedsAppUpdate" = "部分文件需要较新版本的 Manic EMU";
+"ICloudSyncNeedsAppUpdate" = "部分文件需要较新版本的 RetroBox";
 "ICloudFileManager" = "iCloud 文件";
-"iCloudDisableDetail" = "请在“设置”>[你的姓名]>iCloud 中，为 Manic EMU 打开 iCloud。";
+"iCloudDisableDetail" = "请在“设置”>[你的姓名]>iCloud 中，为 RetroBox 打开 iCloud。";
 "ICloudROMSyncDesc" = "ROM 同步默认开启。关闭后会停止后续上传。您可以选择是否移除 iCloud 中的已有副本。本地文件会保留在此设备上。";
 "ICloudROMRemoveDriveTitle" = "从 iCloud 移除？";
 "ICloudROMRemoveDriveDetail" = "这只会删除 iCloud 副本以释放空间。ROM 会保留在此设备上。其他已下载该 ROM 的设备也会保留各自的本地副本。";
@@ -1348,7 +1348,7 @@
 "LeaderboardSubmittedValue" = "你的成绩：%@";
 "PS2ViewNotReady" = "游戏画面尚未就绪。";
 
-"PS2SaveTips" = "请使用「文件」App 打开 Manic EMU - PCSX2 - memcards，自行管理存档文件。";
+"PS2SaveTips" = "请使用「文件」App 打开 RetroBox - PCSX2 - memcards，自行管理存档文件。";
 "PSVEnterZRIF" = "输入 zRIF";
 "PSVUploadLicense" = "导入 work.bin 或 .rif";
 "PSVEncryptionTitle" = "加密安装包";
