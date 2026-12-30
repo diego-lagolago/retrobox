@@ -12,14 +12,16 @@ Auftrag des Benutzers vom 2026-12-31: die Aufräumarbeiten von 2.4 wie vereinbar
 
 **Abgrenzung:** 5.1, Bug 8, 3.1, 4.1, 4.2 und 6.1 beginnen nicht. Entfernen der Menüpunkte erledigt 5.1 nicht. 2.1 ist entfallen. Normen bleiben unverändert. Keine Secrets. Lokale Signatur, Bundle, Team, App Group und iCloud bleiben unangetastet und sind kein Commit-Ziel. Submodule bleiben unverändert. Tests sind ausgesetzt. Der Benutzer baut lokal, Schema `ManicEmuDebug`. Eine Aufgabe ohne Gerät darf `? wartet` bleiben und blockiert den Plan nicht.
 
+**Abnahme dieses Laufs gegenüber der Roadmap-Zeile 2.2:** Maßgeblich ist der Benutzerauftrag vom 2026-12-31, nicht die ältere 2.2-Abnahme in `roadmap.md`. Anordnung = Skin, Fernseher = 1:1-Kopie des Spielbildes. Die Sätze „auch nach … Bildschirm wechseln“, „Nebeneinander ohne Lücke füllen beide DS-Bildschirme die volle Breite“ und die Pixelziele 960 × 720 sind überholt. `plan-run` baut kein neues Layout und prüft diese Pixelziele nicht. `.ai/roadmap.md` bleibt unverändert; der Orchestrator führt die Abnahme später nach.
+
 Pfade im Code relativ zu `ManicEmu/ManicEmu/Sources/`, außer wo anders angegeben.
 
-**plan-run ohne Gerät:** T-001 bis T-007 und die Code-Seite von T-009 sind ohne Gerät abschließbar. T-008 ist die Geräteaufgabe und ohne Gerät nicht abschließbar. T-008 bleibt `- [ ]` mit `? wartet` und blockiert T-009 und die Prozesskette nicht. Ungemessene Gerätewirkung schreibt die Doku nicht als bestätigt.
+**plan-run ohne Gerät:** T-001 bis T-007 und T-009 sind ohne Gerät abschließbar. T-008 ist die Geräteaufgabe und ohne Gerät nicht abschließbar. T-008 bleibt `- [ ]` mit `? wartet` und blockiert T-009 und die Prozesskette nicht. T-008 wird ohne Benutzerbestätigung nicht mit `- [✅]` markiert. Ungemessene Gerätewirkung schreibt die Doku nicht als bestätigt. `features.md` und `documentation.md` beschreiben nach T-009 den neuen Code-Stand, nicht eine Gerätebestätigung. Der Roadmap-Abschnitt 2 wandert nach `roadmap-done.md` erst, wenn die Geräteprüfung bestätigt ist.
 
 ## Analyse vor der Umsetzung
 
-1. **Auswirkung auf das Projekt:** `Business/AirPlay/AirPlayCopyMetrics.swift` entfällt, Einträge in den fünf iOS-Targets von `project.pbxproj` und der Name in `Config-TV.xcconfig` → `TV_EXCLUDED_BASE` mit. `AirPlayPictureCopy.swift`, `AirPlayPictureDisplay.swift` verlieren Messhilfe, Umschalter und Weg 3. `AirPlayMetalFrameTap.swift` bleibt, außer dass niemand mehr Messwerte abholt. Menü: `GameOption.swift`, `GameOptionPerform.swift`, `MappingOption.swift`. `PlayViewController.swift` nur, soweit `reverseScreens` nach dem Ausblenden von `swapScreen` weiter greifen muss. Keine neue Swift-Datei. Keine neuen gespeicherten Daten, keine neue Abhängigkeit, Submodule unverändert. Apple-TV-Layoutcode bleibt. `gameMetalView` bleibt in der Spielszene.
-2. **Risiken im Betrieb:** Ein Umbau des Present-Mitschnitts könnte das abgenommene Fernseherbild wieder einfrieren. Deshalb nur Messanschlüsse lösen. Ohne Weg-1-Rückfall bliebe der Fernseher ohne `CAMetalLayer`, bei nicht setzbarem Hook oder nach 30 Spiel-Presents ohne erfolgreichen Blit schwarz oder stehen. Citra-DEBUG-Umschalten 4/5 entfällt mit dem Umschalter; der ausgelieferte Citra-Weg bleibt der Zweit-Layer, bei gescheitertem Anlegen die Fensterkopie. `MappingOption.availableOptions` leitet sich heute von `GameOption.availableOptions` ab: blendet man `swapScreen` dort aus, würde `reverseScreens` auf Skin, Controller und Trigger wirkungslos. Gespeicherte Kürzel und Sortierungen, die auf entfernte Rohwerte zeigen, dürfen Spiele nicht beschädigen. `screenScaling` ruft weiter `setFullScreen`; der Benutzer hat am DS geprüft, dass die Menüwahl das Rendering nicht ändert. Der Code setzt die gespeicherte Skalierung beim Start weiter. Ohne Gerät bleibt die Menü- und Fernseherprüfung `? wartet`.
+1. **Auswirkung auf das Projekt:** `Business/AirPlay/AirPlayCopyMetrics.swift` entfällt, Einträge in den fünf iOS-Targets von `project.pbxproj` und der Name in `Config-TV.xcconfig` → `TV_EXCLUDED_BASE` mit. Die fünf iOS-Targets sind `ManicEmuDebug`, `ManicEmuRelease`, `ManicEmuSideload`, `ManicEmuSideloadWithWatch` und `ManicEmuSimulator`. `AirPlayPictureCopy.swift`, `AirPlayPictureDisplay.swift` verlieren Messhilfe, Umschalter und Weg 3. `AirPlayMetalFrameTap.swift` bleibt, außer dass niemand mehr Messwerte abholt. Menü: `GameOption.swift` und `MappingOption.swift`. `GameOptionPerform.swift` bleibt unverändert. `PlayViewController.swift` ändert sich für `reverseScreens` nicht: `handleGameInput` führt die Option weiter aus, sobald `MappingOption.availableOptions` sie enthält; Beobachter, `updateSkin`, `skinSwitchBindDatas` und `singleSkinScreenRects` lesen `Game.swapScreen` weiter. T-002 darf den Aufruf `startAirPlayPictureCopyIfPossible` anpassen, falls der nur für das Overlay genutzte Parameter `playView` entfällt. Keine neue Swift-Datei. Keine neuen gespeicherten Daten, keine neue Abhängigkeit, Submodule unverändert. Apple-TV-Layoutcode bleibt. `gameMetalView` bleibt in der Spielszene.
+2. **Risiken im Betrieb:** Ein Umbau des Present-Mitschnitts könnte das abgenommene Fernseherbild wieder einfrieren. Deshalb nur Messanschlüsse lösen. Ohne Weg-1-Rückfall bliebe der Fernseher ohne `CAMetalLayer`, bei nicht setzbarem Hook oder nach 30 Spiel-Presents ohne erfolgreichen Blit schwarz oder stehen. Citra-DEBUG-Umschalten 4/5 entfällt mit dem Umschalter; der ausgelieferte Citra-Weg bleibt der Zweit-Layer, bei gescheitertem Anlegen die Fensterkopie. `MappingOption.availableOptions` leitet sich heute von `GameOption.availableOptions` ab: blendet man `swapScreen` dort aus, würde `reverseScreens` auf Skin, Controller und Trigger wirkungslos. `handleGameInput` ruft danach `GameOption.swapScreen.performAction` auf; ein iOS-Riegel auf alle sechs `performAction`-Zweige würde denselben Weg sperren. Deshalb kein Riegel auf `swapScreen`. Gespeicherte Kürzel und Sortierungen, die auf entfernte Rohwerte zeigen, dürfen Spiele nicht beschädigen. `screenScaling` ruft weiter `setFullScreen`; der Benutzer hat am DS geprüft, dass die Menüwahl das Rendering nicht ändert. Der Code setzt die gespeicherte Skalierung beim Start weiter. `allAvailableOptions` und `sortableCases` werden auch für Apple TV übersetzt; ein Filter ohne `#if !os(tvOS)` nähme TV `swapScreen`, `screenScaling` und `dualScreenPosition`. Ein unvorsichtiges Umschreiben von `project.pbxproj` könnte Signierungszeilen mitändern; deshalb nur die Metrics-Zeilen löschen. Ohne Gerät bleibt die Menü- und Fernseherprüfung `? wartet`.
 3. **Was Anwender wissen müssen:** Im Spielmenü auf iPhone und iPad fehlen die sechs Punkte. AirPlay verbindet weiter über die Systemsteuerung; der Schalter „AirPlay-Vollbildmodus“ bleibt unter Einstellungen → Erweitert. Anordnung und zweiter Bildschirm folgen dem Skin bzw. dem Flex-Editor. „Bildschirm wechseln“ bleibt über eine Skin- oder Controllertaste erreichbar, soweit sie `reverseScreens` sendet. Bereits gespeicherte Werte für Skalierung, Layout, Bildskalierung, Bildschirmwechsel und zweiten Bildschirm bleiben gespeichert und werden weiter gelesen, wo der Code sie heute liest. Entfernen ist sichtbar und durch erneutes Einblenden umkehrbar. Kein Spielstand wird gelöscht. Apple TV behält seine TV-Punkte. 5.1 bleibt: andere Menüpunkte schließen das Menü weiter.
 
 ## Begriffe & Systeme
@@ -52,7 +54,7 @@ Pfade im Code relativ zu `ManicEmu/ManicEmu/Sources/`, außer wo anders angegebe
 
 ## Befund aus dem Code
 
-Gelesen am 2026-12-31 für diesen Plan. Keine Geräteprüfung in diesem Lauf.
+Gelesen am 2026-12-31 für diesen Plan. Keine Geräteprüfung in diesem Lauf. Plan-Review 2026-12-31 hat denselben Code im isolierten Stand erneut gelesen, ohne Gerät. Wo der Review den Befund ergänzt hat, steht das im jeweiligen Absatz.
 
 ### 2.4-Stand, belegt
 
@@ -66,7 +68,16 @@ Gelesen am 2026-12-31 für diesen Plan. Keine Geräteprüfung in diesem Lauf.
 
 Citra: `applyCurrentPath` startet Weg 4, sonst Weg 5 mit `copy.candidate = .asImage`. Das bleibt. `citraPath` startet bei `.secondaryLayer`.
 
-`AirPlayCopyMetrics.swift` steht in den fünf iOS-Sources von `project.pbxproj` und in `TV_EXCLUDED_BASE`. `PlayViewController` ruft `addLibretroView` nicht mehr auf. `addLibretroView` bleibt in `AirPlayViewController.swift` ungenutzt; dieser Plan baut daran nicht.
+`AirPlayCopyMetrics.swift` steht in den fünf iOS-Sources von `project.pbxproj` und in `TV_EXCLUDED_BASE`. Plan-Review 2026-12-31 hat die Einträge im committeten Stand gelesen. Die Datei zu löschen berührt keine Signierungszeilen: Team, Bundle, `CODE_SIGN_IDENTITY` und `DEVELOPMENT_TEAM` stehen in den Build-Konfigurationen, nicht neben den Metrics-Einträgen. Nur diese Zeilen entfernen, `project.pbxproj` nicht neu erzeugen und nicht von Xcode umschreiben lassen:
+
+- PBXBuildFile: `A2B3C0230000000000000103`, `…0203`, `…0303`, `…0403`, `…0503` (`AirPlayCopyMetrics.swift in Sources`)
+- PBXFileReference: `A2B3C0230000000000000003`
+- Gruppe `AirPlay`: dieselbe File-Reference-Zeile
+- Sources der fünf iOS-Targets: je die passende `in Sources`-Zeile mit Endung `0103` bis `0503`
+
+TV-Targets führen die Datei nicht in Sources. `PlayViewController` ruft `addLibretroView` nicht mehr auf. `addLibretroView` bleibt in `AirPlayViewController.swift` ungenutzt; dieser Plan baut daran nicht.
+
+`PlayViewController` braucht für `reverseScreens` keine Änderung, sobald `MappingOption.availableOptions` die Option wieder aufnimmt. `startAirPlayPictureCopyIfPossible` übergibt `playView: view` nur für das Overlay der Messhilfe. `viewDidDisappear` stoppt die Sitzung und entfernt `gameMetalView` nicht.
 
 ### 2.2-Menü und Layout, belegt
 
@@ -74,11 +85,11 @@ Citra: `applyCurrentPath` startet Weg 4, sonst Weg 5 mit `copy.candidate = .asIm
 
 `GameOption.availableOptions` zeigt die sechs Punkte auf iOS je nach Szene und System. `airplay` und `airPlayScaling` stehen auch in der fest verdrahteten Symbian-Liste. `airPlayLayout` nur bei `supportAirPlayLayout` (DS, 3DS). `dualScreenPosition` nur bei DS und 3DS. `swapScreen` bei `supportSwapScreen`. `screenScaling` bei `supportScreenScaling`. Apple TV filtert `airplay`, `airPlayScaling` und `airPlayLayout` bereits in `tvUnavailableOptions`. `tvHideSkin`, `tvScaling`, `tvLayout` sind auf iOS schon ausgeblendet.
 
-`sortableCases` auf iOS filtert nur die drei TV-Punkte. Die Sortierseite zeigt deshalb die sechs iOS-Punkte weiter, auch nach einem bloßen Ausblenden in `availableOptions`, solange `sortableCases` sie noch enthält.
+`sortableCases` auf iOS filtert nur die drei TV-Punkte. `GameOptionsSortView` lädt `groupAndSortOptions(GameOption.sortableCases)`, nicht `availableOptions`. Die Sortierseite zeigt deshalb die sechs iOS-Punkte weiter, auch nach einem bloßen Ausblenden in `availableOptions`, solange `sortableCases` sie noch enthält. `sortableDefaultGroupAndSort` muss dieselben sechs auf iOS mitfiltern, sonst gilt eine gespeicherte oder zurückgesetzte Sortierung nicht als Standard. Plan-Review 2026-12-31 hat das am Code bestätigt.
 
 Kürzel: `GameOptionsView`, `ShortcutButtonContainerView` und `GameShortcutView` filtern gespeicherte Kürzel bereits mit `availableOptions`. Fehlt ein Rohwert in `availableOptions`, erscheint das Kürzel nicht. Die gespeicherte Liste bleibt.
 
-Mapping: `handleGameInput` führt eine Mapping-Option nur aus, wenn `MappingOption.availableOptions` sie enthält. `availableOptions` entsteht aus `GameOption.availableOptions(scene: .gaming)` plus `GameOptionMappings`. Fehlt `swapScreen` in den GameOptions, fehlt `reverseScreens` in den Mapping-Optionen, und Skin-, Controller- und Trigger-Tasten mit `reverseScreens` tun nichts. `dualScreenPosition` hat keine Mapping-Option.
+Mapping: `handleGameInput` führt eine Mapping-Option nur aus, wenn `MappingOption.availableOptions` sie enthält. `availableOptions` entsteht aus `GameOption.availableOptions(scene: .gaming)` plus `GameOptionMappings`. Fehlt `swapScreen` in den GameOptions, fehlt `reverseScreens` in den Mapping-Optionen, und Skin-, Controller- und Trigger-Tasten mit `reverseScreens` tun nichts. `handleGameInput` ruft danach `mappingKey.gameOption.performAction` auf, für `reverseScreens` also `GameOption.swapScreen`. `dualScreenPosition` hat keine Mapping-Option. Kürzel in `GameOptionsView`, `ShortcutButtonContainerView` und `GameShortcutView` filtern bereits mit `availableOptions` und rufen danach `performAction` auf. Es gibt keinen UIKeyCommand-Weg, der die sechs Fälle direkt auslöst. Plan-Review 2026-12-31 hat das am Code bestätigt.
 
 `Game.swapScreen` bleibt ein Realm-Feld. Beobachter, `controllerSkin.isSwapScreen`, `singleSkinScreenRects` und der ungenutzte iOS-Custom-Layout-Zweig lesen es weiter. `updateScreenScaling` ruft bei Libretro `setFullScreen` und bei J2ME `setScaleMode`. Aufrufe beim Spielstart bleiben.
 
@@ -93,8 +104,8 @@ Bug 2 beschreibt das erneute Wählen der schon markierten AirPlay-Skalierung. Na
 ### Aufräumen 2.4
 
 1. Datei `AirPlayCopyMetrics.swift` löschen. Alle `AirPlayCopyMetrics`-Aufrufe aus `AirPlayPictureDisplay.swift` entfernen. `cycleDebugPath` und `currentPathNumber` entfernen, soweit sie nur dem Umschalter dienten.
-2. `project.pbxproj`: nur die Zeilen zu `AirPlayCopyMetrics.swift` in Dateireferenz, Gruppe und Sources der fünf iOS-Targets entfernen. Unbeteiligte und lokale Signierungszeilen nicht anfassen.
-3. `TV_EXCLUDED_BASE`: den Namen `AirPlayCopyMetrics.swift` streichen.
+2. `project.pbxproj`: nur die unter „Befund aus dem Code“ genannten Metrics-Zeilen entfernen: fünf `PBXBuildFile`, eine `PBXFileReference`, eine Gruppenzeile, fünf Sources-Zeilen der Targets `ManicEmuDebug`, `ManicEmuRelease`, `ManicEmuSideload`, `ManicEmuSideloadWithWatch`, `ManicEmuSimulator`. Datei im Editor zeilenweise löschen, nicht die ganze `project.pbxproj` neu schreiben. Unbeteiligte und lokale Signierungszeilen nicht anfassen. Nach dem Löschen prüfen, dass `DEVELOPMENT_TEAM`, `CODE_SIGN_IDENTITY` und Bundle-Zeilen unverändert sind.
+3. `TV_EXCLUDED_BASE` in `ManicEmu/ManicEmu/Resources/Config-TV.xcconfig`: den Namen `AirPlayCopyMetrics.swift` streichen.
 4. Weg 3 vollständig entfernen: Enum-Fall `.snapshotView`, Zweig in `copyCurrentFrame`, Methode `copySnapshotView`.
 5. Weg 1 behalten als Sitzungsrückfall. `copy.candidate` für den ausgelieferten Start bleibt `.metalLayer`. Automatischer Rückfall setzt weiter `.asImage` und startet die Fensterkopie. Kein Tippen, kein Overlay, keine Wegnummer.
 6. Present-Mitschnitt, Flächensuche, `framebufferOnly`, Blit, 30-Present-Rückfall, Fernseher-`MTKView`: unverändert, außer dass Erfolg und Fehlschlag keine Messhilfe mehr füttern. `onBlitSuccess` zeigt weiter die Textur. Dauer darf ungenutzt bleiben.
@@ -103,13 +114,13 @@ Bug 2 beschreibt das erneute Wählen der schon markierten AirPlay-Skalierung. Na
 
 ### Rest 2.2, Menü
 
-1. Auf iOS die sechs Fälle aus `GameOption.availableOptions` / `allAvailableOptions` nehmen, einschließlich der Symbian-Liste, in jeder Szene (Bibliothek, Spielinfo, laufendes Spiel). Enum-Fälle, Icons, Titel und `performAction`-Zweige dürfen im Code bleiben, sind auf iOS aber unerreichbar.
-2. `sortableCases` und `sortableDefaultGroupAndSort` auf iOS dieselben sechs Fälle ausfiltern, analog zu den TV-Punkten. `defaultGroupAndSort` selbst nicht umbauen; `groupAndSortOptions` filtert schon gegen die übergebene Menge. Gespeicherte Sortierung nicht umschreiben.
-3. `MappingOption.availableOptions` auf iOS: `airplay`, `airPlayScaling`, `airPlayLayout`, `screenScaling` erscheinen nicht mehr. `reverseScreens` bleibt verfügbar, wenn das Spiel `supportSwapScreen` hat, auch wenn `swapScreen` nicht mehr in den GameOptions steht. Mapping-Enum-Fälle nicht löschen.
-4. Kürzel, Controller-Mapping und TriggerPro: gespeicherte Rohwerte der entfernten Optionen **ignorieren**, nicht bereinigen. Laufzeit und Auswahllisten nutzen die gefilterten `availableOptions`. `reverseScreens` bleibt ausführbar.
-5. Extra-Werte und `Game.swapScreen` nicht migrieren und nicht löschen. Lesart bleibt: `Game.screenScaling`, `Settings.airPlayScaling`, `Settings.airPlayLayout`, `dualScreenSize` / `dualScreenCorner`, `swapScreen` liefern weiter die gespeicherten oder bisherigen Standardwerte. `updateScreenScaling` beim Start bleibt. `usesCustomLayout` und der Skin-Pfad in `updateDualScreenViews` bleiben. Kein Layout-Umbau.
+1. Nur auf iOS (`#if !os(tvOS)`) die sechs Fälle aus `GameOption.availableOptions` / `allAvailableOptions` nehmen, einschließlich der Symbian-Liste, in jeder Szene (Bibliothek, Spielinfo, laufendes Spiel). `allAvailableOptions` wird auch für Apple TV übersetzt; ohne Compiler-Weiche verschwänden dort `swapScreen`, `screenScaling` und `dualScreenPosition`. Enum-Fälle, Icons, Titel und `performAction`-Zweige bleiben im Code.
+2. `sortableCases` und `sortableDefaultGroupAndSort` nur im bestehenden iOS-Zweig (`#else` zu `#if os(tvOS)`) dieselben sechs Fälle ausfiltern, analog zu den TV-Punkten. `defaultGroupAndSort` selbst nicht umbauen; `groupAndSortOptions` filtert schon gegen die übergebene Menge. Gespeicherte Sortierung beim Ausblenden nicht umschreiben. Öffnet und speichert der Anwender später die Sortierseite, fehlen die sechs in der neu geschriebenen Reihenfolge, weil die Seite nur die gefilterte Menge zeigt. Das ist dieselbe Wirkung wie heute bei den TV-Punkten auf iOS.
+3. `MappingOption.availableOptions` auf iOS: `airplay`, `airPlayScaling`, `airPlayLayout`, `screenScaling` erscheinen nicht mehr, weil sie aus den GameOptions fallen. `reverseScreens` nach dem bisherigen `compactMap` anhängen, wenn jedes übergebene Spiel `supportSwapScreen` hat und die Option noch fehlt. Das entspricht der heutigen Schnittmenge: `swapScreen` stand nur in den GameOptions, wenn jedes Spiel es zeigte. Mapping-Enum-Fälle nicht löschen. Auf tvOS bleibt `swapScreen` in den GameOptions, `reverseScreens` entsteht weiter über `GameOptionMappings`.
+4. Kürzel, Controller-Mapping und TriggerPro: gespeicherte Rohwerte der entfernten Optionen **ignorieren**, nicht bereinigen. Laufzeit und Auswahllisten nutzen die gefilterten `availableOptions`. `reverseScreens` bleibt ausführbar und ruft weiter `GameOption.swapScreen.performAction` auf.
+5. Extra-Werte und `Game.swapScreen` nicht migrieren und nicht löschen. Lesart bleibt: `Game.screenScaling`, `Settings.airPlayScaling`, `Settings.airPlayLayout`, `dualScreenSize` / `dualScreenCorner`, `swapScreen` liefern weiter die gespeicherten oder bisherigen Standardwerte. `updateScreenScaling` beim Start bleibt. `usesCustomLayout` und der Skin-Pfad in `updateDualScreenViews` bleiben. Kein Layout-Umbau. `PlayViewController.swift` für den Menü- und Mapping-Weg nicht ändern.
 6. Apple TV: `tvFiltered` und die TV-Punkte unverändert lassen. `swapScreen`, `screenScaling` und `dualScreenPosition` auf Apple TV nicht in diesem Plan entfernen.
-7. `performAction` für die sechs Fälle auf iOS nicht über Menü, Kürzel oder die gefilterten Mappings erreichbar. Zusätzlicher iOS-Riegel in `performAction` ist erlaubt, falls ein Aufrufer die Filter umgeht: dann nichts ändern und ein gegebenenfalls pausiertes Spiel fortsetzen.
+7. Auf iOS sind `airplay`, `airPlayScaling`, `airPlayLayout`, `screenScaling` und `dualScreenPosition` über Menü, Kürzel und die gefilterten Mappings unerreichbar. `swapScreen.performAction` bleibt über `reverseScreens` erreichbar und darf nicht gesperrt werden. Kein zusätzlicher iOS-Riegel in `performAction`: die Filter in Menü, Kürzel und `handleGameInput` reichen, und ein Riegel auf die sechs Fälle würde den Bildschirmwechsel sperren.
 8. Übersetzungsschlüssel der sechs Punkte nicht löschen, weil Apple TV und die übrigen Sprachen sie brauchen können und Updates aus dem Original sonst konflikten. Keine neuen Oberflächentexte.
 
 ### Daten, fest entschieden
@@ -166,9 +177,9 @@ Gerätebefunde stehen als `? wartet`. T-008 bleibt `- [ ]` mit `? wartet`, solan
 
 ### T-002: DEBUG-Messhilfe und Weg-Umschalter zurückbauen
 
-- [ ] Beschreibung: `AirPlayCopyMetrics.swift` löschen. In `AirPlayPictureDisplay.swift` jeden Aufruf von `AirPlayCopyMetrics` entfernen, ebenso `cycleDebugPath` und die nur dafür nötige `currentPathNumber`. Overlay, Tippen und Tap-Takt der Messhilfe entfallen. `PlayViewController` braucht keinen neuen Messanschluss. `project.pbxproj`: nur Metrics-Einträge der fünf iOS-Targets entfernen. `TV_EXCLUDED_BASE`: `AirPlayCopyMetrics.swift` streichen. Lokale Signierungszeilen nicht anfassen. Present-Mitschnitt, Fernseheranzeige und Citra-Start unverändert lassen, außer den entfernten Messaufrufen. `onBlitSuccess` zeigt weiter die kopierte Textur. Kein Overlay in `ManicEmuDebug`. Kein Anwendertext.
+- [ ] Beschreibung: `AirPlayCopyMetrics.swift` löschen. In `AirPlayPictureDisplay.swift` jeden Aufruf von `AirPlayCopyMetrics` entfernen, ebenso `cycleDebugPath` und die nur dafür nötige `currentPathNumber`. Overlay, Tippen und Tap-Takt der Messhilfe entfallen. `playView` der Sitzung diente nur dem Overlay und darf entfallen; `PlayViewController.startAirPlayPictureCopyIfPossible` dann ohne diesen Parameter aufrufen. `copy.onFrame` setzt weiter `imageView.image`; die Dauer darf ungenutzt bleiben. `copy.onCopyAttempt` darf leer bleiben oder entfallen. `PlayViewController` braucht keinen neuen Messanschluss. `project.pbxproj`: nur die Metrics-Zeilen aus dem Befund entfernen, siehe „Festgelegter technischer Weg“ Punkt 2. `TV_EXCLUDED_BASE`: `AirPlayCopyMetrics.swift` streichen. Lokale Signierungszeilen nicht anfassen. Present-Mitschnitt, Fernseheranzeige und Citra-Start unverändert lassen, außer den entfernten Messaufrufen. `onBlitSuccess` zeigt weiter die kopierte Textur. Kein Overlay in `ManicEmuDebug`. Kein Anwendertext.
 - Abhängigkeiten: T-001
-- Abnahmekriterium: `AirPlayCopyMetrics.swift` fehlt. Keine Swift-Datei referenziert `AirPlayCopyMetrics` oder `cycleDebugPath`. `project.pbxproj` enthält `AirPlayCopyMetrics` nicht mehr. `TV_EXCLUDED_BASE` nennt die Datei nicht mehr. Tippen auf die Spielansicht wechselt keinen Kopieweg. `AirPlayMetalFrameTap.swift` ist inhaltlich unverändert, außer ein reiner Messanschluss läge dort; nach dem Befund liegt keiner dort. Citra startet weiter den Zweit-Layer. `gameMetalView` wird nicht umgehängt.
+- Abnahmekriterium: `AirPlayCopyMetrics.swift` fehlt. Keine Swift-Datei referenziert `AirPlayCopyMetrics` oder `cycleDebugPath`. `project.pbxproj` enthält `AirPlayCopyMetrics` nicht mehr und zeigt unveränderte Signierungszeilen. `TV_EXCLUDED_BASE` nennt die Datei nicht mehr. Tippen auf die Spielansicht wechselt keinen Kopieweg. `AirPlayMetalFrameTap.swift` ist inhaltlich unverändert, außer ein reiner Messanschluss läge dort; nach dem Befund liegt keiner dort. Citra startet weiter den Zweit-Layer. `gameMetalView` wird nicht umgehängt.
 
 ### T-003: Weg 3 entfernen, Weg 1 als stillen Rückfall behalten
 
@@ -178,15 +189,15 @@ Gerätebefunde stehen als `? wartet`. T-008 bleibt `- [ ]` mit `? wartet`, solan
 
 ### T-004: Sechs Menüpunkte auf iPhone und iPad ausblenden
 
-- [ ] Beschreibung: Auf iOS `airplay`, `airPlayScaling`, `airPlayLayout`, `screenScaling`, `swapScreen` und `dualScreenPosition` aus `GameOption.availableOptions` nehmen, in jeder Szene, einschließlich der Symbian-Liste. Dieselben sechs Fälle aus `sortableCases` und `sortableDefaultGroupAndSort` auf iOS nehmen. Enum-Fälle, Rohwerte und `defaultGroupAndSort`-Einträge nicht löschen und nicht umnummerieren. Apple TV: `tvUnavailableOptions` und die TV-Punkte `tvHideSkin`, `tvScaling`, `tvLayout` nicht ändern; `swapScreen`, `screenScaling` und `dualScreenPosition` auf Apple TV nicht entfernen. `usesCustomLayout`, Skin-Pfad und `updateAirPlay` nicht umbauen. Einstellungen → Erweitert → „AirPlay-Vollbildmodus“ bleibt. Übersetzungsdateien nicht kürzen. `performAction` darf die alten Zweige behalten; auf iOS sind sie über das Menü nicht mehr erreichbar. Optionaler iOS-Riegel wie unter „Festgelegter technischer Weg“.
+- [ ] Beschreibung: Nur auf iOS (`#if !os(tvOS)`) `airplay`, `airPlayScaling`, `airPlayLayout`, `screenScaling`, `swapScreen` und `dualScreenPosition` aus `GameOption.availableOptions` nehmen, in jeder Szene, einschließlich der Symbian-Liste. Dieselben sechs Fälle nur im iOS-Zweig von `sortableCases` und `sortableDefaultGroupAndSort` nehmen. Enum-Fälle, Rohwerte und `defaultGroupAndSort`-Einträge nicht löschen und nicht umnummerieren. Apple TV: `tvUnavailableOptions` und die TV-Punkte `tvHideSkin`, `tvScaling`, `tvLayout` nicht ändern; `swapScreen`, `screenScaling` und `dualScreenPosition` auf Apple TV nicht entfernen. `usesCustomLayout`, Skin-Pfad und `updateAirPlay` nicht umbauen. Einstellungen → Erweitert → „AirPlay-Vollbildmodus“ bleibt. Übersetzungsdateien nicht kürzen. `performAction` behält die alten Zweige. Kein iOS-Riegel in `performAction`. `swapScreen.performAction` bleibt für `reverseScreens` aufrufbar.
 - Abhängigkeiten: T-001
-- Abnahmekriterium: `GameOption.availableOptions` liefert auf iOS keines der sechs Fälle, weder in der Bibliothek noch im Spielmenü noch bei Symbian. Die Sortierseite auf iOS zeigt keines der sechs. Apple TV zeigt weiter TV-Skalierung, TV-Layout und TV-Skin ausblenden, soweit der bisherige TV-Code sie zeigt, und filtert weiter die schon bisher TV-fremden AirPlay-Punkte. `GameOption`-Rohwerte der sechs Fälle sind unverändert. `documentation.md` zieht T-009 nach.
+- Abnahmekriterium: `GameOption.availableOptions` liefert auf iOS keines der sechs Fälle, weder in der Bibliothek noch im Spielmenü noch bei Symbian. Die Sortierseite auf iOS zeigt keines der sechs. Apple TV zeigt weiter TV-Skalierung, TV-Layout und TV-Skin ausblenden, soweit der bisherige TV-Code sie zeigt, zeigt weiter `swapScreen`, `screenScaling` und `dualScreenPosition`, soweit der bisherige TV-Code sie zeigt, und filtert weiter die schon bisher TV-fremden AirPlay-Punkte. `GameOption`-Rohwerte der sechs Fälle sind unverändert. `documentation.md` zieht T-009 nach.
 
 ### T-005: Kürzel, Belegung und Sortierung ignorieren, `reverseScreens` behalten
 
-- [ ] Beschreibung: Gespeicherte Kürzel, Menüsortierung, Controller-Mapping und TriggerPro-Zuordnungen nicht umschreiben und nicht löschen. Kürzel- und Sortieroberflächen filtern weiter über `availableOptions` bzw. die gefilterte Sortiermenge; entfernte Rohwerte erscheinen nicht und lösen auf iOS keine Aktion aus. `MappingOption.availableOptions` auf iOS ohne `airplay`, `airPlayScaling`, `airPlayLayout` und `screenScaling`. `reverseScreens` auf iOS weiter aufnehmen, wenn `supportSwapScreen` gilt, unabhängig davon, dass `swapScreen` kein Menüpunkt mehr ist. `handleGameInput` führt `reverseScreens` weiter aus. Mapping-Enum-Fälle nicht löschen. Extra-Werte und `Game.swapScreen` nicht anfassen.
+- [ ] Beschreibung: Gespeicherte Kürzel, Menüsortierung, Controller-Mapping und TriggerPro-Zuordnungen nicht umschreiben und nicht löschen. Kürzel- und Sortieroberflächen filtern weiter über `availableOptions` bzw. die gefilterte Sortiermenge; entfernte Rohwerte erscheinen nicht und lösen auf iOS keine Aktion aus. `MappingOption.availableOptions` auf iOS ohne `airplay`, `airPlayScaling`, `airPlayLayout` und `screenScaling`. `reverseScreens` auf iOS nach dem `compactMap` anhängen, wenn jedes übergebene Spiel `supportSwapScreen` hat, unabhängig davon, dass `swapScreen` kein Menüpunkt mehr ist. `handleGameInput` führt `reverseScreens` weiter aus und ruft `GameOption.swapScreen.performAction` auf. `PlayViewController.swift` nicht ändern. Mapping-Enum-Fälle nicht löschen. Extra-Werte und `Game.swapScreen` nicht anfassen.
 - Abhängigkeiten: T-004
-- Abnahmekriterium: Ein gespeichertes Kürzel oder Mapping auf einen der vier Mapping-Fälle `airplay`, `airPlayScaling`, `airPlayLayout`, `screenScaling` erscheint in der iOS-Auswahl nicht und führt `performAction` nicht aus. `reverseScreens` bleibt in `MappingOption.availableOptions` für DS und 3DS auf iOS und toggelt weiter `Game.swapScreen`. Die Preference-Einträge selbst sind unverändert. Spiele, Spielstände und Skins sind unangetastet.
+- Abnahmekriterium: Ein gespeichertes Kürzel oder Mapping auf einen der vier Mapping-Fälle `airplay`, `airPlayScaling`, `airPlayLayout`, `screenScaling` erscheint in der iOS-Auswahl nicht und führt `performAction` nicht aus. `reverseScreens` bleibt in `MappingOption.availableOptions` für DS und 3DS auf iOS und toggelt weiter `Game.swapScreen` über `swapScreen.performAction`. Die Preference-Einträge selbst sind unverändert. Spiele, Spielstände und Skins sind unangetastet. `PlayViewController.swift` ist durch diese Aufgabe unverändert.
 
 ### T-006: Gespeicherte Bildwerte weiter lesen, Citra und Layout nicht umbauen
 
@@ -202,9 +213,9 @@ Gerätebefunde stehen als `? wartet`. T-008 bleibt `- [ ]` mit `? wartet`, solan
 
 ### T-008: Geräteprüfung
 
-- [ ] Beschreibung: Nach T-007 die Anleitung nach `.ai/manual-tasks/device-checks.md` schreiben lassen, sobald T-009 die Doku zieht; bis zur Messung bleiben die Ergebnisse `? wartet`. Der Agent misst nicht selbst. Schema `ManicEmuDebug`. iPhone oder iPad, AirPlay zum Fernseher. Ohne Gerät bleibt diese Aufgabe `- [ ]` und `? wartet`. `plan-run` setzt T-009 trotzdem fort.
-- Abhängigkeiten: T-007
-- Abnahmekriterium: `? wartet` bis der Benutzer prüft. Danach gelten die Schritte unten. Fehlt das Gerät, bleibt die Aufgabe offen und blockiert den Plan nicht.
+- [ ] Beschreibung: Geräteprüfung durch den Benutzer, nicht durch den Agenten. T-009 schreibt die Schritte nach `.ai/manual-tasks/device-checks.md`, bevor oder während diese Aufgabe `? wartet`. Der Agent misst nicht selbst. Schema `ManicEmuDebug`. iPhone oder iPad, AirPlay zum Fernseher. Ohne Gerät bleibt diese Aufgabe `- [ ]` und `? wartet`. `plan-run` setzt T-009 trotzdem fort und markiert T-008 nicht als erledigt. `definition-of-done.md` und `project-autonomy.md` sind damit vereinbar: T-008 ist ohne Gerätebestätigung nicht fertig; die übrigen Aufgaben dürfen fertig werden; ungemessene Wirkung heißt „umgesetzt, am Gerät ungeprüft“, nie „bestätigt“.
+- Abhängigkeiten: T-007. T-009 darf die Anleitung schreiben, während T-008 `? wartet`.
+- Abnahmekriterium: `? wartet` bis der Benutzer prüft. Danach gelten die Schritte unten, ohne die überholten 2.2-Pixelziele und ohne den entfernten Menüpunkt „Bildschirm wechseln“. Fehlt das Gerät, bleibt die Aufgabe offen und blockiert den Plan nicht.
 
 Geräteprüfung dieses Laufs, zur späteren Übernahme nach `device-checks.md`. Vollbildmodus in der Voreinstellung an. Schema `ManicEmuDebug`.
 
@@ -212,8 +223,8 @@ Geräteprüfung dieses Laufs, zur späteren Übernahme nach `device-checks.md`. 
 2. DS, Azahar, PS1, PS2 oder PSP, Vollbild an: iPad zeigt das Spiel, Fernseher zeigt das laufende Spielbild in der Skin-Anordnung, ohne Menü. `? wartet`.
 3. Spielmenü auf iPhone oder iPad, laufendes Spiel und Bibliothek: die Einträge „AirPlay“, „AirPlay-Skalierung“, „AirPlay-Layout“, „Bildskalierung“, „Bildschirm wechseln“ und „Zweiter Bildschirm“ fehlen. `? wartet`.
 4. Einstellungen → Erweitert → „AirPlay-Vollbildmodus“ ist weiter da. `? wartet`.
-5. DS oder 3DS: Eine Skin- oder Controllertaste mit Bildschirmwechsel tauscht weiter, falls eine solche Taste belegt ist. Flex-Editor ändert die Anordnung auf Gerät und Fernseher. `? wartet`.
-6. Optional Apple TV: TV-Skalierung, TV-Layout und TV-Skin ausblenden sind weiter im Menü. `? wartet`.
+5. DS oder 3DS: Eine Skin- oder Controllertaste mit Bildschirmwechsel tauscht weiter, falls eine solche Taste belegt ist. Der entfernte Menüpunkt ist dafür nicht nötig. Flex-Editor ändert die Anordnung auf Gerät und Fernseher. `? wartet`.
+6. Optional Apple TV: TV-Skalierung, TV-Layout und TV-Skin ausblenden sind weiter im Menü. „Bildschirm wechseln“, „Bildskalierung“ und „Zweiter Bildschirm“ bleiben, soweit sie dort bisher standen. `? wartet`.
 7. Citra bei AirPlay nur als FYI: Bug 8, kein Abnahmekriterium dieses Plans.
 
 ### T-009: Doku, Ist-Stand, Bug 2, Geräteabschnitt
@@ -226,15 +237,15 @@ Geräteprüfung dieses Laufs, zur späteren Übernahme nach `device-checks.md`. 
 
   „Ohne eingeschalteten Vollbildmodus zeigt ein per AirPlay verbundener Fernseher dasselbe wie das iPhone oder iPad, einschließlich Skin und Tasten. Bei DS und 3DS sind beide Bildschirme auf beiden Geräten sichtbar. Ein Skinwechsel und das Drehen des Geräts ändern beide Anzeigen gleich. Finger und Stift treffen den Touchscreen auf dem Gerät.“
 
-  `.ai/features.md`: Ist-Stand ersetzen, keine Chronik. AirPlay ohne Vollbild spiegelt weiter. Vollbild: Spiel bleibt auf dem Gerät, Fernseher erhält die Kopie in der Skin-Anordnung. Die sechs Menüpunkte auf iPhone und iPad nicht mehr als vorhandene Bedienung führen. Apple TV behält eigene TV-Skalierung und TV-Layout. Nicht schreiben, 5.1 sei erledigt.
+  `.ai/features.md`: Ist-Stand ersetzen, keine Chronik. Auch den Überblick und den übernommenen Satz „Vollbild mit wählbarer Skalierung und … wählbarem Layout“ ersetzen. AirPlay ohne Vollbild spiegelt weiter. Vollbild: Spiel bleibt auf dem Gerät, Fernseher erhält die Kopie in der Skin-Anordnung. Die sechs Menüpunkte auf iPhone und iPad nicht mehr als vorhandene Bedienung führen. Apple TV behält eigene TV-Skalierung und TV-Layout. Keine Gerätebestätigung für diesen Lauf erfinden, solange T-008 `? wartet`. Nicht schreiben, 5.1 sei erledigt.
 
   `.ai/architecture.md` → AirPlay: Messhilfe und Weg 3 sind entfernt. Weg 1 bleibt Sitzungsrückfall ohne DEBUG-Umschalter. Present-Mitschnitt bleibt. Tabelle: `AirPlayCopyMetrics.swift` streichen. `GameOptionTypes.swift` → `AirPlayScaling`, `AirPlayLayout` bleiben für Apple TV. Überholte Sätze ersetzen. Unter Entscheidungen die nächste freie Kennung ergänzen. Zum Zeitpunkt dieses Plans ist `E-13` die letzte Kennung; die neue Kennung ist `E-14`. `E-13` bleibt stehen und wird nicht als abgelöst markiert, weil der Present-Mitschnitt weiter gilt. `E-14` Inhalt: Messhilfe und Weg 3 entfernt, Weg 1 nur Rückfall, iOS-Menü ohne die sechs Punkte, gespeicherte Werte bleiben, `reverseScreens` bleibt, TV-Punkte bleiben. Grund: Benutzerauftrag 2026-12-31 und E-6/E-7/E-13. Verworfen: Weg 1 weiter DEBUG-schaltbar, Weg 3 behalten, Extra-Werte migrieren, `swapScreen`-Rohwert löschen, `reverseScreens` mit dem Menüpunkt abschalten, Layout neu bauen.
 
   Bug 2: Eintrag nach `bugs-done.md` verschieben, weil der iOS-Menü- und Kürzelweg der AirPlay-Skalierung entfällt. Fix-Datum der Umsetzung. Regressionstest: keiner, Tests ausgesetzt. In `bugs.md` die Referenzzeile setzen, Titel unverändert. Bug 8 unverändert lassen.
 
   `device-checks.md`: Inhaltszeile um diesen Lauf ergänzen. Abschnitt für diese Prüfung mit den Schritten aus T-008 anlegen. Abschnitt 1.1 Schritt 3 nur ändern, wenn „Bildschirm wechseln“ dort noch den entfernten Menüpunkt meint; dann Skin- oder Controllertaste nennen, ohne Messwerte zu erfinden. `.ai/roadmap.md` in dieser Aufgabe nicht ändern. `.ai/autonomous-decisions.md` in dieser Aufgabe nicht ändern.
-- Abhängigkeiten: T-003, T-005, T-007. T-008 liefert die Gerätebestätigung; solange T-008 `? wartet`, schreibt T-009 den Code-Stand und erfindet keine Gerätebestätigung. T-008 blockiert T-009 nicht.
-- Abnahmekriterium: `documentation.md` entspricht dem neuen Verhalten: kein Abschnitt zu AirPlay-Skalierung und AirPlay-Layout, kein Satz zur Menüwahl von Skalierung oder Layout, Spiegelung ohne den Menüpunkt „Bildschirm wechseln“, Vollbildabsatz genau der festgelegte Wortlaut. `features.md` und `architecture.md` → AirPlay nennen den Rückbau und die fehlenden iOS-Menüpunkte. `E-14` steht, `E-13` ist nicht gelöscht. Bug 2 steht nicht mehr unter den offenen Bugs. `device-checks.md` enthält die Schritte dieses Laufs. `.ai/roadmap.md` ist unverändert durch T-009.
+- Abhängigkeiten: T-003, T-005, T-007. T-008 liefert die Gerätebestätigung; solange T-008 `? wartet`, schreibt T-009 den Code-Stand und erfindet keine Gerätebestätigung. T-008 blockiert T-009 nicht. Der festgelegte Vollbild-Wortlaut folgt der Benutzerentscheidung 1:1 Skin, nicht den überholten 2.2-Pixelzielen.
+- Abnahmekriterium: `documentation.md` entspricht dem neuen Verhalten: kein Abschnitt zu AirPlay-Skalierung und AirPlay-Layout, kein Satz zur Menüwahl von Skalierung oder Layout, Spiegelung ohne den Menüpunkt „Bildschirm wechseln“, Vollbildabsatz genau der festgelegte Wortlaut. `features.md` und `architecture.md` → AirPlay nennen den Rückbau und die fehlenden iOS-Menüpunkte, ohne diesen Lauf als am Gerät bestätigt zu schreiben, solange T-008 `? wartet`. `E-14` steht, `E-13` ist nicht gelöscht. Bug 2 steht nicht mehr unter den offenen Bugs. `device-checks.md` enthält die Schritte dieses Laufs. `.ai/roadmap.md` ist unverändert durch T-009.
 
 ## Nach diesem Plan
 
@@ -247,21 +258,28 @@ Diesen Abschnitt ändert T-009 nicht in der Roadmap. Nur Hinweis für den Orches
 
 ## Während des Baus definieren
 
-- **Gerätebefunde Overlay, Menü, Fernseherbild, Skin-Wechsel, optionales Apple TV.** `? wartet` auf T-008.
-- **Ob eine konkrete Skin-Datei `reverseScreens` sendet.** Ohne die Skin-Dateien auf dem Gerät nicht nötig: der Code-Weg bleibt, die Geräteprüfung nutzt eine belegte Taste oder lässt Schritt 5 als teilweise erfüllt, wenn keine Taste da ist.
+Keine offenen Bau-Entscheidungen mehr. Die früheren Punkte sind im Plan-Review 2026-12-31 entschieden:
+
+- **Gerätebefunde Overlay, Menü, Fernseherbild, Skin-Wechsel, optionales Apple TV.** Bleiben `? wartet` auf T-008. Das blockiert T-001 bis T-007 und T-009 nicht.
+- **Ob eine konkrete Skin-Datei `reverseScreens` sendet.** Nicht nötig: der Code-Weg bleibt. T-008 Schritt 5 nutzt eine belegte Taste oder gilt als teilweise erfüllt, wenn keine Taste da ist.
 
 ## Autonome Entscheidungen zu diesem Plan
 
-Protokoll durch den Orchestrator, nicht in dieser Datei und nicht in `.ai/autonomous-decisions.md`. Kurz:
+Protokoll durch den Orchestrator, nicht in dieser Datei und nicht in `.ai/autonomous-decisions.md`. Kurz, einschließlich Plan-Review 2026-12-31:
 
 - Gemeinsamer Plan für 2.4-Aufräumen und 2.2-Rest. Roadmap unverändert durch den Plan.
 - Messhilfe und Weg 3 vollständig weg. Weg 1 nur stiller Rückfall. Present-Mitschnitt unangetastet außer Messanschlüssen.
 - Citra-DEBUG-Wechsel 4/5 entfällt mit dem Umschalter; ausgeliefertes Citra-Verhalten bleibt. Bug 8 unangetastet.
-- Sechs Menüpunkte auf iOS ausblenden, Enum-Rohwerte behalten. Apple TV behält TV-Punkte und die bisherigen TV-Menüpunkte `swapScreen`, `screenScaling`, `dualScreenPosition`.
-- Gespeicherte Extra-Werte, Kürzel, Sortierung und Mappings ignorieren statt bereinigen. `reverseScreens` bleibt.
+- Sechs Menüpunkte auf iOS ausblenden, Enum-Rohwerte behalten. Apple TV behält TV-Punkte und die bisherigen TV-Menüpunkte `swapScreen`, `screenScaling`, `dualScreenPosition`. Filter nur mit `#if !os(tvOS)` bzw. im bestehenden iOS-Zweig von `sortableCases`.
+- `sortableCases` allein über `availableOptions` zu ändern reicht nicht: die Sortierseite liest `sortableCases`.
+- Gespeicherte Extra-Werte, Kürzel, Sortierung und Mappings ignorieren statt bereinigen. `reverseScreens` bleibt und wird auf iOS in `MappingOption.availableOptions` angehängt, wenn jedes Spiel `supportSwapScreen` hat.
+- `swapScreen.performAction` bleibt über `reverseScreens` erreichbar. Kein iOS-Riegel in `performAction`.
+- `PlayViewController` ändert sich für den Bildschirmwechsel nicht. T-002 darf den Overlay-Parameter `playView` streichen.
+- `project.pbxproj`: nur die Metrics-Zeilen der fünf iOS-Targets löschen. Das Löschen der Swift-Datei verlangt keine Änderung an Signierungszeilen.
 - `updateScreenScaling` und das Lesen der Extra-Werte bleiben.
-- Kein Layout-Umbau. `usesCustomLayout` bleibt wirkungslos, solange das Bild in der Spielszene liegt.
+- Kein Layout-Umbau. `usesCustomLayout` bleibt wirkungslos, solange das Bild in der Spielszene liegt. Maßgeblich ist die 1:1-Skin-Kopie, nicht die überholten 2.2-Pixelziele.
+- Der festgelegte Vollbild-Wortlaut in T-009 bleibt. Er widerspricht der Benutzerentscheidung nicht.
 - Bug 2 schließen, weil der iOS-Auslöser entfällt. 5.1 bleibt offen.
 - `E-14` ergänzen, `E-13` stehen lassen.
-- T-008 bleibt Geräteaufgabe `? wartet` und blockiert plan-run nicht.
-- `plan-run` markiert erledigte Aufgaben mit `- [✅] (JJJJ-MM-TT)`.
+- T-008 bleibt Geräteaufgabe `- [ ]` mit `? wartet`, ist ohne Gerät nicht fertig und blockiert plan-run nicht. T-009 schreibt den Code-Stand ohne Gerätebestätigung.
+- `plan-run` markiert erledigte Aufgaben mit `- [✅] (JJJJ-MM-TT)`. Offene Aufgaben bleiben `- [ ]`. Das Format `- [x]` gilt nicht.

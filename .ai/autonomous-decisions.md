@@ -389,3 +389,10 @@
 - **Verworfen:** Gespeicherte Rohwerte migrieren oder löschen. `reverseScreens` mit dem Menüpunkt abschalten. Die drei TV-Punkte auf Apple TV mit entfernen, obwohl der Benutzer sie dort nicht abbestellt hat. Bug 2 offen lassen, obwohl der Menü- und Kürzelweg auf iOS entfällt.
 - **Zurücknehmen:** Im Plan `.ai/feature-tasks/airplay-cleanup-and-menu.md` die Abschnitte zu Daten, Mapping und Apple TV ändern und die Umsetzung daran ausrichten.
 
+## Aufräumen 2.4 und Rest 2.2, Plan-Review (2026-12-31)
+
+- **Entscheidung:** Nach dem Ausblenden von `swapScreen` wird `reverseScreens` auf iOS in `MappingOption.availableOptions` angehängt, wenn jedes Spiel `supportSwapScreen` hat. `swapScreen.performAction` bleibt über diese Taste erreichbar; kein iOS-Riegel in `performAction`. Die Sortierseite filtert die sechs Punkte zusätzlich in `sortableCases` und `sortableDefaultGroupAndSort`, nur im iOS-Zweig. `project.pbxproj` verliert nur die Metrics-Zeilen der fünf iOS-Targets. Die ältere 2.2-Abnahme mit Pixelzielen 960 × 720 und dem Menüpunkt „Bildschirm wechseln“ gilt als überholt; maßgeblich ist die 1:1-Skin-Kopie.
+- **Grund:** Ohne Nachziehen von `reverseScreens` wären Skin-, Controller- und Trigger-Tasten zum Bildschirmwechsel tot. Ein Riegel auf alle sechs `performAction`-Zweige würde denselben Weg sperren. Die Sortierseite liest `sortableCases`, nicht `availableOptions`. Apple TV darf `swapScreen`, `screenScaling` und `dualScreenPosition` nicht durch einen Filter ohne Compiler-Weiche verlieren.
+- **Verworfen:** `PlayViewController` für den Bildschirmwechsel umbauen. Die sechs `performAction`-Zweige auf iOS sperren. Nur `availableOptions` ändern. Die ganze `project.pbxproj` neu erzeugen. Die überholten Pixelziele im Lauf doch umsetzen.
+- **Zurücknehmen:** Den Plan auf den Stand vor dem Plan-Review zurücksetzen und die Umsetzung ohne diese Präzisierungen starten.
+
