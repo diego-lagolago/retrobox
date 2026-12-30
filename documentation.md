@@ -4,4 +4,22 @@
 
 Retrobox spielt klassische Spiele auf iPhone, iPad und Apple TV.
 
-_Es gibt noch keine eigenen Funktionen._
+## Spiele
+
+Während eines Spiels öffnen Sie das Menü.
+
+### AirPlay-Skalierung und AirPlay-Layout
+
+Diese Einträge gelten nur, solange „AirPlay-Vollbildmodus“ eingeschaltet ist. Ohne Vollbildmodus folgt die Anordnung dem Skin auf dem Gerät.
+
+## Einstellungen
+
+### Erweitert
+
+#### AirPlay-Vollbildmodus
+
+Ohne eingeschalteten Vollbildmodus zeigt ein per AirPlay verbundener Fernseher dasselbe wie das iPhone oder iPad, einschließlich Skin und Tasten. Bei DS und 3DS sind beide Bildschirme auf beiden Geräten sichtbar. Ein Skinwechsel, das Drehen des Geräts und „Bildschirm wechseln“ ändern beide Anzeigen gleich. Finger und Stift treffen den Touchscreen auf dem Gerät.
+
+Voraussetzung: Der Fernseher ist per AirPlay verbunden. Den Schalter finden Sie unter Einstellungen → Erweitert → AirPlay-Vollbildmodus.
+
+Mit eingeschaltetem Vollbildmodus überträgt die App das Spielbild auf den Fernseher. Skalierung und, bei zwei Bildschirmen, das Layout wählen Sie im Spielmenü.

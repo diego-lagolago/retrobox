@@ -30,6 +30,22 @@ Aus dem Lesen des Codes, nicht am Gerät nachgestellt.
 - **Ursache:** Beide Zweige prüfen `ndsSystemType` statt `ndsMicrophone` und `hideControls`.
 - **Soll:** Die Einstellung gilt für alle ausgewählten Spiele.
 
+<a id="bug-4"></a>
+### 4. melonDS-Cursor bleibt bei gespiegeltem AirPlay sichtbar
+
+- **Fehlerbild:** Ohne Vollbildmodus und ohne Controller kann auf dem DS-Touchscreen ein Cursor erscheinen, sobald ein externer Bildschirm verbunden ist. Die Spiegelung übernimmt ihn dann auf den Fernseher.
+- **Ort:** `Business/Play/VIewControllers/PlayViewController.swift`, `updateNDSCursor`
+- **Ursache:** Der Cursor wird eingeschaltet, sobald `ExternalSceneDelegate.isAirPlaying` gilt, unabhängig vom Vollbildmodus.
+- **Soll:** Der Cursor erscheint nur, wenn ein Controller ihn braucht oder das Spielbild wirklich auf dem Fernseher liegt.
+
+<a id="bug-5"></a>
+### 5. Erfolgsmeldungen können bei gespiegeltem AirPlay auf dem versteckten Fernseherfenster landen
+
+- **Fehlerbild:** Ohne Vollbildmodus kann eine Erfolgsmeldung (etwa RetroAchievements) auf dem iPad fehlen, obwohl ein Fernseher verbunden ist.
+- **Ort:** `Business/Play/VIewControllers/PlayViewController.swift`, `showRetroAchievements`
+- **Ursache:** Die Meldung wird auf `ExternalSceneDelegate.externalWindow` gelegt, sobald `isAirPlaying` gilt. Ohne Vollbildmodus ist dieses Fenster versteckt.
+- **Soll:** Meldungen erscheinen auf dem sichtbaren Gerät, solange der Fernseher nur spiegelt.
+
 <!-- Vorlage für einen offenen Bug:
 
 <a id="bug-1"></a>

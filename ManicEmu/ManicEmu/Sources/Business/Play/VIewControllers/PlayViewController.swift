@@ -3667,7 +3667,8 @@ extension PlayViewController {
 #if os(tvOS)
         let usesCustomLayout = ExternalSceneDelegate.isAirPlaying || manicGame.tvHideSkin
 #else
-        let usesCustomLayout = ExternalSceneDelegate.isAirPlaying
+        // AirPlay layouts apply only while fullscreen actually hosts the picture on the TV.
+        let usesCustomLayout = PurchaseManager.isMember && Settings.defalut.airPlay && ExternalSceneDelegate.isAirPlaying
 #endif
         if usesCustomLayout {
             guard let hostingWindow else { return }

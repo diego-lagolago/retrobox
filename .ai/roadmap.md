@@ -4,7 +4,7 @@
 
 ## Fällige manuelle Prüfungen
 
-_Keine._
+- [ ] 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad — [Anleitung](./manual-tasks/device-checks.md)
 
 Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [`features.md`](./features.md) und dem Code. Befunde stammen aus dem Lesen des Codes und sind nicht am Gerät geprüft, außer es steht dabei. Pfade relativ zu `ManicEmu/ManicEmu/Sources/`.
 
@@ -16,7 +16,7 @@ _Keine._
 
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.1 | Spiegelung zeigt bei DS und 3DS dieselbe Anordnung wie das iPad | S | – | – |  |  |  |  |  |
+| 1.1 | Spiegelung zeigt bei DS und 3DS dieselbe Anordnung wie das iPad | S | – | – | 2026-12-30 |  |  |  |  |
 | 1.2 | Bild wechselt beim Verbinden, Trennen und Umschalten zuverlässig | M |  |  |  |  |  |  |  |
 
 ### 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad

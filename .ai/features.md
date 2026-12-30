@@ -6,7 +6,7 @@
 
 ## Überblick
 
-Emulator für viele klassische Systeme auf iPhone, iPad und Apple TV, Fork von Manic EMU. Der Funktionsumfang entspricht dem Original, eigene Funktionen gibt es noch nicht.
+Emulator für viele klassische Systeme auf iPhone, iPad und Apple TV, Fork von Manic EMU. Gegenüber dem Original gilt bei AirPlay ohne Vollbildmodus die Skin-Anordnung des Geräts, auch bei DS und 3DS.
 
 ## Funktionen aus Manic EMU
 
@@ -18,7 +18,7 @@ Emulator für viele klassische Systeme auf iPhone, iPad und Apple TV, Fork von M
 - **Cheats**.
 - **Steuerung:** Touch-Skins, auch von Dritten und selbst gestaltet, Gamecontroller, Tastatur, eigene Kürzel und Trigger-Tasten.
 - **Bild:** Shader und Filter, Screenshots, Querformat-Ansicht der Sammlung.
-- **AirPlay und externe Bildschirme:** Vollbild mit wählbarer Skalierung und bei zwei Bildschirmen (DS, 3DS) wählbarem Layout.
+- **AirPlay und externe Bildschirme:** Vollbild mit wählbarer Skalierung und bei zwei Bildschirmen (DS, 3DS) wählbarem Layout. Ohne Vollbildmodus gilt die Anordnung unter „Eigene Funktionen“.
 - **Apple-TV-App** als eigenes Target, mit eigener Sammlung oder Übertragung vom iPhone.
 - **Import:** Dateien, WLAN, Google Drive, Dropbox, OneDrive, Baidu, Aliyun, WebDAV, SMB, RomM. Die Cloud-Dienste laden nur herunter und brauchen eigene Schlüssel.
 - **iCloud-Sync** in beide Richtungen für ROMs, Spielstände, Save States, Skins und Einstellungen. Nach der Installation ausgeschaltet, nur in Builds ohne `SIDE_LOAD`.
@@ -28,7 +28,7 @@ Emulator für viele klassische Systeme auf iPhone, iPad und Apple TV, Fork von M
 
 ## Eigene Funktionen
 
-_Noch keine._
+- **AirPlay ohne Vollbildmodus:** Der Fernseher spiegelt das Gerät einschließlich Skin und Tasten. Bei DS und 3DS sind beide Bildschirme auf beiden Geräten sichtbar.
 
 ## Bewusste Grenzen
 

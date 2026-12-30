@@ -59,7 +59,7 @@ Stand der ersten Durchsicht des Codes, nicht am Gerät geprüft.
 |---|---|
 | `Base/ExternalSceneDelegate.swift` | Fenster auf dem externen Bildschirm, ein- und ausblenden |
 | `Business/AirPlay/ViewController/AirPlayViewController.swift` | Spielbild einsetzen, Seitenverhältnis und Skalierung |
-| `PlayViewController.swift` → `updateAirPlay`, `registerAirPlayScene`, `updateDualScreenViews` | Bild zwischen iPhone und Fernseher verschieben, Szene ab iOS 27 anmelden, Layout für zwei Bildschirme |
+| `PlayViewController.swift` → `updateAirPlay`, `registerAirPlayScene`, `updateDualScreenViews` | Bild zwischen iPhone und Fernseher verschieben, Szene ab iOS 27 anmelden. AirPlay-Layout für zwei Bildschirme nur, wenn der Vollbildmodus das Spielbild auf den Fernseher legt; sonst gilt die Skin-Anordnung |
 | `GameOptionTypes.swift` → `AirPlayScaling`, `AirPlayLayout` | Auswahlmöglichkeiten |
 
 **In Submodulen (braucht einen Fork):**
