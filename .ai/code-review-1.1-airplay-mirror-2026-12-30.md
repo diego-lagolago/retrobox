@@ -1,6 +1,6 @@
 # Code-Review 1.1 — Spiegelung zeigt dieselbe Anordnung wie das iPad
 
-> **Inhalt:** Findings und Abgleich der Roadmap-Aufgabe 1.1 gegen den Umsetzungsstand, einschließlich Abnahmekriterien, Übersetzbarkeit und ungeprüfter Punkte.
+> **Inhalt:** Findings und Abgleich der Roadmap-Aufgabe 1.1 gegen den Umsetzungsstand, einschließlich Abnahmekriterien, Übersetzbarkeit, CR-Review-Entscheidungen und ungeprüfter Punkte.
 
 **Baseline:** Commit `c615f550f843b14a7763fa42124e6c0cdb9d6ae5` (`fix(airplay): keep skin layout while mirroring`, Refs: 1.1). Geprüfte Task-Datei: `.ai/roadmap.md`, Abschnitt „1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad“. Größe S, kein separates Plan-Dokument. Diff `HEAD~1..HEAD` entspricht diesem Commit. Working Tree danach: nur `.ai/roadmap.md` uncommittet (Zelle Code-Review `🚧 WIP 2026-12-30`); die Review bezieht sich auf den Code in `c615f550`.
 
@@ -54,8 +54,8 @@ Die App wurde nicht gebaut. Statische Prüfung:
 - **Schweregrad:** niedrig
 - **Bezug (Task-ID):** 1.1
 - **Beschreibung:** Die Anleitung beschreibt Spiegelung ohne Vollbildmodus und Übertragung mit Vollbildmodus und nennt den Ort des Schalters. Sie sagt nicht, dass „AirPlay-Vollbildmodus“ nach der Einrichtung eingeschaltet ist. `feature-docs.md` verlangt Standardwerte, soweit sie für die Funktion zutreffen. Ohne diesen Satz wirkt die neue Spiegelung wie der Normalfall, obwohl Anwender den Schalter zuerst ausschalten müssen. Die Geräteanleitung unter `.ai/manual-tasks/device-checks.md` nennt die Voreinstellung bereits.
-- **Empfehlung:** In `documentation.md` beim Schalter den aktuellen Standard nennen, im Stil der Neueinrichtung, ohne Upgrade-Hinweis. Beispielinhalt: Der Schalter ist nach der Einrichtung eingeschaltet.
-- **Abnahmekriterium:** `documentation.md` sagt beim AirPlay-Vollbildmodus, dass er nach der Einrichtung eingeschaltet ist. Der übrige Text zu Spiegelung und Vollbild bleibt inhaltlich gleich.
+- **Empfehlung:** In `documentation.md` im Abschnitt „AirPlay-Vollbildmodus“ den Absatz, der mit „Voraussetzung:“ beginnt, um genau diesen Satz ergänzen: „Der Schalter ist nach der Einrichtung eingeschaltet.“ Der Satz steht unmittelbar nach „Den Schalter finden Sie unter Einstellungen → Erweitert → AirPlay-Vollbildmodus.“ im selben Absatz. Stil der Neueinrichtung, ohne Upgrade-Hinweis. Nur diesen Satz einfügen. Jeder andere Satz in `documentation.md` bleibt unverändert. `.ai/features.md`, `architecture.md`, `.ai/manual-tasks/device-checks.md` und der App-Code bleiben bei der CR-Umsetzung unverändert. Mitgliedschaft und ein zusätzlicher Hinweis, den Schalter zum Spiegeln auszuschalten, gehören nicht zu diesem Finding: Der ausgeschaltete Zustand ist bereits beschrieben, und in den Debug- und Sideload-Builds ist der Schalter bedienbar.
+- **Abnahmekriterium:** Im Abschnitt „AirPlay-Vollbildmodus“ enthält der Absatz mit „Voraussetzung:“ den Satz „Der Schalter ist nach der Einrichtung eingeschaltet.“ unmittelbar nach dem Satz zum Ort des Schalters. Jeder andere Satz in `documentation.md` ist unverändert. `.ai/features.md` bleibt unverändert.
 
 ## Prioritäten
 
@@ -68,3 +68,32 @@ Die App wurde nicht gebaut. Statische Prüfung:
 - Citra auf dem Simulator ist nicht verfügbar (`SIMULATOR`); 3DS nur am Gerät.
 - Release ohne `DEBUG`/`SIDE_LOAD`: Mitgliedschaft; die neue Bedingung berücksichtigt `PurchaseManager.isMember` bereits.
 - iPhone nur optional in der Geräteanleitung; die Abnahme nennt das iPad.
+
+## CR-Review 2026-12-30
+
+Maßstab: Entscheidungen in `roadmap.md` und `architecture.md`, keine Daten verlieren, leicht rückgängig, wenig Änderung am Original, einfachste Lösung. Die Kennung CR-001 bleibt. Es gibt keine neue CR-ID.
+
+Kaltstarttauglichkeit vorher: etwa 70 %. CR-001 nannte Datei, Abschnitt und Inhalt der Lücke, ließ aber Wortlaut, Einfügestelle und den Dateiumfang offen. Nachher: 100 %. CR-001 ist ohne Rückfrage startbar.
+
+### Entscheidungen
+
+- **Wortlaut:** Der einzufügende Satz lautet genau „Der Schalter ist nach der Einrichtung eingeschaltet.“ Verworfen: freie Formulierung mit gleichem Inhalt; Formulierung wie in `.ai/manual-tasks/device-checks.md` („Voreinstellung“). Der gebundene Satz macht die Abnahme eindeutig und folgt der Neueinrichtung.
+- **Einfügestelle:** Im Absatz, der mit „Voraussetzung:“ beginnt, unmittelbar nach dem Satz zum Ort des Schalters, im selben Absatz. Verworfen: erster Satz des Abschnitts; eigener Absatz danach. So bleibt die übrige Beschreibung stehen, und der Standard steht beim Schalter.
+- **Übriger Text:** Nur diesen einen Satz einfügen. Jeder andere Satz in `documentation.md` bleibt, einschließlich „AirPlay-Skalierung und AirPlay-Layout“. Verworfen: Abschnitt neu schreiben; zuerst den eingeschalteten Vollbildmodus beschreiben, weil das die Voreinstellung ist.
+- **Ist-Stand:** `.ai/features.md` bleibt. Die beiden AirPlay-Modi stehen dort bereits. `task-tracking.md` verlangt, keine Werte aus dem Code abzuschreiben. Verworfen: den Standard analog zu iCloud in `features.md` eintragen; `architecture.md` um den Standard ergänzen.
+- **Hinweis zum Ausschalten:** Nicht ergänzen. Der ausgeschaltete Zustand und die Spiegelung stehen schon im ersten Absatz des Abschnitts. Verworfen: Satz „Zum Spiegeln den Schalter ausschalten“; Umbau des Abschnitts.
+- **Mitgliedschaft:** Nicht in die Anleitung. Release ohne Mitgliedschaft ist nicht der private Debug- und Sideload-Weg; die CR-Umsetzung soll die Anleitung nicht um das Original-Kaufmodell erweitern. Verworfen: Mitgliedschaft als Voraussetzung nennen; dafür eine neue CR-ID.
+- **Aufgabenkennung:** CR-001 bleibt die stabile ID. Keine `T-`-IDs. Verworfen: CR-001 in T-001 umbenennen; zusätzlich T-001 vergeben.
+- **Erledigt-Marker:** Die Spalte Status bleibt. Die CR-Umsetzung setzt CR-001 auf `behoben`. Verworfen: Checkboxen wie in `plan-run`; den Status nur im Chat führen.
+- **Weitere Findings:** Keine neue CR-ID. Geräteprüfung, `registerAirPlayScene` (1.2) und Bugs 4 und 5 bleiben außerhalb der CR-Umsetzung. Verworfen: diese Punkte als Findings nachziehen; die Anleitung um Bugs 4 und 5 ergänzen.
+
+### Hinweise für die CR-Umsetzung
+
+- Nur CR-001 umsetzen, nur `documentation.md` ändern, genau den festgelegten Satz an der festgelegten Stelle einfügen.
+- `.ai/features.md`, `architecture.md`, `device-checks.md`, `roadmap.md` und den App-Code nicht ändern.
+- Keinen Satz streichen oder umformulieren.
+- Nach der Änderung den Status von CR-001 in der Tabelle auf `behoben` setzen.
+
+### Verbliebene offene Punkte
+
+_Keine._ Die Geräteprüfung 1.1 bleibt fällig und gehört nicht zur CR-Umsetzung von CR-001.

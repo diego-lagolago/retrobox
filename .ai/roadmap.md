@@ -16,7 +16,7 @@ _Keine._
 
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.1 | Spiegelung zeigt bei DS und 3DS dieselbe Anordnung wie das iPad | S | – | – | 2026-12-30 | [2026-12-30](./code-review-1.1-airplay-mirror-2026-12-30.md) | 🚧 WIP 2026-12-30 |  |  |
+| 1.1 | Spiegelung zeigt bei DS und 3DS dieselbe Anordnung wie das iPad | S | – | – | 2026-12-30 | [2026-12-30](./code-review-1.1-airplay-mirror-2026-12-30.md) | 2026-12-30 |  |  |
 | 1.2 | Bild wechselt beim Verbinden, Trennen und Umschalten zuverlässig | M |  |  |  |  |  |  |  |
 
 ### 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad
