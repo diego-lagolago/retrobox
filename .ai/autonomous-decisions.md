@@ -78,3 +78,30 @@
 - **Grund:** Gezielter Abgleich gegen Plan-Abnahme T-001 bis T-006, Roadmap-Abnahme 1.2 und Übersetzbarkeit hat keine echte Lücke gefunden. `plan-run` braucht bei 0 Findings die ausdrückliche Aussage, dass nichts umzusetzen ist. Bug 6, E-7, Bugs 4 und 5 sowie die Gerätewirkung gehören nicht in die CR-Umsetzung.
 - **Verworfen:** CR-001 für Stil, Duplizierung, Tests oder die verkürzte DEBUG-Formulierung zu `isMember`; Bug 6 oder die Geräteprüfung als Finding; die Dummy-Zeile löschen oder auf `behoben` setzen; Ungeprüft-Punkte in der CR-Umsetzung abarbeiten.
 - **Zurücknehmen:** Im Review-Dokument `.ai/code-review-airplay-picture-handoff-2026-12-30.md` eine CR-ID ergänzen oder die Hinweise für die CR-Umsetzung ändern.
+
+## 2.3 Prototyp: Spielbild auf beiden Geräten, Plan (2026-12-30)
+
+- **Entscheidung:** Der Prototyp lässt `gameMetalView` im Vollbildmodus auf dem iPad und versucht zuerst eine App-Kopie ohne Libretro-Fork. `LibretroCore.snapshot` ist kein Live-Weg. Ein Libretro-Fork wird erst Benutzer-Schritt, wenn die Geräteprüfung zeigt, dass kein App-Kandidat ein laufendes Fernseherbild liefert oder die Kopie das Spiel bremst.
+- **Grund:** Eine View kann nicht in zwei Fenstern liegen. `snapshot` pausiert in `ui_cocoatouch.m`. Öffentliche Aufnahme über `asImage` / Layer ist im Code möglich, Sichtbarkeit und Tempo sind ungemessen. Roadmap und Architektur verlangen zuerst die Prüfung in der App. Forks legt nur der Benutzer an.
+- **Verworfen:** Sofort einen Fork verlangen; `snapshot` je Frame aufrufen; interne Libretro-Funktionen aus der App aufrufen; das heutige Umhängen der View als Prototypziel lassen.
+- **Zurücknehmen:** Im Plan `.ai/feature-tasks/airplay-simultaneous-picture.md` T-003 und T-004 auf den heutigen Umzug bzw. auf einen Fork-Schritt zurücksetzen.
+
+- **Entscheidung:** Citra versucht zuerst den öffentlichen Zweit-Layer `allocateMetalLayer(..., isSecondary: true)`, sonst die Kopie des lebenden iPad-Fensters. Das Citra-Framework wird nicht neu gebaut. Azahar folgt dem Libretro-Weg.
+- **Grund:** Citra liegt nur als Framework vor. Der Header nennt einen Zweit-Layer, die App nutzt ihn nicht. `snapShotFor3DS` liest das lebende Fenster ohne Pause. Azahar ist `defaultCore == 1` und Libretro.
+- **Verworfen:** Citra wie Libretro über `snapshot`; das Framework in 2.3 neu bauen; Azahar und Citra auf denselben Aufruf legen.
+- **Zurücknehmen:** T-005 im Plan auf nur einen der beiden Citra-Wege beschränken.
+
+- **Entscheidung:** Solange das Spielbild auf dem iPad liegt, gilt dort die Skin-Anordnung. Das AirPlay-Layout in `updateDualScreenViews` gilt auf dem iPad dann nicht. Der melonDS-Cursor erscheint im Prototyp nicht allein wegen `isAirPlaying`.
+- **Grund:** E-7 verlangt beide Bildschirme und Bedienung auf dem iPad. Das AirPlay-Layout würde die iPad-Anordnung ersetzen. Bug 4 beschreibt den Cursor bei verbundenem AirPlay; auf dem iPad-Touchscreen stört er den Stift.
+- **Verworfen:** AirPlay-Layout auf dem iPad lassen; Bug 4 vollständig in 2.3 beheben, auch für die Spiegelung.
+- **Zurücknehmen:** In T-003 die Layout- und Cursor-Sätze streichen.
+
+- **Entscheidung:** Tempo misst der Benutzer am Gerät. Der Agent baut nur eine DEBUG-Messhilfe. Fehlende Werte bleiben im Plan `? wartet`. 2.2 und 2.1 passt erst T-008 als Folge an. `.ai/roadmap.md` bleibt in diesem Lauf unverändert.
+- **Grund:** Ohne Gerät gibt es keine Messung. Die Roadmap verlangt gemessene Werte, nicht geschätzte. Der Orchestrator setzt die Roadmap-Zellen. Tests sind ausgesetzt.
+- **Verworfen:** Tempo aus früherer Recherche übernehmen; 2.2 und 2.1 im Plan vorweg umschreiben; die Roadmap in T-008 ändern.
+- **Zurücknehmen:** T-006 bis T-008 und den Abschnitt „Nach dem Prototyp“ im Plan anpassen.
+
+- **Entscheidung:** Neue Dateien für Kopie, Fernseheranzeige und Messhilfe, Eintrag in den fünf iOS-Targets und in `TV_EXCLUDED_BASE`. Submodule unverändert. `plan-run` setzt `- [✅] (JJJJ-MM-TT)`.
+- **Grund:** Eigener Code in eigene Dateien. AirPlay-Dateien gehören nicht auf Apple TV. Die Projektnorm geht `- [x]` vor.
+- **Verworfen:** Die Kopie nur in `PlayViewController.swift`; neue Dateien auch ins Apple-TV-Target; `- [x]` ohne Datum.
+- **Zurücknehmen:** T-002 und den Abschnitt „Aufgaben-Markierung“ im Plan ändern.
