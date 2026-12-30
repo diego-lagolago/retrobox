@@ -2,7 +2,15 @@
 
 > **Inhalt:** Vollständige Einträge erledigter Bugs aus [`bugs.md`](./bugs.md), mit Fehlerbild, Ursache, Fix und Regressionstest. Wird nicht mehr inhaltlich gepflegt. Nicht Teil der Standardlektüre.
 
-_Noch nichts erledigt._
+<a id="bug-7"></a>
+### 7. Debug-Bau scheitert an der AirPlay-Messhilfe
+
+- **Fehlerbild:** Schema `ManicEmuDebug` baut nicht. Xcode meldet in `AirPlayCopyMetrics.swift`: „Overriding declaration requires an 'override' keyword“.
+- **Ort:** `Business/AirPlay/AirPlayCopyMetrics.swift`, `private init()`
+- **Ursache:** Die Klasse erbt von `NSObject`, damit das Tippen auf die DEBUG-Einblendung einen Selektor hat. `private init()` überschreibt `NSObject.init()`, ohne `override`.
+- **Soll:** `ManicEmuDebug` übersetzt die Messhilfe.
+- **Fix (2026-12-31):** `private override init()` ruft `super.init()` auf, wie die übrigen `NSObject`-Singletons im Projekt.
+- **Regressionstest:** keiner, weil es kein Test-Target gibt und Tests ausgesetzt sind. Manuelle Prüfung: `xcodebuild` für Schema `ManicEmuDebug`, Ziel `generic/platform=iOS`, ohne Signierung, endete mit `BUILD SUCCEEDED`.
 
 <!-- Vorlage für einen erledigten Bug:
 

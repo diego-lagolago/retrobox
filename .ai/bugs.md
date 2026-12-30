@@ -69,4 +69,4 @@ Aus dem Lesen des Codes, nicht am Gerät nachgestellt.
 
 > Nicht Teil der Standardlektüre. Je erledigtem Bug eine Zeile: Nummer, ursprünglicher Titel, Link nach `bugs-done.md`, Datum. Nur bei Bedarf gezielt durchsuchen, z. B. bei einem ähnlichen Fehlerbild.
 
-_Keine._
+- 7. Debug-Bau scheitert an der AirPlay-Messhilfe — [bugs-done.md](./bugs-done.md#bug-7) (2026-12-31)

@@ -18,7 +18,9 @@ final class AirPlayCopyMetrics: NSObject {
     private var copiesPerSecond: Double = 0
     private var lastLog = CACurrentMediaTime()
 
-    private init() {}
+    private override init() {
+        super.init()
+    }
 
     func start(on playView: UIView, session: AirPlayPictureSession) {
 #if DEBUG
