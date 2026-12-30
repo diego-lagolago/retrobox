@@ -51,7 +51,7 @@ Das Xcode-Projekt führt jede Datei einzeln. Eine neue Swift-Datei wird erst geb
 
 ## AirPlay
 
-Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine Kopie oder bei Citra einen Zweit-Layer. `LibretroCore.snapshot` pausiert und ist kein Live-Weg. Am DS gemessen (2026-12-31), Citra nicht: Weg 1 (`asImage()`) zeigt das Bild und bremst, 25–26 Kopien je Sekunde, 19–21 ms. Weg 2 (Layer- bzw. Drawable-Aufnahme) zeigt das Bild mit perfektem Tempo, 50–60 Kopien je Sekunde, 0 ms. Weg 3 (`snapshotView`) zeigt kein Bild bei gespiegeltem Gerät, 40 Kopien je Sekunde, 5 ms. Für DS ist Weg 2 der gewählte Vollbildweg. Der ausgelieferte Code steht noch auf Weg 1, bis 2.4 ihn umstellt. Azahar und Citra sind ungemessen.
+Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine Kopie oder bei Citra einen Zweit-Layer. `LibretroCore.snapshot` pausiert und ist kein Live-Weg. Messung 2026-12-31, Schema `ManicEmuDebug`: Weg 1 zeigt bei PS1, PS2, PSP, DS und Azahar ein laufendes Bild und bleibt bei DS langsam. Weg 2 zeigt zuerst ein Bild und friert danach ein. Weg 3 bleibt schwarz. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Ohne Vollbildmodus spiegeln die geprüften Emulatoren. Der ausgelieferte Code steht auf Weg 1. Weg 2 wird erst Vollbildweg, wenn die Kopie jedes Bild neu liest. Siehe E-12.
 
 **In der App (hier änderbar):**
 
@@ -187,7 +187,7 @@ Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadat
 
 ### E-9 Vorläufiger AirPlay-Weg für gleichzeitiges Spielbild (2026-12-30, vorläufig)
 
-**Abgelöst 2026-12-31 durch E-11** für den gemessenen DS-Weg. Citra bleibt bei E-9, solange die Citra-Messung fehlt.
+**Abgelöst 2026-12-31 durch E-12.** Citra bleibt bei E-9, solange die Citra-Messung fehlt.
 
 - **Entscheidung:** Vorläufig, solange die Geräteprüfung fehlt. Libretro einschließlich Azahar und die übrigen Kerne mit eigener Spielansicht außer Citra: ausgeliefert ist die App-Kopie mit `asImage()` der Spielansicht bzw. der ersten `MTKView` darin. Layer-Aufnahme und `snapshotView` liegen im selben Code und sind in DEBUG umschaltbar. Citra: ausgeliefert ist der Zweit-Layer `allocateMetalLayer(..., isSecondary: true)`; die Fensterkopie liegt im selben Code und ist in DEBUG umschaltbar. Scheitert das Anlegen des Zweit-Layers schon im Code, gilt die Fensterkopie. Das iPad behält das Spielbild. `snapshot` bleibt kein Live-Weg. Die Gerätewerte zu Sichtbarkeit und Tempo fehlen.
 - **Grund:** Eine View kann nicht in zwei Fenstern liegen. Die öffentlichen Wege ohne Fork bzw. ohne Citra-Neu-Bau sind die Kopie und der Header-Zweit-Layer. Ob sie auf dem Fernseher zeichnen, ist ungemessen.
@@ -203,6 +203,14 @@ Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadat
 
 ### E-11 DS-Vollbildweg ist die Layer-Aufnahme (2026-12-31)
 
+**Abgelöst 2026-12-31 durch E-12.** Die erste DS-Lesung von Weg 2 als laufendes Bild hält der späteren Prüfung nicht stand.
+
 - **Entscheidung:** Für DS im AirPlay-Vollbildmodus ist Weg 2 der gewählte Weg: Aufnahme des `CAMetalLayer` bzw. der lesbaren Drawable-Textur. Weg 1 bleibt nur der bisher ausgelieferte Erstweg, bis 2.4 den Code umstellt. Weg 3 wird für DS nicht verwendet. Citra bleibt ungemessen bei E-9. Azahar ist nicht mitgemessen; die Umstellung in 2.4 gilt zuerst für den gemessenen DS-Weg.
 - **Grund:** Messung am DS, Schema `ManicEmuDebug`, 2026-12-31. Weg 1 funktioniert, Tempo schlecht, 25–26 Kopien je Sekunde, 19–21 ms. Weg 2 funktioniert, Tempo perfekt, 50–60 Kopien je Sekunde, 0 ms. Weg 3 zeigt kein Bild bei gespiegeltem Gerät, 40 Kopien je Sekunde, 5 ms. Weg 2 ist der einzige gemessene Weg, der das Bild zeigt und das Spiel nicht bremst. Ein Libretro-Fork ist dafür nicht nötig.
 - **Verworfen:** Weg 1 behalten, weil er zuerst gebaut war. Weg 3, weil kein Bild erscheint. Sofortiger Fork. Die Wahl auf Citra ausdehnen, ohne Citra zu messen.
+
+### E-12 Weg 2 friert nach dem ersten Bild ein (2026-12-31)
+
+- **Entscheidung:** Weg 2 bleibt der bevorzugte Vollbildweg für die geprüften Emulatoren, sobald der Fernseher jedes Bild neu zeigt. Bis dahin stellt 2.4 den ausgelieferten Code nicht auf den heutigen Weg 2 um. Weg 1 bleibt der stabile Erstweg und bremst. Weg 3 scheidet aus. Der Code wird in diesem Schritt nicht geändert.
+- **Grund:** Messung des Benutzers, 2026-12-31. PS1, PS2 und PSP: Weg 1 gut, Weg 2 zeigt das erste Bild und friert dann ein, Weg 3 schwarz. Dieselbe Einfrierung tritt danach auch bei DS auf; Weg 1 bleibt dort langsam. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab, siehe `bugs.md` → Bug 8. Ohne Vollbildmodus spiegeln die geprüften Emulatoren. Der Fehler am oberen 3DS-Bildschirm erscheint auch auf dem Gerät und gehört nicht zu AirPlay. Im Code liefert Weg 2 nur dann ein neues Bild, wenn `layer.contents` ein `CGImage` ist oder eine `MTKView` eine lesbare Drawable-Textur hat. Die übliche Libretro-Fläche ist eine `UIView` mit `CAMetalLayer`, keine `MTKView`. Schlägt die Kopie fehl, bleibt das letzte Bild auf dem Fernseher stehen. Die Einblendung zählt auch fehlgeschlagene Versuche, deshalb können hohe Kopienzahlen und 0 ms neben einem eingefrorenen Bild stehen.
+- **Verworfen:** Den heutigen Weg 2 ausliefern, weil er schnell wirkt. Weg 3. Die erste DS-Lesung von Weg 2 als laufendes Bild stehen lassen. Den Einfrier-Fehler als erledigt behandeln, bevor eine neue Aufnahme am Gerät ein laufendes Bild zeigt.

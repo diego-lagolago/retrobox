@@ -31,14 +31,14 @@ Umgesetzt, am Gerät ungeprüft. Jeder Schritt: Bild am richtigen Ort, kein Bild
 
 ## 2.3 Prototyp: Spielbild auf beiden Geräten
 
-Funktional abgenommen (2026-12-31), nur DS. Weg 1: Bild ja, Tempo schlecht, 25–26 Kopien je Sekunde, 19–21 ms. Weg 2: Bild ja, Tempo perfekt, 50–60 Kopien je Sekunde, 0 ms. Weg 3: kein Bild bei gespiegeltem Gerät, 40 Kopien je Sekunde, 5 ms. Gewählt für DS: Weg 2. Citra nicht getestet. Jeder Schritt, soweit nicht anders gesagt: iPad nicht schwarz, beide DS- bzw. 3DS-Bildschirme auf dem iPad sichtbar. Vollbildmodus in der Voreinstellung an. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift.
+Funktional abgenommen (2026-12-31). Spätere Messung desselben Tages: PS1, PS2 und PSP, Weg 1 gut, Weg 2 zeigt das erste Bild und friert dann ein, Weg 3 schwarz. DS danach ebenso; Weg 1 dort weiter langsam. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Ohne Vollbildmodus spiegeln die geprüften Emulatoren. Der Fehler am oberen 3DS-Bildschirm erscheint auch auf dem Gerät. Die erste DS-Lesung von Weg 2 als laufendes Bild gilt nicht mehr. Jeder Schritt, soweit nicht anders gesagt: iPad nicht schwarz, beide DS- bzw. 3DS-Bildschirme auf dem iPad sichtbar. Vollbildmodus in der Voreinstellung an. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift.
 
 1. Vollbildmodus an. DS-Spiel starten, AirPlay verbinden. iPad zeigt Skin und beide Bildschirme. Stift trifft den Touchscreen. Fernseher zeigt das laufende Spielbild: bestätigt für Weg 1.
-2. DS, ohne neuen Bau: Weg 2 zeigt das Bild, 50–60 und 0 ms. Weg 3 zeigt kein Bild bei gespiegeltem Gerät, 40 und 5 ms.
-3. Dasselbe mit Azahar, zuerst ohne Umschalten, bei schwarzem Fernseher die übrigen Wege. Fernseherbild: `? wartet`.
-4. Dasselbe mit Citra, soweit das Spiel startet. Zuerst ohne Umschalten. Bleibt der Fernseher schwarz: DEBUG-Einblendung antippen. Fernseherbild und welcher Weg das Bild lieferte: `? wartet`.
+2. DS, PS1, PS2, PSP und Azahar, ohne neuen Bau: Weg 2 zeigt das erste Bild und friert dann ein. Weg 3 bleibt schwarz. Weg 1 zeigt ein laufendes Bild.
+3. Azahar bei AirPlay: läuft, ohne Absturz. Die Wegmessung steht in Schritt 2.
+4. Citra bei AirPlay: stürzt ab. Fernseherbild und Citra-Wege 4 und 5: `? wartet`, bis der Absturz behoben ist.
 5. Tempo ohne AirPlay: dasselbe DS-Spiel etwa 30 Sekunden spielen, gefühlt flüssig ja/nein notieren. Die Messhilfe startet erst mit der Vollbild-Kopie; ohne AirPlay gibt es keine Kopienzahlen. `? wartet`.
-6. Tempo mit Vollbild und Kopie, nur DS: Weg 1 deutlich langsamer, 25–26 Kopien je Sekunde, 19–21 ms. Weg 2 perfekt, 50–60 Kopien je Sekunde, 0 ms. Weg 3 ohne Bild. Schritt 5 ohne AirPlay, Azahar und Citra sind nicht gemeldet.
+6. Tempo mit Vollbild und Kopie: Weg 1 bei PS1, PS2 und PSP gut, bei DS langsam, zuerst 25–26 Kopien je Sekunde und 19–21 ms. Weg 2 friert nach dem ersten Bild ein. Weg 3 ohne Bild. Schritt 5 ohne AirPlay ist nicht gemeldet. Citra stürzt bei AirPlay ab.
 7. Vollbildmodus aus, AirPlay verbunden, DS-Spiel: Fernseher spiegelt das iPad wie 1.1. `? wartet`.
 8. Verbinden, Trennen, Hintergrund wie 1.2, Vollbild an: iPad bleibt mit Bild, kein schwarzer Spielbereich. Fernseher nach dem erneuten Verbinden: `? wartet`.
 9. Schritte 1, 5 und 6 mit GBA oder SNES wiederholen. Bei schwarzem Fernseher dieselben DEBUG-Wege wie Schritt 2.

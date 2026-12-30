@@ -64,17 +64,18 @@ _Keine._
   - Ein DS-Spiel läuft gleichzeitig auf iPad und Fernseher, der Touchscreen ist auf dem iPad per Stift bedienbar.
   - Tempo mit und ohne Kopie ist gemessen, der Weg für Libretro und Citra steht in [`architecture.md`](./architecture.md) → Entscheidungen.
   - Die Umsetzung ist als 2.4 und folgende mit Größe eingetragen, 2.2 und 2.1 sind an das Ergebnis angepasst.
-- **Stand 2026-12-31:** Funktional abgenommen, nur DS gemessen. Weg 1 zeigt das Bild und bremst. Weg 2 zeigt das Bild mit perfektem Tempo, 50–60 Kopien je Sekunde, 0 ms. Weg 3 zeigt kein Bild bei gespiegeltem Gerät. Gewählt für DS: Weg 2, siehe [`architecture.md`](./architecture.md) → E-11. Der Code steht noch auf Weg 1. Citra und Azahar sind ungemessen. 2.4 stellt den DS-Weg um.
+- **Stand 2026-12-31:** Funktional abgenommen. Spätere Messung: Weg 1 zeigt bei PS1, PS2, PSP, DS und Azahar ein laufendes Bild. Weg 2 friert nach dem ersten Bild ein. Weg 3 bleibt schwarz. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Siehe [`architecture.md`](./architecture.md) → E-12 und [`bugs.md`](./bugs.md) → Bug 8. Der Code steht auf Weg 1.
 
 ### 2.4 Vollbildkopie bremst das Spiel nicht
 
-- **Befund (2026-12-31):** Nur DS gemessen. Weg 1 zeigt das Bild und bremst, 25–26 Kopien je Sekunde, 19–21 ms. Weg 2 zeigt das Bild, Tempo perfekt, 50–60 Kopien je Sekunde, 0 ms. Weg 3 zeigt kein Bild bei gespiegeltem Gerät, 40 Kopien je Sekunde, 5 ms. Citra wurde nicht getestet.
-- **Gewählt (2026-12-31):** Weg 2 für DS. Grund und verworfene Wege: [`architecture.md`](./architecture.md) → E-11. Der ausgelieferte Code steht noch auf Weg 1.
-- **Soll:** Im Vollbildmodus bleibt das Spielbild auf iPad und Fernseher. Das Tempo ist nicht schlechter als ohne die Kopie. Für DS ist der ausgelieferte Weg die Layer-Aufnahme.
+- **Befund (2026-12-31):** PS1, PS2 und PSP: Weg 1 gut, Weg 2 friert nach dem ersten Bild ein, Weg 3 schwarz. DS danach ebenso, Weg 1 dort weiter langsam. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Ohne Vollbildmodus spiegeln die geprüften Emulatoren. Der Fehler am oberen 3DS-Bildschirm erscheint auch auf dem Gerät und gehört nicht zu AirPlay. Die erste DS-Lesung, Weg 2 sei ein laufendes Bild mit 50–60 Kopien je Sekunde und 0 ms, gilt nicht mehr. Citra-Absturz: [`bugs.md`](./bugs.md) → Bug 8.
+- **Gewählt (2026-12-31):** Weg 2 bleibt bevorzugt, aber erst wenn das Einfrieren behoben ist. Siehe [`architecture.md`](./architecture.md) → E-12. Der ausgelieferte Code steht auf Weg 1.
+- **Soll:** Im Vollbildmodus bleibt das Spielbild auf iPad und Fernseher. Das Tempo ist nicht schlechter als ohne die Kopie. Der Fernseher zeigt jedes Bild neu.
 - **Hängt ab von:** 2.3.
-- **Umsetzung, noch nicht begonnen:** Den DS-Vollbildweg von Weg 1 auf Weg 2 stellen. Azahar und Citra erst nach eigener Messung anfassen. Ein Libretro-Fork ist für den gemessenen DS-Weg nicht nötig.
+- **Umsetzung, noch nicht begonnen:** Zuerst eine Aufnahme, die bei Weg 2 jedes Bild neu liest. Den ausgelieferten Weg erst danach von Weg 1 umstellen. Ein Libretro-Fork bleibt Benutzer-Schritt, falls die App das laufende Bild nicht selbst lesen kann.
 - **Abnahme:**
-  - DS im Vollbildmodus: iPad und Fernseher zeigen das laufende Spielbild, der Stift trifft den Touchscreen.
+  - DS, Azahar, PS1, PS2 und PSP im Vollbildmodus: iPad und Fernseher zeigen das laufende Spielbild, der Fernseher friert nicht ein. Beim DS trifft der Stift den Touchscreen.
+  - Citra stürzt bei AirPlay nicht ab.
   - Das Tempo mit Vollbildkopie ist nicht schlechter als ohne AirPlay.
   - Der gewählte Weg steht in [`architecture.md`](./architecture.md) → Entscheidungen.
   - `documentation.md` sagt nicht mehr, das Spiel laufe im Vollbildmodus langsamer.
@@ -85,7 +86,7 @@ _Keine._
 - **Befund, Anordnung:** Frei verschieben und skalieren lassen sich die Bildschirme im Editor für Flex-Skins (`FlexSkinSettingViewController`). Die Werte stehen im Skin. Ohne AirPlay rechnet `updateDualScreenViews` daraus schon heute die Lage beider Bildschirme in dem Rechteck aus, das beide umschließt (`getDualScreenViewFrame`). Der Vollbildmodus kann dieses Ergebnis verwenden, statt eigene Layouts zu berechnen.
 - **Befund, oberer Bildschirm flacher und Text abgeschnitten:** Beim Layout „Nebeneinander“ übernimmt der obere DS-Bildschirm das Verhältnis der „AirPlay-Skalierung“, der Touchscreen bleibt fest bei 4:3. Bei „Vollbild“ oder „Breitbild“ auf einem iPad mit zweifacher Pixeldichte bekommt der Touchscreen 256 × 192 Pixel, genau wie das Original, der obere nur 256 × 144. Ein Viertel der Bildzeilen fehlt. Am Gerät bestätigt (2026-12-30): Mit „Standard (4:3)“ sind beide gleich hoch und gut lesbar, füllen den Fernseher aber nicht. Grund: Vergrößert wird nur nach der Höhe eines 4:3-Bilds, nicht auf die Breite des Fernsehers. Mit dem Wegfall der eigenen Layouts entfällt die Ursache.
 - **Soll:** Der Fernseher zeigt den Bereich mit beiden Bildschirmen, ohne Skin, Tasten und Menü, so groß wie möglich und mittig. Zwei DS-Bildschirme nebeneinander füllen die ganze Breite, bei 1920 × 1080 also je 960 × 720 Pixel. Oben und unten bleibt dabei ein schwarzer Rand, weil nichts verzerrt wird. Der Rand ist in Ordnung, solange er beide Bildschirme gleich betrifft und keiner anders skaliert wird als der andere (vom Benutzer bestätigt, 2026-12-30).
-- **Hängt ab von:** 2.3 und 2.4. Für DS trägt Weg 2 das Fernseherbild ohne die Bremsung. 2.2 legt die Anordnung auf diesen Weg, nachdem 2.4 den Code umgestellt hat.
+- **Hängt ab von:** 2.3 und 2.4. 2.2 legt die Anordnung auf den Vollbildweg, nachdem 2.4 ein laufendes Fernseherbild ohne die Bremsung trägt.
 - **Zu klären im Plan:**
   - Lücken zwischen den Bildschirmen im Skin: Sie würden das Bild auf dem Fernseher verkleinern.
   - Verhalten bei Systemen mit einem Bildschirm, wenn die Skalierung entfällt.

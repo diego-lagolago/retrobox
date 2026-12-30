@@ -194,7 +194,7 @@ T-007 ist eine Geräteaufgabe. `plan-run` lässt sie `- [ ]` mit `? wartet` und 
 
 ### T-007: Geräteprüfung und Tempo-Messung
 
-- [ ] Beschreibung: Stand 2026-12-31: nur DS gemessen. Weg 1 Bild ja, 25–26 Kopien je Sekunde, 19–21 ms, Tempo schlecht. Weg 2 Bild ja, 50–60, 0 ms, Tempo perfekt. Weg 3 kein Bild bei gespiegeltem Gerät, 40, 5 ms. Gewählt für DS: Weg 2. Citra nicht getestet. Nach T-003 bis T-006 die Anleitung unten nach `.ai/manual-tasks/device-checks.md` schreiben, sobald T-008 die Doku zieht; bis zur Messung bleiben die Ergebnisse `? wartet`. Der Agent misst nicht selbst. Ohne Gerät gilt diese Aufgabe nicht als bestätigt. `plan-run` lässt T-007 `- [ ]` und `? wartet` und setzt T-008 fort. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift. Systeme: ein DS-Spiel (melonDS, `defaultCore == 0`), ein 3DS-Spiel mit Azahar, ein 3DS-Spiel mit Citra soweit startbar, zusätzlich ein System mit einem Bildschirm (GBA oder SNES) für den Libretro-Weg. Zuerst den Erstweg prüfen. Bleibt der Fernseher schwarz, in derselben gebauten App den DEBUG-Umschalter nutzen und die übrigen Wege prüfen, ohne neuen Bau.
+- [ ] Beschreibung: Stand 2026-12-31 nach der späteren Messung: Weg 1 zeigt bei PS1, PS2, PSP, DS und 3DS ein laufendes Bild und bleibt bei DS langsam. Weg 2 friert nach dem ersten Bild ein. Weg 3 bleibt schwarz. Die erste DS-Lesung von Weg 2 als laufendes Bild gilt nicht mehr. Citra-Wege 4 und 5 sind nicht eigens gemeldet. Nach T-003 bis T-006 die Anleitung unten nach `.ai/manual-tasks/device-checks.md` schreiben, sobald T-008 die Doku zieht; bis zur Messung bleiben die Ergebnisse `? wartet`. Der Agent misst nicht selbst. Ohne Gerät gilt diese Aufgabe nicht als bestätigt. `plan-run` lässt T-007 `- [ ]` und `? wartet` und setzt T-008 fort. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift. Systeme: ein DS-Spiel (melonDS, `defaultCore == 0`), ein 3DS-Spiel mit Azahar, ein 3DS-Spiel mit Citra soweit startbar, zusätzlich ein System mit einem Bildschirm (GBA oder SNES) für den Libretro-Weg. Zuerst den Erstweg prüfen. Bleibt der Fernseher schwarz, in derselben gebauten App den DEBUG-Umschalter nutzen und die übrigen Wege prüfen, ohne neuen Bau.
 - Abhängigkeiten: T-006
 - Abnahmekriterium: `? wartet` bis der Benutzer misst. Danach: DS-Spiel gleichzeitig auf iPad und Fernseher, Touchscreen auf dem iPad per Stift bedienbar, iPad zeigt beide Bildschirme. Tempo mit und ohne Kopie ist für DS notiert, soweit Citra und Azahar startbar auch für diese. 1.1-Spiegelung und 1.2-Wechsel sind in der Anleitung mitgeprüft und nicht schlechter als zuvor. Fehlt das Gerät, bleibt die Aufgabe `- [ ]` und `? wartet`. Der übrige Plan darf die Code-Seite von T-008 trotzdem vorbereiten, ohne Messwerte zu erfinden.
 
@@ -220,11 +220,11 @@ Geräteprüfung 2.3, zur späteren Übernahme nach `device-checks.md`. Jeder Sch
 
 Diesen Abschnitt füllt T-008 nach dem Code und, sobald vorhanden, nach der Messung. 2.2 und 2.1 werden hier nur als nötige Folge beschrieben.
 
-- **Libretro-Weg, nur DS gemessen (2026-12-31):** Weg 1 zeigt das Bild und bremst, 25–26 Kopien je Sekunde, 19–21 ms. Weg 2 zeigt das Bild mit perfektem Tempo, 50–60 Kopien je Sekunde, 0 ms. Weg 3 zeigt kein Bild bei gespiegeltem Gerät, 40 Kopien je Sekunde, 5 ms. Gewählt für DS: Weg 2 (E-11). Der Code steht noch auf Weg 1. Azahar ist ungemessen. Ein Fork ist für diesen DS-Weg nicht nötig.
-- **Citra-Weg:** ausgeliefert Zweit-Layer. Am Gerät nicht getestet.
-- **Anpassung 2.2:** Weg 2 trägt das DS-Bild ohne die Bremsung. 2.2 legt die iPad-Anordnung auf diesen Weg, nach 2.4.
-- **Anpassung 2.1:** 2.1 betrifft die Auflösung der Quelle oder eine schärfere Aufnahme, nach 2.4. Sie darf das Tempo von Weg 2 nicht verlieren.
-- **Benutzer:** Citra und Azahar sind noch nicht gemessen. Für den DS-Weg ist kein Fork nötig.
+- **Messung (2026-12-31):** Weg 1 zeigt bei PS1, PS2, PSP, DS und Azahar ein laufendes Bild und bleibt bei DS langsam. Weg 2 friert nach dem ersten Bild ein. Weg 3 bleibt schwarz. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Die erste DS-Lesung von Weg 2 als laufendes Bild gilt nicht mehr. Siehe E-12. Der Code steht auf Weg 1.
+- **Citra-Weg:** ausgeliefert Zweit-Layer. Bei AirPlay stürzt Citra ab, bevor ein Fernseherweg gemessen ist.
+- **Anpassung 2.2:** 2.2 legt die iPad-Anordnung auf den Vollbildweg, nachdem 2.4 ein laufendes Fernseherbild trägt.
+- **Anpassung 2.1:** 2.1 betrifft die Auflösung der Quelle oder eine schärfere Aufnahme, nach 2.4. Sie darf ein laufendes Bild und das Tempo nicht verlieren.
+- **Benutzer:** Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Ob der heutige Weg 2 ohne Fork jedes Bild neu lesen kann, ist offen.
 
 ## Während des Baus definieren
 

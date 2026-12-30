@@ -222,3 +222,10 @@
 - **Verworfen:** Weg 1 als DS-Weg behalten. Weg 3 trotz fehlendem Bild. Die Wahl auf Citra oder Azahar ausdehnen. Den Code sofort umstellen, ohne Freigabe von 2.4.
 - **Zurücknehmen:** E-11 als abgelöst markieren und den gewählten Weg in Roadmap und Geräteprüfung ändern. E-11 nicht löschen.
 
+## 2.4 Weg 2 friert ein (2026-12-31)
+
+- **Entscheidung:** Die neue Messung ersetzt die Wahl von Weg 2 als laufenden DS-Weg. Weg 2 bleibt bevorzugt, erst wenn der Fernseher jedes Bild neu zeigt. Der heutige Weg 2 wird nicht ausgeliefert. Der Code bleibt unverändert, bis die nächste Aufgabe freigegeben ist.
+- **Grund:** Der Benutzer meldet: PS1, PS2 und PSP, Weg 1 gut, Weg 2 friert nach dem ersten Bild ein, Weg 3 schwarz. Danach friert Weg 2 auch bei DS ein. Weg 1 bleibt bei DS langsam. Azahar läuft bei AirPlay. Citra stürzt bei AirPlay ab. Siehe `architecture.md` → E-12 und `bugs.md` → Bug 8.
+- **Verworfen:** Den heutigen Weg 2 trotzdem umstellen. Die erste DS-Lesung von Weg 2 stehen lassen. Sofort einen Fork verlangen, bevor feststeht, ob die App das laufende Bild selbst lesen kann.
+- **Zurücknehmen:** E-12 als abgelöst markieren und Roadmap sowie Geräteprüfung auf die dann bestätigte Messung setzen. E-12 nicht löschen.
+

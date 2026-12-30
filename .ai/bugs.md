@@ -54,6 +54,14 @@ Aus dem Lesen des Codes, nicht am Gerät nachgestellt.
 - **Ursache:** `PlayViewController` ruft `updateAirPlay` bei `MembershipChange` nur auf, wenn `PurchaseManager.isMember` gilt. `ExternalSceneDelegate` blendet das Fenster aus, holt das Bild aber nicht zurück. In Debug- und Sideload-Builds ist die Mitgliedschaft immer frei; betroffen wäre vor allem `ManicEmuRelease`.
 - **Soll:** Endet die Mitgliedschaft bei laufendem Spiel, liegt das Spielbild wieder in der Spielszene.
 
+<a id="bug-8"></a>
+### 8. Citra stürzt bei AirPlay ab
+
+- **Fehlerbild:** Ein 3DS-Spiel mit dem Kern Citra starten und AirPlay verbinden. Die App stürzt ab. Azahar läuft bei demselben Ablauf. Gemeldet vom Benutzer am 2026-12-31, Schema und Vollbildschalter nicht eigens genannt.
+- **Ort:** Citra-Start und AirPlay-Anschluss, `Business/Play/VIewControllers/PlayViewController.swift` → `updateCitra3DSViews`, `updateAirPlay`; `Business/AirPlay/AirPlayPictureDisplay.swift` → `startCitraSecondaryLayer`; `Tools/Cores/ThreeDS.swift` → `allocateSecondaryAirPlayLayer`. Die genaue Absturzstelle ist ohne Absturzbericht nicht festgelegt.
+- **Ursache:** Unbekannt. Citra ist `defaultCore == 0` und kein Libretro-Kern. Der Vollbildweg legt für Citra einen Zweit-Layer an oder kopiert das Fenster.
+- **Soll:** Citra läuft bei verbundenem AirPlay weiter, mit und ohne Vollbildmodus.
+
 <!-- Vorlage für einen offenen Bug:
 
 <a id="bug-1"></a>
