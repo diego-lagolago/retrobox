@@ -215,3 +215,10 @@
 - **Verworfen:** Die drei Zahlen als etwas anderes lesen. Sofort einen Fork verlangen. 2.2 auf der langsamen Kopie beginnen. 2.4 sofort umsetzen. Den Vollbildweg ohne Vorlage der Messung wählen.
 - **Zurücknehmen:** 2.4 aus der Roadmap nehmen und den Stand unter 2.3 wieder auf die offene Messung setzen. E-10 in `architecture.md` stehen lassen oder als abgelöst markieren, nicht löschen.
 
+## 2.4 DS-Messung Weg 2 und Weg 3 (2026-12-31)
+
+- **Entscheidung:** Für DS ist Weg 2 der gewählte Vollbildweg. Weg 1 bleibt nur der noch ausgelieferte Code, bis 2.4 umstellt. Weg 3 wird für DS nicht verwendet. Citra bleibt ungemessen. Der Code wird in diesem Schritt nicht geändert.
+- **Grund:** Der Benutzer hat nur DS gemessen. Weg 2 zeigt das Bild mit perfektem Tempo, 50–60 Kopien je Sekunde, 0 ms. Weg 1 zeigt das Bild und bremst. Weg 3 zeigt kein Bild bei gespiegeltem Gerät. Der Benutzer verlangt, im Projekt festzuhalten, warum welcher Weg gewählt wurde. Siehe `architecture.md` → E-11.
+- **Verworfen:** Weg 1 als DS-Weg behalten. Weg 3 trotz fehlendem Bild. Die Wahl auf Citra oder Azahar ausdehnen. Den Code sofort umstellen, ohne Freigabe von 2.4.
+- **Zurücknehmen:** E-11 als abgelöst markieren und den gewählten Weg in Roadmap und Geräteprüfung ändern. E-11 nicht löschen.
+

@@ -51,7 +51,7 @@ Das Xcode-Projekt führt jede Datei einzeln. Eine neue Swift-Datei wird erst geb
 
 ## AirPlay
 
-Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine Kopie oder bei Citra einen Zweit-Layer. `LibretroCore.snapshot` pausiert und ist kein Live-Weg. Am Gerät bestätigt (2026-12-31): Der Libretro-Erstweg `asImage()` zeigt ein laufendes Fernseherbild. Die Kopie bremst das Spiel. Die DEBUG-Einblendung zeigte Weg 1 mit 25–26 Kopien je Sekunde und 19–21 ms je Kopie. Wege 2 und 3 sowie Citra sind ungemessen.
+Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine Kopie oder bei Citra einen Zweit-Layer. `LibretroCore.snapshot` pausiert und ist kein Live-Weg. Am DS gemessen (2026-12-31), Citra nicht: Weg 1 (`asImage()`) zeigt das Bild und bremst, 25–26 Kopien je Sekunde, 19–21 ms. Weg 2 (Layer- bzw. Drawable-Aufnahme) zeigt das Bild mit perfektem Tempo, 50–60 Kopien je Sekunde, 0 ms. Weg 3 (`snapshotView`) zeigt kein Bild bei gespiegeltem Gerät, 40 Kopien je Sekunde, 5 ms. Für DS ist Weg 2 der gewählte Vollbildweg. Der ausgelieferte Code steht noch auf Weg 1, bis 2.4 ihn umstellt. Azahar und Citra sind ungemessen.
 
 **In der App (hier änderbar):**
 
@@ -187,12 +187,22 @@ Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadat
 
 ### E-9 Vorläufiger AirPlay-Weg für gleichzeitiges Spielbild (2026-12-30, vorläufig)
 
+**Abgelöst 2026-12-31 durch E-11** für den gemessenen DS-Weg. Citra bleibt bei E-9, solange die Citra-Messung fehlt.
+
 - **Entscheidung:** Vorläufig, solange die Geräteprüfung fehlt. Libretro einschließlich Azahar und die übrigen Kerne mit eigener Spielansicht außer Citra: ausgeliefert ist die App-Kopie mit `asImage()` der Spielansicht bzw. der ersten `MTKView` darin. Layer-Aufnahme und `snapshotView` liegen im selben Code und sind in DEBUG umschaltbar. Citra: ausgeliefert ist der Zweit-Layer `allocateMetalLayer(..., isSecondary: true)`; die Fensterkopie liegt im selben Code und ist in DEBUG umschaltbar. Scheitert das Anlegen des Zweit-Layers schon im Code, gilt die Fensterkopie. Das iPad behält das Spielbild. `snapshot` bleibt kein Live-Weg. Die Gerätewerte zu Sichtbarkeit und Tempo fehlen.
 - **Grund:** Eine View kann nicht in zwei Fenstern liegen. Die öffentlichen Wege ohne Fork bzw. ohne Citra-Neu-Bau sind die Kopie und der Header-Zweit-Layer. Ob sie auf dem Fernseher zeichnen, ist ungemessen.
 - **Verworfen:** `gameMetalView` im Vollbildmodus umhängen. `LibretroCore.snapshot` je Frame. Sofortiger Libretro-Fork. Citra-Framework neu bauen.
 
 ### E-10 Gemessener Libretro-Erstweg bremst das Spiel (2026-12-31)
 
+**Abgelöst 2026-12-31 durch E-11.**
+
 - **Entscheidung:** Der ausgelieferte Libretro-Weg bleibt vorerst `asImage()`. Er zeigt am Gerät ein laufendes Fernseherbild und bremst das Spiel. Die gemessenen Werte sind 25–26 Kopien je Sekunde und 19–21 ms je Kopie auf Weg 1. Die Kopie darf das Spiel nicht weiter bremsen; das ist Aufgabe 2.4, vor 2.2. Ein Libretro-Fork wird erst Benutzer-Schritt, wenn weder Weg 2 noch Weg 3 ein laufendes Bild ohne diese Bremsung liefert und eine Änderung in der App das Tempo nicht hält.
 - **Grund:** Die Roadmap verlangt, dass die Kopie das Spiel nicht bremst. Weg 1 erfüllt die Sichtbarkeit und verfehlt das Tempo. Wege 2 und 3 liegen im selben Bau und sind ohne neuen Bau umschaltbar, aber ungemessen. Ein Fork legt nur der Benutzer an.
 - **Verworfen:** Weg 1 als fertigen Vollbildweg belassen. Sofort einen Fork verlangen, bevor Weg 2 und 3 gemessen sind. 2.2 auf der langsamen Kopie aufbauen.
+
+### E-11 DS-Vollbildweg ist die Layer-Aufnahme (2026-12-31)
+
+- **Entscheidung:** Für DS im AirPlay-Vollbildmodus ist Weg 2 der gewählte Weg: Aufnahme des `CAMetalLayer` bzw. der lesbaren Drawable-Textur. Weg 1 bleibt nur der bisher ausgelieferte Erstweg, bis 2.4 den Code umstellt. Weg 3 wird für DS nicht verwendet. Citra bleibt ungemessen bei E-9. Azahar ist nicht mitgemessen; die Umstellung in 2.4 gilt zuerst für den gemessenen DS-Weg.
+- **Grund:** Messung am DS, Schema `ManicEmuDebug`, 2026-12-31. Weg 1 funktioniert, Tempo schlecht, 25–26 Kopien je Sekunde, 19–21 ms. Weg 2 funktioniert, Tempo perfekt, 50–60 Kopien je Sekunde, 0 ms. Weg 3 zeigt kein Bild bei gespiegeltem Gerät, 40 Kopien je Sekunde, 5 ms. Weg 2 ist der einzige gemessene Weg, der das Bild zeigt und das Spiel nicht bremst. Ein Libretro-Fork ist dafür nicht nötig.
+- **Verworfen:** Weg 1 behalten, weil er zuerst gebaut war. Weg 3, weil kein Bild erscheint. Sofortiger Fork. Die Wahl auf Citra ausdehnen, ohne Citra zu messen.

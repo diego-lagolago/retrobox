@@ -194,7 +194,7 @@ T-007 ist eine Geräteaufgabe. `plan-run` lässt sie `- [ ]` mit `? wartet` und 
 
 ### T-007: Geräteprüfung und Tempo-Messung
 
-- [ ] Beschreibung: Stand 2026-12-31: funktional abgenommen, Weg 1 zeigt das Fernseherbild, Tempo 25–26 Kopien je Sekunde und 19–21 ms, Weg 1. Das Spiel läuft deutlich langsamer. Übrige Schritte ungemeldet. Nach T-003 bis T-006 die Anleitung unten nach `.ai/manual-tasks/device-checks.md` schreiben, sobald T-008 die Doku zieht; bis zur Messung bleiben die Ergebnisse `? wartet`. Der Agent misst nicht selbst. Ohne Gerät gilt diese Aufgabe nicht als bestätigt. `plan-run` lässt T-007 `- [ ]` und `? wartet` und setzt T-008 fort. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift. Systeme: ein DS-Spiel (melonDS, `defaultCore == 0`), ein 3DS-Spiel mit Azahar, ein 3DS-Spiel mit Citra soweit startbar, zusätzlich ein System mit einem Bildschirm (GBA oder SNES) für den Libretro-Weg. Zuerst den Erstweg prüfen. Bleibt der Fernseher schwarz, in derselben gebauten App den DEBUG-Umschalter nutzen und die übrigen Wege prüfen, ohne neuen Bau.
+- [ ] Beschreibung: Stand 2026-12-31: nur DS gemessen. Weg 1 Bild ja, 25–26 Kopien je Sekunde, 19–21 ms, Tempo schlecht. Weg 2 Bild ja, 50–60, 0 ms, Tempo perfekt. Weg 3 kein Bild bei gespiegeltem Gerät, 40, 5 ms. Gewählt für DS: Weg 2. Citra nicht getestet. Nach T-003 bis T-006 die Anleitung unten nach `.ai/manual-tasks/device-checks.md` schreiben, sobald T-008 die Doku zieht; bis zur Messung bleiben die Ergebnisse `? wartet`. Der Agent misst nicht selbst. Ohne Gerät gilt diese Aufgabe nicht als bestätigt. `plan-run` lässt T-007 `- [ ]` und `? wartet` und setzt T-008 fort. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift. Systeme: ein DS-Spiel (melonDS, `defaultCore == 0`), ein 3DS-Spiel mit Azahar, ein 3DS-Spiel mit Citra soweit startbar, zusätzlich ein System mit einem Bildschirm (GBA oder SNES) für den Libretro-Weg. Zuerst den Erstweg prüfen. Bleibt der Fernseher schwarz, in derselben gebauten App den DEBUG-Umschalter nutzen und die übrigen Wege prüfen, ohne neuen Bau.
 - Abhängigkeiten: T-006
 - Abnahmekriterium: `? wartet` bis der Benutzer misst. Danach: DS-Spiel gleichzeitig auf iPad und Fernseher, Touchscreen auf dem iPad per Stift bedienbar, iPad zeigt beide Bildschirme. Tempo mit und ohne Kopie ist für DS notiert, soweit Citra und Azahar startbar auch für diese. 1.1-Spiegelung und 1.2-Wechsel sind in der Anleitung mitgeprüft und nicht schlechter als zuvor. Fehlt das Gerät, bleibt die Aufgabe `- [ ]` und `? wartet`. Der übrige Plan darf die Code-Seite von T-008 trotzdem vorbereiten, ohne Messwerte zu erfinden.
 
@@ -220,11 +220,11 @@ Geräteprüfung 2.3, zur späteren Übernahme nach `device-checks.md`. Jeder Sch
 
 Diesen Abschnitt füllt T-008 nach dem Code und, sobald vorhanden, nach der Messung. 2.2 und 2.1 werden hier nur als nötige Folge beschrieben.
 
-- **Libretro-Weg:** Kandidat 1 (`asImage()`) zeigt am Gerät ein laufendes Fernseherbild. Tempo: 25–26 Kopien je Sekunde, 19–21 ms je Kopie, Weg 1. Das Spiel läuft deutlich langsamer. Kandidat 2 und 3 sind ungemessen. Ein Fork ist noch nicht entschieden.
-- **Citra-Weg:** ausgeliefert Zweit-Layer. Am Gerät ungemessen.
-- **Anpassung 2.2:** Die Kopie trägt das Fernseherbild. 2.2 legt die iPad-Anordnung erst auf einen Weg, der das Tempo hält. Das ist 2.4, vor 2.2.
-- **Anpassung 2.1:** 2.1 betrifft die Auflösung der Quelle oder eine schärfere Kopie, erst wenn 2.4 das Tempo hält. Eine schärfere Kopie darf das Spiel nicht zusätzlich bremsen.
-- **Benutzer:** Weg 2 und Weg 3 in `ManicEmuDebug` antippen und Sichtbarkeit plus die drei Zahlen notieren. Fork nur, wenn kein App-Weg das Bild zeigt, ohne das Spiel zu bremsen.
+- **Libretro-Weg, nur DS gemessen (2026-12-31):** Weg 1 zeigt das Bild und bremst, 25–26 Kopien je Sekunde, 19–21 ms. Weg 2 zeigt das Bild mit perfektem Tempo, 50–60 Kopien je Sekunde, 0 ms. Weg 3 zeigt kein Bild bei gespiegeltem Gerät, 40 Kopien je Sekunde, 5 ms. Gewählt für DS: Weg 2 (E-11). Der Code steht noch auf Weg 1. Azahar ist ungemessen. Ein Fork ist für diesen DS-Weg nicht nötig.
+- **Citra-Weg:** ausgeliefert Zweit-Layer. Am Gerät nicht getestet.
+- **Anpassung 2.2:** Weg 2 trägt das DS-Bild ohne die Bremsung. 2.2 legt die iPad-Anordnung auf diesen Weg, nach 2.4.
+- **Anpassung 2.1:** 2.1 betrifft die Auflösung der Quelle oder eine schärfere Aufnahme, nach 2.4. Sie darf das Tempo von Weg 2 nicht verlieren.
+- **Benutzer:** Citra und Azahar sind noch nicht gemessen. Für den DS-Weg ist kein Fork nötig.
 
 ## Während des Baus definieren
 
