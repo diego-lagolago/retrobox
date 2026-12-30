@@ -38,6 +38,33 @@
 - **Verworfen:** Fork von Libretro oder DeltaCore; eigene Hilfsdatei; Bug 4 oder 5 in 1.2 mitziehen; iPad im Vollbildmodus schon jetzt das Spiel zeigen lassen.
 - **Zurücknehmen:** Plan um die zurückgestellten Punkte erweitern.
 
+## 1.2 Bild wechselt zuverlässig, Plan-Review (2026-12-30)
+
+- **Entscheidung:** Externe Szenen erkennt der Plan über `notification.object as? UIScene` und `session.role`: ab iOS 16 `.windowExternalDisplayNonInteractive`, darunter `.windowExternalDisplay`, dieselbe Verzweigung wie in `AppDelegate.configurationForConnecting`.
+- **Grund:** Die Rollen stehen im iOS-27-SDK, in der Apple-Dokumentation und bereits im AppDelegate. `UIWindowScene` hat keine Eigenschaft `role`. Der Delegate-Typ ist beim Verbinden wegen der unsicheren Reihenfolge ungeeignet.
+- **Verworfen:** `UIWindowScene.role` lesen; nur den Delegate-Typ prüfen; nur die veraltete Rolle `.windowExternalDisplay`; Erkennung allein über `ExternalSceneDelegate.externalWindow`.
+- **Zurücknehmen:** In T-002 und T-004 des Plans die Erkennung ersetzen.
+
+- **Entscheidung:** Connect und Disconnect warten in den Beobachtern je eine Runde der Hauptschleife. `updateAirPlay` darf von Notification und Delegate nacheinander laufen und muss denselben Endzustand setzen.
+- **Grund:** Die Header sichern keine Reihenfolge. T-001 macht das Zurückholen unabhängig vom Controller. Der Vollbild-Zweig muss das Bild weiter erneut einsetzen, weil Skalierung und Layout denselben Einstieg nutzen.
+- **Verworfen:** Nur Connect verzögern; feste Sekundenwartezeit; den zweiten Aufruf unterdrücken.
+- **Zurücknehmen:** In T-001 und T-002 die Idempotenz bzw. die Disconnect-Verzögerung streichen.
+
+- **Entscheidung:** `.ai/features.md` bleibt nach 1.2 unverändert. T-006 schreibt `device-checks.md` und ändert `roadmap.md` nicht.
+- **Grund:** `features.md` beschreibt die beiden AirPlay-Modi bereits; 1.2 macht den bestehenden Wechsel zuverlässig, ohne eine Ist-Stand-Aussage falsch zu machen. Eine Chronik gehört nicht in den Ist-Stand. Die Roadmap-Zeile für die Geräteprüfung setzt der Orchestrator.
+- **Verworfen:** Einen Satz „wechselt zuverlässig“ in `features.md`; T-006 die Prüfzeile in `roadmap.md` eintragen lassen.
+- **Zurücknehmen:** T-006 um die jeweilige Dateiänderung ergänzen.
+
+- **Entscheidung:** Die Geräteprüfung schaltet den Vollbildmodus vor dem Spielstart. Ein Live-Umschalten bei laufendem Spiel bleibt Code-Abnahme von T-003.
+- **Grund:** `PlayViewController` wird als Vollbild präsentiert und verdeckt Einstellungen → Erweitert. In `ManicEmuDebug` ist die Mitgliedschaft immer frei, die Nachfrage erscheint nicht. Der Schalter gehört nicht ins Spielmenü.
+- **Verworfen:** Den Schalter ins Spielmenü legen; die Prüfung so lassen, als seien die Einstellungen während des Spiels erreichbar.
+- **Zurücknehmen:** Schritt 6 in Plan und später in `device-checks.md` anpassen, falls die Oberfläche den Schalter während des Spiels zeigt.
+
+- **Entscheidung:** Offene Plan-Aufgaben bleiben `- [ ]`. `plan-run` setzt `- [✅] (JJJJ-MM-TT)` nach `task-tracking.md`.
+- **Grund:** Die Projektnorm geht dem allgemeinen Skill voraus, der `- [x]` nennt. Ohne diese Festlegung kann `plan-run` stocken.
+- **Verworfen:** `- [x]` ohne Datum; Checkboxen schon im Review auf erledigt setzen.
+- **Zurücknehmen:** Den Abschnitt „Aufgaben-Markierung“ im Plan ändern.
+
 ## CR-Review 1.1 (2026-12-30)
 
 - **Entscheidung:** CR-001 fügt in `documentation.md` genau den Satz „Der Schalter ist nach der Einrichtung eingeschaltet.“ ein, im Absatz mit dem Ort des Schalters. `.ai/features.md` bleibt unverändert. Die Anleitung nennt weder das Ausschalten zum Spiegeln noch die Mitgliedschaft.
