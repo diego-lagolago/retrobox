@@ -12,7 +12,7 @@
 
 APP_BUNDLE_IDENTIFIER = com.aoshuang.manicemu
 APP_BUILD_VERSION = 9
-APP_VERSION = 2.1.3
+APP_VERSION = 2.1.4
 
 // Prebuilt cores under ProjectManicEMU/Cores (Citra.framework, *.libretro.framework, …)
 FRAMEWORK_SEARCH_PATHS = $(inherited) $(PROJECT_DIR)/../Cores

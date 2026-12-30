@@ -325,3 +325,10 @@
 - **Verworfen:** Review-Check nur auf die Status-Spalte stützen. Wegen `? wartet` an T-006 ein neues Code-Review starten.
 - **Zurücknehmen:** Review-Check-Datum in der Roadmap leeren und den Abschnitt Review-Check im Review-Dokument entfernen.
 
+## 2.4 Vollbildkopie bremst das Spiel nicht, Abschluss der Prozesskette (2026-12-31)
+
+- **Entscheidung:** 2.4 gilt für Version und `main` als umgesetzt, am Gerät ungeprüft. Die Patch-Version steigt auf `2.1.4`. T-006, Fernseherbild, Einfrieren, DS-Stift und Tempo bleiben `? wartet`. 2.2, 2.1, 3.1, 4.1, 4.2 und 5.1 beginnen nicht. Die nächste Roadmap-Aufgabe startet erst nach dem Bau und der Freigabe durch den Benutzer.
+- **Grund:** Die Prozesskette ist durch. Nur die Geräteprüfung fehlt; die hält die Kette nach `project-autonomy.md` nicht auf. Der Auftrag verlangt die Patch-Erhöhung nach 2.4 und das Warten auf den Benutzer.
+- **Verworfen:** Die Version erst nach der Messung erhöhen. 2.4 nicht nach `main` bringen, solange T-006 offen ist. 2.2 schon jetzt planen oder umsetzen.
+- **Zurücknehmen:** `APP_VERSION` wieder auf `2.1.3` setzen und den Merge nach `main` nur mit einem neuen Commit rückgängig machen, ohne Force-Push. Den Stand-Satz unter 2.4 in `roadmap.md` auf den Messstand vor der Umsetzung setzen.
+
