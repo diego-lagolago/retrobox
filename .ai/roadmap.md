@@ -12,9 +12,7 @@ Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [
 
 | Nr. | Frage | Vorschlag |
 |---|---|---|
-| 2.2 | Reichen „Nebeneinander“ und „Gestapelt“ in guter Qualität, oder sollen die Bildschirme auf dem Fernseher frei verschiebbar und skalierbar sein? | Erst 1.1 und 2.1 am Gerät prüfen, dann entscheiden. Delta bietet in den Einstellungen auch nur untereinander und nebeneinander, freie Anordnung nur über eigene AirPlay-Skins (experimentell). |
 | 2.3 | Reicht die Spiegelung aus 1.1, oder soll das Spiel im Vollbildmodus gleichzeitig auf iPad und Fernseher laufen? | Erst 1.1 am Gerät prüfen. Der Vollbildmodus auf beiden Geräten braucht voraussichtlich einen Fork von Libretro. |
-| 4.1 | Reicht iCloud als Weg für die Synchronisierung, oder muss es Google Drive sein? | iCloud, der Sync ist schon eingebaut. Google Drive steht im [`backlog.md`](./backlog.md). |
 
 ## 1. AirPlay: iPad spiegeln
 
@@ -50,26 +48,36 @@ Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [
 
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
-| 2.1 | Scharfes, unverzerrtes Bild auf dem Fernseher | M |  |  |  |  |  |  |  |
-| 2.2 | Bildschirme auf dem Fernseher anordnen | M | ⏸ wartet |  |  |  |  |  |  |
+| 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M |  |  |  |  |  |  |  |
+| 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M |  |  |  |  |  |  |  |
 | 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | ⏸ wartet |  |  |  |  |  |  |
 
-### 2.1 Scharfes, unverzerrtes Bild
+### 2.2 Fernseher übernimmt die Anordnung vom iPad
 
-- **Befund, Auflösung:** `AirPlayViewController.addLibretroView` legt das Bild in der Größe des Originalsystems an und vergrößert es danach. Beispiel DS auf einem iPad mit zweifacher Pixeldichte: Beide Bildschirme teilen sich 512 × 384 Pixel. Der kleine Bildschirm im eingebetteten Layout, auch die Voreinstellung, bekommt davon 30 % der Breite, also rund 154 Pixel für 256 Pixel des Originals. Text wird dadurch unlesbar, bevor das Bild auf dem Fernseher vergrößert wird.
-- **Befund, Seitenverhältnis:** Der obere Bildschirm übernimmt das Verhältnis der gewählten „AirPlay-Skalierung“, der untere bleibt bei 4:3. Bei „Vollbild“ ist der obere also verzerrt. Vergrößert wird nur nach der Höhe, breite Bilder können seitlich abgeschnitten werden.
+- **Entschieden (2026-12-30):** Die freie Anordnung der Bildschirme aus dem Skin gilt auch im Vollbildmodus. „AirPlay-Skalierung“ und „AirPlay-Layout“ entfallen auf iPhone und iPad (siehe [`architecture.md`](./architecture.md) → E-6).
+- **Befund, Anordnung:** Frei verschieben und skalieren lassen sich die Bildschirme im Editor für Flex-Skins (`FlexSkinSettingViewController`). Die Werte stehen im Skin. Ohne AirPlay rechnet `updateDualScreenViews` daraus schon heute die Lage beider Bildschirme in dem Rechteck aus, das beide umschließt (`getDualScreenViewFrame`). Der Vollbildmodus kann dieses Ergebnis verwenden, statt eigene Layouts zu berechnen.
+- **Befund, oberer Bildschirm flacher und Text abgeschnitten:** Beim Layout „Nebeneinander“ übernimmt der obere DS-Bildschirm das Verhältnis der „AirPlay-Skalierung“, der Touchscreen bleibt fest bei 4:3. Bei „Vollbild“ oder „Breitbild“ auf einem iPad mit zweifacher Pixeldichte bekommt der Touchscreen 256 × 192 Pixel, genau wie das Original, der obere nur 256 × 144. Ein Viertel der Bildzeilen fehlt. Mit dem Wegfall der eigenen Layouts entfällt die Ursache.
+- **Soll:** Der Fernseher zeigt den Bereich mit beiden Bildschirmen, ohne Skin, Tasten und Menü, so groß wie möglich und mittig.
+- **Zu klären im Plan:**
+  - Verhalten bei Systemen mit einem Bildschirm, wenn die Skalierung entfällt.
+  - Gespeicherte Kürzel, Tastenbelegungen und Menüsortierungen, die auf die entfallenen Einstellungen zeigen.
+  - Apple TV nutzt dieselben Auswahllisten für „TV-Layout“ und „TV-Skalierung“. Dort bleiben sie.
 - **Abnahme:**
-  - Das Bild wird in der Auflösung des Fernsehers gezeichnet.
-  - Text auf beiden Bildschirmen von DS und 3DS ist in jedem Layout lesbar, soweit die Größe es zulässt, und mindestens so gut wie in Delta.
-  - Beide Bildschirme behalten das Seitenverhältnis des Originals, außer der Anwender wählt eine Verzerrung. Nichts ist abgeschnitten.
-  - Touch und Shader funktionieren weiter.
+  - DS und 3DS: Jede im Flex-Editor erstellte Anordnung erscheint gleich auf dem Fernseher, auch nach Drehen, Skinwechsel und „Bildschirm wechseln“.
+  - Beide Bildschirme haben die gleiche Qualität und das im Skin eingestellte Verhältnis. Bei gleicher Größe im Skin sind sie auf dem Fernseher gleich groß. Nichts ist abgeschnitten.
+  - Das Menü ist auf dem Fernseher nicht zu sehen.
+  - Die beiden AirPlay-Einstellungen erscheinen auf iPhone und iPad nirgends mehr.
   - `documentation.md` entspricht dem neuen Verhalten.
 
-### 2.2 Bildschirme anordnen
+### 2.1 In der Auflösung des Fernsehers zeichnen
 
-- **Befund:** Untereinander und nebeneinander gibt es schon: Spielmenü → „AirPlay-Layout“ → „Gestapelt (Vertikal)“ und „Nebeneinander (Horizontal)“, dazu Groß+Klein, Eingebettet und Einzelbildschirm. „Bildschirm wechseln“ tauscht die Reihenfolge. Voreingestellt ist „Eingebettet (Unten-Rechts)“, dabei liegt der untere Bildschirm auf dem oberen. Freies Verschieben fehlt. Das Layout gilt für alle Spiele gemeinsam.
-- **Hängt ab von:** 2.1 und der Entscheidung oben.
-- **Abnahme:** wird nach der Entscheidung im Plan festgelegt, mindestens: DS und 3DS lassen sich ohne Überlappung unter- und nebeneinander anordnen, `documentation.md` entspricht dem neuen Verhalten.
+- **Befund:** `AirPlayViewController.addLibretroView` legt das Bild in der Größe des Originalsystems an und vergrößert es danach. Beide DS-Bildschirme teilen sich so auf einem iPad höchstens 512 × 384 Pixel. Sobald ein Bildschirm weniger Pixel bekommt als im Original, fehlen Teile der Schrift. In der Voreinstellung „Eingebettet“ bleiben dem kleinen Bildschirm rund 154 statt 256 Pixel Breite.
+- **Hängt ab von:** 2.2.
+- **Abnahme:**
+  - Das Bild wird in der Auflösung des Fernsehers gezeichnet, kein Bildschirm bekommt weniger Pixel als im Original, soweit seine Größe im Skin es zulässt.
+  - Text auf beiden Bildschirmen von DS und 3DS ist mindestens so gut lesbar wie in Delta.
+  - Touch und Shader funktionieren weiter, das Tempo sinkt nicht spürbar.
+  - `documentation.md` entspricht dem neuen Verhalten.
 
 ### 2.3 Prototyp: Spielbild auf beiden Geräten
 
@@ -103,17 +111,17 @@ Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [
 ### 4.1 Vorhandenen iCloud-Sync prüfen
 
 - **Befund:** Die gewünschte Synchronisierung in beide Richtungen gibt es bereits, aber über iCloud: ROMs, Spielstände, Save States, Skins und Einstellungen, mit Kopie der unterlegenen Fassung bei Konflikten. Sie ist nach der Installation ausgeschaltet und fehlt in den Sideload-Fassungen. Google Drive kann nur importieren.
-- **Voraussetzung:** bezahltes Apple-Entwicklerkonto, Schema `ManicEmuDebug`, eigener iCloud-Container (siehe [`architecture.md`](./architecture.md) → Lokaler Build), auf beiden Geräten dieselbe Apple-ID.
+- **Entschieden (2026-12-30):** iCloud ist der Weg für die Synchronisierung (siehe [`architecture.md`](./architecture.md) → E-5).
+- **Voraussetzung:** bezahltes Apple-Entwicklerkonto (vorhanden), Schema `ManicEmuDebug`, eigener iCloud-Container (siehe [`architecture.md`](./architecture.md) → Lokaler Build), auf beiden Geräten dieselbe Apple-ID.
 - **Umsetzung:** Der Agent schreibt Einrichtung und Prüfschritte nach `.ai/manual-tasks/`, der Benutzer führt sie aus.
 - **Abnahme:**
   - Ein Save State und ein Spielstand vom iPad lassen sich auf dem iPhone fortsetzen, auch umgekehrt. Ein neues ROM erscheint auf dem zweiten Gerät.
   - Dauer und Fehler sind notiert, Fehler stehen in [`bugs.md`](./bugs.md).
-  - Die Entscheidung iCloud oder Google Drive ist in [`architecture.md`](./architecture.md) → Entscheidungen eingetragen.
 
 ### 4.2 Spielstand beim Verlassen der App hochladen
 
 - **Befund:** Der Datei-Sync pausiert, solange ein Spiel läuft, und startet erst nach dem Beenden des Spiels. Wer die App aus dem Spiel heraus verlässt, lädt den Spielstand des Spiels also nicht hoch. Save States laufen über die Datenbank und sind davon nach dem Code nicht betroffen. Delta synchronisiert beim Wechsel in den Hintergrund und zurück.
-- **Hängt ab von:** 4.1. Bei einer Entscheidung für Google Drive entfällt die Aufgabe in dieser Form.
+- **Hängt ab von:** 4.1.
 - **Risiko:** Ein halb geschriebener oder älterer Spielstand darf keinen neueren überschreiben.
 - **Abnahme:**
   - Im Spiel speichern, App verlassen, auf dem zweiten Gerät öffnen: Der neue Spielstand ist da, sobald beide Geräte Internet hatten.
@@ -128,13 +136,13 @@ Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [
 
 ### 5.1 Menü bleibt offen
 
-- **Befund:** Das Schließen ist je Option fest eingebaut (`hideSheetInGaming` in `Business/Games/Models/GameOptionPerform.swift`). Zusätzlich schließt sich jede Auswahlliste nach dem ersten Tippen (`OptionsSheetView`). „Zweiter Bildschirm“ (`performDualScreenPosition`) bleibt schon heute offen und ist das Vorbild.
-- **Vorschlag, im Plan zu bestätigen:**
-  - Offen bleiben: AirPlay-Skalierung, AirPlay-Layout, Bildskalierung, Bildschirm wechseln, Steuerung ausblenden, 3DS-Shader und rechtes Auge, Trigger-Tasten sowie die übrigen Auswahllisten.
-  - Weiter schließen: Save State anlegen und laden, Neustart, Beenden, Home-Menü, Screenshot, Disc wechseln, DS zuklappen und Pusten.
-- **Zu klären im Plan:** Bei offenem Menü pausiert das Spiel. Die Wirkung einer Einstellung muss trotzdem sichtbar sein.
+- **Entschieden (2026-12-30):** Nach einer Auswahl schließt sich nur der Dialog der Einstellung, das Menü bleibt offen. Vorbild ist „Vorspulen“. Ausnahmen sind Save State erstellen und laden.
+- **Befund:** Das Schließen ist je Option fest eingebaut (`hideSheetInGaming` in `Business/Games/Models/GameOptionPerform.swift`). „Vorspulen“ ruft es nicht auf. Beim AirPlay-Layout ist es technisch nicht nötig: Das Layout wird sofort bei der Auswahl gesetzt, nicht erst beim Schließen.
+- **Risiko:** Bei offenem Menü ist das Spiel angehalten, und Libretro zeichnet dann kein neues Bild. Eine Änderung am Bild wäre erst nach dem Schließen zu sehen. Deshalb muss nach der Auswahl ein Bild neu gezeichnet werden, während das Spiel sonst angehalten bleibt.
+- **Annahme, im Plan zu bestätigen:** Aktionen, die das Spiel verlassen oder ein laufendes Spiel brauchen, schließen das Menü weiterhin: Beenden, Neustart, Home-Menü, Disc wechseln, DS zuklappen und Pusten.
 - **Abnahme:**
-  - Mehrere Einstellungen lassen sich nacheinander ändern, ohne das Menü neu zu öffnen. Die gewählte Option ist sofort markiert.
+  - Jede Einstellung im Spielmenü lässt das Menü offen und zeigt den neuen Wert sofort an. Save State erstellen und laden schließen es.
+  - Änderungen am Bild sind bei offenem Menü im sichtbaren Teil des Spiels und auf dem Fernseher zu sehen.
   - Nach dem Schließen läuft das Spiel weiter, auch bei Aufruf über ein Kürzel.
   - `documentation.md` entspricht dem neuen Verhalten.
 

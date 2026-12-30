@@ -163,3 +163,13 @@ Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadat
 
 - **Entscheidung:** Kein automatisches Formatieren, `.editorconfig` und `.vscode/settings.json` sind angepasst, die `.gitattributes` der Vorlage ist nicht übernommen, weil die vorhandene Git LFS steuert.
 - **Verworfen:** Einstellungen der Vorlage unverändert. Sie würden bestehende Dateien beim Speichern ändern und Konflikte bei Updates erzeugen.
+
+### E-5 Synchronisierung über iCloud (2026-12-30)
+
+- **Entscheidung:** ROMs und Spielstände werden über den vorhandenen iCloud-Sync abgeglichen. Er arbeitet schon in beide Richtungen, und ein bezahltes Entwicklerkonto ist vorhanden.
+- **Verworfen:** Eigener Sync über Google Drive. Abgleich, Konflikte und Löschen müssten neu gebaut werden.
+
+### E-6 Eine Anordnung für iPad und Fernseher (2026-12-30)
+
+- **Entscheidung:** Der AirPlay-Vollbildmodus übernimmt die Anordnung der Bildschirme aus dem Skin. Die Einstellungen „AirPlay-Skalierung“ und „AirPlay-Layout“ entfallen auf iPhone und iPad. Der Vollbildmodus bleibt, weil er nur das Spiel zeigt, ohne Skin, Tasten und Menü.
+- **Verworfen:** Feste AirPlay-Layouts verbessern. Sie bleiben weniger flexibel als der Editor für Flex-Skins und müssten doppelt gepflegt werden.
