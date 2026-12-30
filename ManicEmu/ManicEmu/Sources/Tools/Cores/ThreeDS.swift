@@ -493,6 +493,8 @@ class ThreeDSEmulatorBridge : EmulatorBridgeBase {
     private var touchPosition: CGPoint = .zero
     
     private weak var metalView: MTKView? = nil
+    private weak var airPlayMetalView: MTKView? = nil
+    private var didAllocateSecondaryAirPlayLayer = false
     
     private var topRect: CGRect = .zero
     private var bottomRect: CGRect = .zero
@@ -654,6 +656,8 @@ class ThreeDSEmulatorBridge : EmulatorBridgeBase {
 #if !SIMULATOR && !os(tvOS)
         citraCore.deallocateVulkanLibrary()
         citraCore.deallocateMetalLayers()
+        airPlayMetalView = nil
+        didAllocateSecondaryAirPlayLayer = false
 #endif
     }
     
@@ -852,7 +856,31 @@ class ThreeDSEmulatorBridge : EmulatorBridgeBase {
             if let metalView = self.metalView {
                 self.citraCore.orientationChange(with: isAirPlay ? .landscapeLeft : UIDevice.currentOrientation, using: metalView)
             }
+            self.refreshSecondaryAirPlayOrientation()
         }
+#endif
+    }
+
+    /// Allocates the public Citra secondary layer for the AirPlay window. The iPad view stays primary.
+    func allocateSecondaryAirPlayLayer(for metalView: MTKView, size: CGSize) -> Bool {
+#if !SIMULATOR && !os(tvOS)
+        guard size.width >= 1, size.height >= 1 else { return false }
+        guard let metalLayer = metalView.layer as? CAMetalLayer else { return false }
+        airPlayMetalView = metalView
+        if !didAllocateSecondaryAirPlayLayer {
+            citraCore.allocateMetalLayer(for: metalLayer, with: size, isSecondary: true)
+            didAllocateSecondaryAirPlayLayer = true
+        }
+        return true
+#else
+        return false
+#endif
+    }
+
+    func refreshSecondaryAirPlayOrientation() {
+#if !SIMULATOR && !os(tvOS)
+        guard didAllocateSecondaryAirPlayLayer, let metalView = airPlayMetalView else { return }
+        citraCore.orientationChange(with: .landscapeLeft, using: metalView)
 #endif
     }
     

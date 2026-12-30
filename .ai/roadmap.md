@@ -6,6 +6,7 @@
 
 - [ ] 1.1 Spiegelung zeigt dieselbe Anordnung wie das iPad — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 1.2 Bild wechselt zuverlässig — [Anleitung](./manual-tasks/device-checks.md)
+- [ ] 2.3 Prototyp: Spielbild gleichzeitig auf iPad und Fernseher — [Anleitung](./manual-tasks/device-checks.md)
 - [ ] 6.1 App heißt RetroBox und zeigt das Cartridge-Icon — [Anleitung](./manual-tasks/device-checks.md)
 
 Grundlage ist die Funktionsliste des Benutzers vom 2026-12-30, abgeglichen mit [`features.md`](./features.md) und dem Code. Befunde stammen aus dem Lesen des Codes und sind nicht am Gerät geprüft, außer es steht dabei. Pfade relativ zu `ManicEmu/ManicEmu/Sources/`.
@@ -48,7 +49,7 @@ _Keine._
 
 | Nr. | Aufgabe | Größe | Plan | Plan-Review | Umsetzung | Code-Review | CR-Review | CR-Umsetzung | Review-Check |
 |---|---|---|---|---|---|---|---|---|---|
-| 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | [2026-12-30](./feature-tasks/airplay-simultaneous-picture.md) | 2026-12-30 |  |  |  |  |  |
+| 2.3 | Prototyp: Spielbild gleichzeitig auf iPad und Fernseher | M | [2026-12-30](./feature-tasks/airplay-simultaneous-picture.md) | 2026-12-30 | 2026-12-30 |  |  |  |  |
 | 2.2 | Fernseher übernimmt die Anordnung vom iPad, eigene AirPlay-Einstellungen entfallen | M |  |  |  |  |  |  |  |
 | 2.1 | Spielbild in der Auflösung des Fernsehers zeichnen | M |  |  |  |  |  |  |  |
 

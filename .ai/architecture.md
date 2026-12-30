@@ -51,15 +51,16 @@ Das Xcode-Projekt führt jede Datei einzeln. Eine neue Swift-Datei wird erst geb
 
 ## AirPlay
 
-Stand der ersten Durchsicht des Codes, nicht am Gerät geprüft.
+Prototypstand, nicht am Gerät geprüft. Das Spielbild bleibt auf dem iPad. Der Fernseher bekommt im Vollbildmodus eine Kopie oder bei Citra einen Zweit-Layer. `LibretroCore.snapshot` pausiert und ist kein Live-Weg.
 
 **In der App (hier änderbar):**
 
 | Ort | Aufgabe |
 |---|---|
 | `Base/ExternalSceneDelegate.swift` | Fenster auf dem externen Bildschirm, ein- und ausblenden |
-| `Business/AirPlay/ViewController/AirPlayViewController.swift` | Spielbild einsetzen, Seitenverhältnis und Skalierung |
-| `PlayViewController.swift` → `updateAirPlay`, `registerAirPlayScene`, `updateDualScreenViews` | Bild zwischen iPhone und Fernseher verschieben, sobald der externe Scene-Delegate bereit ist; nach dem Trennen ohne den schwachen Controller zurückholen. Szene ab iOS 27 anmelden; die Anmeldung folgt Mitgliedschaft und Vollbildmodus. Den Vollbild-Schalter beobachten und nach dem Hintergrund den Bildort neu setzen. AirPlay-Layout für zwei Bildschirme nur, wenn der Vollbildmodus das Spielbild auf den Fernseher legt; sonst gilt die Skin-Anordnung |
+| `Business/AirPlay/ViewController/AirPlayViewController.swift` | Kopien-View oder Citra-Zweitansicht einsetzen. `addLibretroView` bleibt für einen späteren Weg, der Prototyp hängt `gameMetalView` damit nicht um |
+| `Business/AirPlay/AirPlayPictureCopy.swift`, `AirPlayPictureDisplay.swift`, `AirPlayCopyMetrics.swift` | Laufende Kopie, Fernseheranzeige, DEBUG-Messhilfe. Nur iOS |
+| `PlayViewController.swift` → `updateAirPlay`, `registerAirPlayScene`, `updateDualScreenViews` | Spielbild bleibt auf dem iPad. Im Vollbildmodus erhält der Fernseher eine Kopie oder bei Citra einen Zweit-Layer. Szene ab iOS 27 anmelden; die Anmeldung folgt Mitgliedschaft und Vollbildmodus. Den Vollbild-Schalter beobachten und nach dem Hintergrund den Bildort neu setzen. Solange das Bild in der Spielszene liegt, gilt auf dem iPad die Skin-Anordnung |
 | `GameOptionTypes.swift` → `AirPlayScaling`, `AirPlayLayout` | Auswahlmöglichkeiten |
 
 **In Submodulen (braucht einen Fork):**
@@ -183,3 +184,9 @@ Die App ruft Dienste des Originals und Dritter auf, u. a. für Cover und Metadat
 
 - **Entscheidung:** Der sichtbare App-Name ist RetroBox, mit großem B. Das gilt für Homescreen, Berechtigungen, deutsche und englische Texte sowie die übrigen Sprachen, soweit dort nur der Markenname steht. Standard-Icon, Startbildschirm, Wortmarke und Dateisymbol sind die Cartridge. Interne Namen wie `ManicEmu`, URL-Schemas, Bonjour-Typen und Dateiendungen bleiben.
 - **Verworfen:** Die Schreibweise Retrobox. Ebenfalls verworfen: interne Projekt- und Bundle-Namen mit umbenennen.
+
+### E-9 Vorläufiger AirPlay-Weg für gleichzeitiges Spielbild (2026-12-30, vorläufig)
+
+- **Entscheidung:** Vorläufig, solange die Geräteprüfung fehlt. Libretro einschließlich Azahar und die übrigen Kerne mit eigener Spielansicht außer Citra: ausgeliefert ist die App-Kopie mit `asImage()` der Spielansicht bzw. der ersten `MTKView` darin. Layer-Aufnahme und `snapshotView` liegen im selben Code und sind in DEBUG umschaltbar. Citra: ausgeliefert ist der Zweit-Layer `allocateMetalLayer(..., isSecondary: true)`; die Fensterkopie liegt im selben Code und ist in DEBUG umschaltbar. Scheitert das Anlegen des Zweit-Layers schon im Code, gilt die Fensterkopie. Das iPad behält das Spielbild. `snapshot` bleibt kein Live-Weg. Die Gerätewerte zu Sichtbarkeit und Tempo fehlen.
+- **Grund:** Eine View kann nicht in zwei Fenstern liegen. Die öffentlichen Wege ohne Fork bzw. ohne Citra-Neu-Bau sind die Kopie und der Header-Zweit-Layer. Ob sie auf dem Fernseher zeichnen, ist ungemessen.
+- **Verworfen:** `gameMetalView` im Vollbildmodus umhängen. `LibretroCore.snapshot` je Frame. Sofortiger Libretro-Fork. Citra-Framework neu bauen.

@@ -145,3 +145,20 @@
 - **Verworfen:** `E-8` trotzdem für 2.3 nehmen; die RetroBox-Entscheidung umnummerieren; T-008 ohne Kennung lassen.
 - **Zurücknehmen:** In T-008 des Plans wieder eine feste Kennung eintragen, sobald `architecture.md` den freien Stand zeigt.
 
+## 2.3 Prototyp: Spielbild auf beiden Geräten, Umsetzung (2026-12-30)
+
+- **Entscheidung:** Die DEBUG-Zahlen-Einblendung sitzt oben links auf der Spielansicht des iPads, nicht im Fernseherfenster. Tippen wechselt den Weg.
+- **Grund:** Das externe AirPlay-Fenster ist nicht interaktiv. Die Geräteprüfung braucht den Umschalter ohne neuen Bau. Die Hilfe bleibt DEBUG-only und ohne Anwendertext.
+- **Verworfen:** Einblendung nur auf dem Fernseher; Umschalter in den Einstellungen; Speichern des gewählten Wegs.
+- **Zurücknehmen:** Die Einblendung in `AirPlayCopyMetrics.swift` an einen anderen Ort legen.
+
+- **Entscheidung:** Citra-Wege erscheinen in der Messhilfe als Zahl 4 (Zweit-Layer) und 5 (Fensterkopie). Libretro bleibt 1, 2, 3.
+- **Grund:** Dieselbe Einblendung schaltet beide Kernfamilien. Die Zahlen brauchen keinen Anwendertext.
+- **Verworfen:** Eigene Citra-Zahlen 1 und 2, die mit den Libretro-Kandidaten kollidieren würden.
+- **Zurücknehmen:** Die Rohwerte in `AirPlayPictureDisplay.swift` und `AirPlayCopyMetrics.swift` ändern.
+
+- **Entscheidung:** T-008 vergibt `E-9` als vorläufigen Weg. `E-8` bleibt der sichtbare Name RetroBox.
+- **Grund:** Kennungen werden nie neu vergeben. Im Arbeitsbaum ist `E-8` bereits RetroBox.
+- **Verworfen:** `E-8` für 2.3 nehmen oder die RetroBox-Entscheidung umnummerieren.
+- **Zurücknehmen:** `E-9` in `architecture.md` entfernen, falls 2.3 eine andere freie Kennung bekommen soll.
+

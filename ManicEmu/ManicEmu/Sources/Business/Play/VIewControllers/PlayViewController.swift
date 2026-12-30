@@ -974,10 +974,12 @@ class PlayViewController: GameViewController {
 #if os(tvOS)
         tvGameDidDisappear(game: manicGame)
 #endif
-        // Tear down the AirPlay picture
+        // Tear down the AirPlay picture. The play-scene gameMetalView stays.
 #if !os(tvOS)
+        AirPlayPictureSession.shared.stop()
         if let airPlayViewController = ExternalSceneDelegate.airPlayViewController, let airPlayGameView = airPlayViewController.libretroView {
-            if manicGame.isLibretroType || manicGame.isJGenesisCore || manicGame.isJ2MECore || manicGame.isRuffleCore || manicGame.isPCSX2Core {
+            if airPlayGameView !== gameMetalView,
+               manicGame.isLibretroType || manicGame.isJGenesisCore || manicGame.isJ2MECore || manicGame.isRuffleCore || manicGame.isPCSX2Core {
                 airPlayGameView.parentViewController?.removeFromParent()
                 airPlayGameView.removeFromSuperview()
                 airPlayViewController.libretroView = nil
@@ -2997,42 +2999,56 @@ extension PlayViewController {
         }
     }
     
-    /// Move the game Metal view onto the AirPlay window, or back onto the phone.
+    /// Keep the game picture on the device. Fullscreen AirPlay copies it to the TV window.
     private func updateAirPlay() {
         // No AirPlay external scene on Apple TV.
 #if !os(tvOS)
         if PurchaseManager.isMember, Settings.defalut.airPlay, ExternalSceneDelegate.isAirPlaying {
-            if let airPlayViewController = ExternalSceneDelegate.airPlayViewController, let gameMetalView {
-                gameMetalView.removeFromSuperview()
-                var dimensions = emulatorCore?.deltaCore.videoFormat.dimensions ?? CGSize(width: 480, height: 360)
-                if manicGame.gameType == .ds || manicGame.gameType == ._3ds || manicGame.isPokeDaisyCore {
-                    dimensions.height = dimensions.height/2
+            if let gameMetalView {
+                // E-7: never move gameMetalView onto the TV, even if the copy stays black.
+                if gameMetalView.superview != view {
+                    gameMetalView.removeFromSuperview()
+                    view.insertSubview(gameMetalView, belowSubview: controllerView)
                 }
-                if manicGame.isCitra3DS, let hostingWindow {
-                    dimensions = dimensions.applying(CGAffineTransform(scaleX: hostingWindow.screen.scale, y: hostingWindow.screen.scale))
-                }
-                aiplayScaledDimensions = airPlayViewController.addLibretroView(gameMetalView, dimensions: dimensions, scalingType: Settings.defalut.airPlayScaling)
-                updateDualScreenViews()
-                updateNDSCursor()
+                relayoutGamePictureInPlayScene()
+                startAirPlayPictureCopyIfPossible()
+            } else {
+                AirPlayPictureSession.shared.stop()
             }
         } else if let gameMetalView {
+            AirPlayPictureSession.shared.stop()
             // Return the picture whenever it should not stay on the TV.
             // Do not require the weak AirPlay controller: it may already be gone after disconnect.
             if gameMetalView.superview != view {
                 gameMetalView.removeFromSuperview()
                 view.insertSubview(gameMetalView, belowSubview: controllerView)
             }
-            updateLibretroViews()
-            updateCitra3DSViews()
-            updatePCSX2View()
-            updateNDSCursor()
-            updatePSVView()
-            updateJGenesisView()
-            updateJ2MEView()
-            updateRuffleView()
+            relayoutGamePictureInPlayScene()
         }
 #endif
     }
+
+#if !os(tvOS)
+    private func relayoutGamePictureInPlayScene() {
+        updateLibretroViews()
+        updateCitra3DSViews()
+        updatePCSX2View()
+        updateNDSCursor()
+        updatePSVView()
+        updateJGenesisView()
+        updateJ2MEView()
+        updateRuffleView()
+    }
+
+    private func startAirPlayPictureCopyIfPossible() {
+        guard let gameMetalView, let airPlayViewController = ExternalSceneDelegate.airPlayViewController else { return }
+        AirPlayPictureSession.shared.start(sourceView: gameMetalView,
+                                           playView: view,
+                                           airPlayViewController: airPlayViewController,
+                                           isCitra: manicGame.isCitra3DS,
+                                           citraBridge: citraCore)
+    }
+#endif
     
     private func updateShortcuts() {
 #if !os(tvOS)
@@ -3717,8 +3733,9 @@ extension PlayViewController {
 #if os(tvOS)
         let usesCustomLayout = ExternalSceneDelegate.isAirPlaying || manicGame.tvHideSkin
 #else
-        // AirPlay layouts apply only while fullscreen actually hosts the picture on the TV.
-        let usesCustomLayout = PurchaseManager.isMember && Settings.defalut.airPlay && ExternalSceneDelegate.isAirPlaying
+        // Skin layout stays on the iPad while the picture is in the play scene.
+        let fullscreenAirPlay = PurchaseManager.isMember && Settings.defalut.airPlay && ExternalSceneDelegate.isAirPlaying
+        let usesCustomLayout = fullscreenAirPlay && gameMetalView != nil && gameMetalView?.superview != view
 #endif
         if usesCustomLayout {
             guard let hostingWindow else { return }
@@ -4582,7 +4599,9 @@ extension PlayViewController {
     private func updateNDSCursor() {
         guard manicGame.gameType == .ds else { return }
         if manicGame.defaultCore == 0 {
-            if ExternalGameControllerManager.shared.connectedControllers.count > 0 || ExternalSceneDelegate.isAirPlaying {
+            // Cursor for a connected controller. AirPlay alone does not enable it while the picture stays in the play scene.
+            let pictureLeftPlayScene = gameMetalView != nil && gameMetalView?.superview != view
+            if ExternalGameControllerManager.shared.connectedControllers.count > 0 || (ExternalSceneDelegate.isAirPlaying && pictureLeftPlayScene) {
                 //如果ds模式下连接上外置控制器，支持右摇杆控制光标移动 L3确定
                 LibretroCore.sharedInstance().updateRunningCoreConfigs(["melonds_show_cursor": "always"], flush: false)
             } else {

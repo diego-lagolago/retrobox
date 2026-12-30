@@ -87,4 +87,27 @@ class AirPlayViewController: UIViewController {
         
         return dimensions
     }
+
+    /// Places a copied or secondary picture in the AirPlay window. Does not move `gameMetalView`.
+    func addPictureCopyView(_ copyView: UIView) {
+        gameContainerView.transform = .identity
+        gameContainerView.subviews.forEach { $0.removeFromSuperview() }
+        libretroView = nil
+        gameContainerView.snp.remakeConstraints { make in
+            make.edges.equalToSuperview()
+        }
+        gameContainerView.addSubview(copyView)
+        copyView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+        }
+    }
+
+    func removePictureCopyView() {
+        gameContainerView.transform = .identity
+        gameContainerView.subviews.forEach { $0.removeFromSuperview() }
+        libretroView = nil
+        gameContainerView.snp.remakeConstraints { make in
+            make.edges.equalToSuperview()
+        }
+    }
 }

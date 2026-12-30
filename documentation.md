@@ -10,7 +10,7 @@ Während eines Spiels öffnen Sie das Menü.
 
 ### AirPlay-Skalierung und AirPlay-Layout
 
-Diese Einträge gelten nur, solange „AirPlay-Vollbildmodus“ eingeschaltet ist. Ohne Vollbildmodus folgt die Anordnung dem Skin auf dem Gerät.
+Diese Einträge gelten nur, solange „AirPlay-Vollbildmodus“ eingeschaltet ist. Ohne Vollbildmodus folgt die Anordnung dem Skin auf dem Gerät. Mit eingeschaltetem Vollbildmodus bleibt die Anordnung auf dem iPhone oder iPad die des Skins.
 
 ## Einstellungen
 
@@ -22,6 +22,6 @@ Ohne eingeschalteten Vollbildmodus zeigt ein per AirPlay verbundener Fernseher d
 
 Voraussetzung: Der Fernseher ist per AirPlay verbunden. Den Schalter finden Sie unter Einstellungen → Erweitert → AirPlay-Vollbildmodus. Der Schalter ist nach der Einrichtung eingeschaltet. Während eines Spiels verdeckt das Spiel die Einstellungen; den Schalter setzen Sie vor dem Start.
 
-Mit eingeschaltetem Vollbildmodus überträgt die App das Spielbild auf den Fernseher. Auf dem Gerät bleibt die Skin-Fläche ohne dieses Spielbild. Skalierung und, bei zwei Bildschirmen, das Layout wählen Sie im Spielmenü.
+Mit eingeschaltetem Vollbildmodus bleibt das Spiel auf dem iPhone oder iPad sichtbar. Finger und Stift treffen den Touchscreen weiter auf dem Gerät. Bei DS und 3DS sind beide Bildschirme auf dem Gerät sichtbar. Der Vollbildmodus soll das Spielbild zusätzlich auf den Fernseher legen. Ob der Fernseher dieses Spielbild zeigt, steht erst nach der Geräteprüfung fest. Skalierung und, bei zwei Bildschirmen, das Layout wählen Sie im Spielmenü; sie gelten für den Vollbildmodus, soweit der Fernseher das Spielbild zeigt.
 
-Sie können den Fernseher vor dem Spiel, während des Spiels und bei geöffnetem Spielmenü verbinden oder trennen. Nach jedem Verbinden und Trennen liegt das Bild am Ort für den aktuellen Schalter: bei eingeschaltetem Vollbildmodus auf dem Fernseher, sonst auf dem Gerät. Wenn Sie die App in den Hintergrund legen und zurückkehren, bleibt das Bild an diesem Ort.
+Sie können den Fernseher vor dem Spiel, während des Spiels und bei geöffnetem Spielmenü verbinden oder trennen. Nach jedem Verbinden und Trennen bleibt das Spiel auf dem Gerät. Ohne Vollbildmodus spiegelt der Fernseher das Gerät. Mit Vollbildmodus soll der Fernseher das Spielbild zeigen. Wenn Sie die App in den Hintergrund legen und zurückkehren, bleibt das Spiel auf dem Gerät.

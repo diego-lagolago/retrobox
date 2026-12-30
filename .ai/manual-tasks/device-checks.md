@@ -12,7 +12,7 @@ Umgesetzt, am Gerät ungeprüft. Vor dem Verbinden den Schalter setzen; Umschalt
 2. Dasselbe mit 3DS (Citra und Azahar, soweit vorhanden).
 3. Skin wechseln, Gerät drehen, „Bildschirm wechseln“: beide Anzeigen ändern sich gleich.
 4. Finger und Stift auf dem Touchscreen des iPads: Treffer an der richtigen Stelle.
-5. Vollbildmodus **an**, neu verbinden oder Spiel neu starten: Verhalten wie bisher (Spielbild auf dem Fernseher).
+5. Vollbildmodus **an**, neu verbinden oder Spiel neu starten: Das iPad zeigt das Spiel weiter. Ob der Fernseher das Spielbild zeigt, prüft 2.3.
 6. Optional denselben Ablauf auf dem iPhone.
 7. Beobachten, ob bei melonDS ohne Controller ein Cursor auf dem Touchscreen erscheint (Bug 4) und ob Erfolgsmeldungen auf dem iPad fehlen (Bug 5).
 
@@ -20,14 +20,28 @@ Umgesetzt, am Gerät ungeprüft. Vor dem Verbinden den Schalter setzen; Umschalt
 
 Umgesetzt, am Gerät ungeprüft. Jeder Schritt: Bild am richtigen Ort, kein Bildschirm schwarz. iPad. Systeme: ein DS-Spiel, ein 3DS-Spiel (Azahar; Citra wenn auf dem Gerät startbar), ein System mit einem Bildschirm (z. B. GBA oder SNES). Vollbildmodus in der Voreinstellung an; für Spiegelung den Schalter vorher ausschalten. Schema `ManicEmuDebug`.
 
-1. Vollbildmodus an. AirPlay in der Spiel-Bibliothek verbinden, dann Spiel starten. Fernseher zeigt das Spielbild.
-2. Spiel läuft, Spielmenü zu. AirPlay trennen. iPad zeigt das Spiel wieder.
-3. Spiel läuft. AirPlay verbinden. Fernseher zeigt das Spielbild.
-4. Spielmenü öffnen, AirPlay verbinden und trennen. Nach jedem Schritt richtiger Ort.
+1. Vollbildmodus an. AirPlay in der Spiel-Bibliothek verbinden, dann Spiel starten. iPad zeigt das Spiel. Fernseherwirkung des Vollbildmodus prüft 2.3.
+2. Spiel läuft, Spielmenü zu. AirPlay trennen. iPad zeigt das Spiel weiter, kein Spielbereich schwarz.
+3. Spiel läuft. AirPlay verbinden. iPad zeigt das Spiel weiter. Fernseherwirkung des Vollbildmodus prüft 2.3.
+4. Spielmenü öffnen, AirPlay verbinden und trennen. Nach jedem Schritt bleibt das iPad mit Bild.
 5. Vollbildmodus aus, AirPlay verbinden, Spiel starten. Fernseher spiegelt das iPad, beide DS- bzw. 3DS-Bildschirme sichtbar, 1.1 bleibt.
-6. Schalter „AirPlay-Vollbildmodus“ unter Einstellungen → Erweitert setzen, danach Spiel starten, AirPlay verbunden: einmal mit Schalter an, einmal aus. Jeweils richtiger Ort. Das Spiel verdeckt die Einstellungen; Umschalten bei laufendem Spiel ist in `ManicEmuDebug` über die Oberfläche nicht möglich. Den Observer prüft T-003 am Code. Erscheint die Mitgliedschafts-Nachfrage und setzt den Schalter auf an, folgt der Bildort.
-7. Spiel läuft, AirPlay verbunden, einmal mit Vollbildmodus an, einmal aus. App in den Hintergrund, zurück. Bild am richtigen Ort.
+6. Schalter „AirPlay-Vollbildmodus“ unter Einstellungen → Erweitert setzen, danach Spiel starten, AirPlay verbunden: einmal mit Schalter an, einmal aus. iPad bleibt mit Bild. Ohne Vollbildmodus spiegelt der Fernseher. Mit Vollbildmodus prüft 2.3 den Fernseher. Das Spiel verdeckt die Einstellungen; Umschalten bei laufendem Spiel ist in `ManicEmuDebug` über die Oberfläche nicht möglich. Den Observer prüft der Code. Erscheint die Mitgliedschafts-Nachfrage und setzt den Schalter auf an, bleibt das Spiel auf dem iPad.
+7. Spiel läuft, AirPlay verbunden, einmal mit Vollbildmodus an, einmal aus. App in den Hintergrund, zurück. iPad bleibt mit Bild. Ohne Vollbildmodus spiegelt der Fernseher.
 8. Schritte 1 bis 4 und 6 mit dem System mit einem Bildschirm wiederholen.
+
+## 2.3 Prototyp: Spielbild auf beiden Geräten
+
+Umgesetzt, am Gerät ungeprüft. Jeder Schritt, soweit nicht anders gesagt: iPad nicht schwarz, beide DS- bzw. 3DS-Bildschirme auf dem iPad sichtbar. Vollbildmodus in der Voreinstellung an. Schema `ManicEmuDebug`. iPad, AirPlay zum Fernseher, Stift.
+
+1. Vollbildmodus an. DS-Spiel starten, AirPlay verbinden. iPad zeigt Skin und beide Bildschirme. Stift trifft den Touchscreen. Fernseher zeigt das laufende Spielbild, beide Bildschirme: `? wartet`. Zuerst ohne Umschalten.
+2. Bleibt der Fernseher in Schritt 1 schwarz: DEBUG-Einblendung antippen, danach erneut, jeweils dasselbe DS-Spiel. Welcher Weg ein laufendes Bild zeigt: `? wartet`. Kein neuer Bau.
+3. Dasselbe mit Azahar, zuerst ohne Umschalten, bei schwarzem Fernseher die übrigen Wege. Fernseherbild: `? wartet`.
+4. Dasselbe mit Citra, soweit das Spiel startet. Zuerst ohne Umschalten. Bleibt der Fernseher schwarz: DEBUG-Einblendung antippen. Fernseherbild und welcher Weg das Bild lieferte: `? wartet`.
+5. Tempo ohne AirPlay: dasselbe DS-Spiel etwa 30 Sekunden spielen, gefühlt flüssig ja/nein notieren, die Zahlen der Messhilfe notieren. `? wartet`.
+6. Tempo mit Vollbild und Kopie: dasselbe Spiel, dieselben 30 Sekunden. Vergleich zu Schritt 5 notieren. `? wartet`. Dasselbe einmal mit Azahar, einmal mit Citra, soweit startbar.
+7. Vollbildmodus aus, AirPlay verbunden, DS-Spiel: Fernseher spiegelt das iPad wie 1.1. `? wartet`.
+8. Verbinden, Trennen, Hintergrund wie 1.2, Vollbild an: iPad bleibt mit Bild, kein schwarzer Spielbereich. Fernseher nach dem erneuten Verbinden: `? wartet`.
+9. Schritte 1, 5 und 6 mit GBA oder SNES wiederholen. Bei schwarzem Fernseher dieselben DEBUG-Wege wie Schritt 2.
 
 ## 6.1 App heißt RetroBox und zeigt das Cartridge-Icon
 
